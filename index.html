@@ -3802,6 +3802,7 @@ function ftUnifiedStart(experimental=false){
   }catch(_){if(url)URL.revokeObjectURL(url);ftRecordingMessage='No se pudo exportar.';return false;}
  }
  function ftRecordRender(){
+  if(ftRecordingActive&&(guided||matchStopped||JSON.stringify(ftRecordContext())!==JSON.stringify(ftRecording.context)||Math.round(elapsed*120)<ftRecording.lastTick))ftRecordStop('Cambio de contexto');
   $('ft-record-start').disabled=guided||matchStopped||ftRecordingActive;
   $('ft-record-stop').disabled=!ftRecordingActive;
   $('ft-record-export').disabled=ftRecordingActive||!ftRecording?.frames.length;

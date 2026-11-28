@@ -1778,7 +1778,7 @@ function attackingTargets(t,ballPos,relations=phaseRelations(activePlayers(),bal
   }
  }
  const distributed=distributeAttackSpace(out,locked,priority);
- return jmAttackTargets(distributed,locked,priority,t,ballPos);
+ return mtAttacking(jmAttackTargets(distributed,locked,priority,t,ballPos),locked,priority,t,ballPos);
 }
 // Cobertura siempre entre el balón y la portería propia, en ambas direcciones.
 function defenseCommitted(p){return offBallOrders.some(o=>o.i===players.indexOf(p)&&elapsed<o.until);}
@@ -2056,7 +2056,7 @@ function defensiveBlockTargets(t,order,ballPos,relations=phaseRelations(activePl
  }
  for(const p of team(t)){if(relays.has(p))p.defSlotFor=relays.get(p).id;else delete p.defSlotFor;}
  assignZoneMarks(t,order,slots,targets,relays,ballPos,attitude);
- return jmDefensiveTargets(t,order,targets,relations,ballPos);
+ return mtDefensive(t,order,jmDefensiveTargets(t,order,targets,relations,ballPos),ballPos);
 }
 // Separar recorridos, no solo destinos: un jugador con menor prioridad cede
 // lateralmente si su próxima trayectoria invade la de un compañero.
@@ -2577,7 +2577,7 @@ function ftApplyProfile(p){
 function ftStartHybrid(withSupport=false,withRoles=false,withCollective=false,withSpace=false,withPolicy=false,attackMode=0,widthMode=false,jointModes=[]){
  startSituation();enterFreeMode();
  ftHybrid=true;ftSupportExperiment=withSupport===true;ftSupportCount=0;
- ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&v>=150&&v<=177));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
+ ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197))));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
  ftCollectiveStats={opportunities:0,adjustments:0};
  for(const p of players)ftApplyProfile(p);
  ftPhaseAudit={frames:0,table:[[0,0,0],[0,0,0],[0,0,0]]};
@@ -3311,7 +3311,79 @@ function jxBreakPass(p,chosen,pool,view,mates){
 }
 
 let jmModes=new Set(),jmStats=jmFresh();
-function jmFresh(){return Object.fromEntries(Array.from({length:30},(_,i)=>[150+i,{checks:0,changes:0,rejects:0,errors:0}]));}
+
+// 0.194–0.197: internal isolated experiments, never enabled by public presets.
+// A destination proposal is not an accomplished action. Current geometry only.
+function mtPress(p,base,ball,cover,view){
+ if(!cover||view.uncertainty>.65||d(p,ball)>12||d(p,ball)<2||d(base,ball)<2.8)return null;
+ const dir=direction(p.t);
+ if((p.x-ball.x)*dir>1||(cover.x-ball.x)*dir>-3||d(cover,ball)>11)return null;
+ const q={x:clamp(ball.x-dir*2,2,98),y:clamp(ball.y+clamp(base.y-ball.y,-1,1),4,60)};
+ if(d(q,base)>4.5||d(q,ball)>d(base,ball)-.5||!perceives(p,q))return null;
+ // Preserve a threatened central passing lane rather than chase blindly.
+ if(view.rivals.some(r=>r.radius<=1.2&&(r.x-ball.x)*dir<-3&&d(r,ball)<25&&guardsPassingLine(base,ball,r)&&!guardsPassingLine(q,ball,r)))return null;
+ return q;
+}
+function mtMark(p,base,ball,r,view){
+ if(!r||view.uncertainty>.65||r.radius>.6||d(p,r)>15||d(base,r)<4||d(base,r)>11)return null;
+ const dir=direction(p.t),aim={x:r.x-dir*1.8,y:r.y};
+ const len=d(base,aim);if(len<1)return null;
+ const k=Math.min(1,2.5/len),q={x:base.x+(aim.x-base.x)*k,y:base.y+(aim.y-base.y)*k};
+ if(q.x<2||q.x>98||q.y<4||q.y>60||(q.x-r.x)*dir>-.5||!perceives(p,q)||d(q,r)>=d(base,r)-.5)return null;
+ if(view.rivals.some(m=>m.id!==r.id&&m.radius<=1.2&&(m.x-ball.x)*dir<-3&&Math.abs(m.y-32)<12&&guardsPassingLine(base,ball,m)&&!guardsPassingLine(q,ball,m)))return null;
+ return q;
+}
+function mtWidth(p,base,ball,view,mates,peers,line){
+ const advance=ball.x*direction(p.t)+(p.t?100:0),side=p.hy<16?-1:p.hy>48?1:0;
+ if(!side||!isWide(p)||advance<33||advance>67||Math.abs(base.y-32)>22||Math.abs(ball.y-32)>24)return null;
+ const q={x:base.x,y:clamp(base.y+side*3,5,59)};
+ if(Math.abs(q.y-32)<=Math.abs(base.y-32)+1||mates.some(m=>(m.y-32)*side>23&&Math.abs(m.x-base.x)<15))return null;
+ return jmOpen(p,q,base,ball,view,mates,peers,{line})?q:null;
+}
+function mtSupport(p,base,other,ball,view,mates,peers,line){
+ if(!other||d(base,other)>=12||view.uncertainty>.65)return null;
+ const dir=direction(p.t),depth=(base.x-ball.x)*dir,otherDepth=(other.x-ball.x)*dir;
+ const side=base.y<other.y?-1:base.y>other.y?1:base.y<32?-1:1;
+ const q={x:base.x+dir*(depth<=otherDepth?-1.5:1.5),y:base.y+side*2};
+ if(d(q,other)<d(base,other)+1||d(q,ball)<5||d(q,ball)>23||d(base,ball)>23)return null;
+ return jmOpen(p,q,base,ball,view,mates,peers,{line})?q:null;
+}
+function mtDefensive(t,order,targets,ball){
+ if(!(jmOn(194)||jmOn(195))||!owner||owner.t===t||flight||techAction)return targets;
+ const press=order[0],cover=order[1];
+ const safe=(p,base,q)=>q&&[...targets].every(([a,r])=>a===p||d(q,r)>=Math.min(4,d(base,r))-.01);
+ if(jmOn(194)&&press&&cover&&targets.has(press)&&!defenseCommitted(press)&&!defenseCommitted(cover)&&perceives(press,owner)&&perceives(press,cover)){
+  const base=targets.get(press);const q=jlTrial(194,()=>{if(protectFinishingLine(press,0,ball,base))return null;const plan=contextualDefensePlan(press,0,ball);if(plan?.mode==='Temporizar protegiendo línea')return null;const z=mtPress(press,base,ball,cover,perceivedOpposition(press));return safe(press,base,z)?z:null;});
+  if(q)targets.set(press,q);
+ }
+ if(jmOn(195))for(const [p,base] of targets){
+  if(order.indexOf(p)<2||p.markId==null||p.defSlotFor!=null||defenseCommitted(p)||!perceives(p,owner))continue;
+  const q=jlTrial(195,()=>{const view=perceivedOpposition(p),r=view.rivals.find(a=>a.id===p.markId);const z=mtMark(p,base,ball,r,view);return safe(p,base,z)?z:null;});
+  if(q)targets.set(p,q);
+ }
+ return targets;
+}
+function mtAttacking(targets,locked,priority,t,ball){
+ if(!jmLive(t)||!(jmOn(196)||jmOn(197)))return targets;
+ const line=offsideLine(t,ball.x);
+ const peers=p=>[...targets].filter(([a])=>a!==p&&!isKeeper(a)).map(([,q])=>q).concat([...locked].filter(([a])=>a!==p).map(([,q])=>q));
+ for(const [p,base] of targets){
+  if(!perceives(p,owner))continue;
+  if(jmOn(196)&&jmEligible(p,locked,priority)&&isWide(p)){
+   const q=jlTrial(196,()=>mtWidth(p,base,ball,perceivedOpposition(p),knownTeammates(p).filter(m=>m.id!==owner.id&&m.memoryAge<=.4),peers(p),line));if(q)targets.set(p,q);
+  }
+ }
+ if(jmOn(197)){
+  const pair=[...targets.keys()].filter(p=>p.attackSupport>0&&priority.get(p)===2&&!locked.has(p)&&!defenseCommitted(p)&&perceives(p,owner));
+  // Only change one of a mutually visible pair; other existing outlet stays put.
+  if(pair.length===2){const [p,o]=pair.sort((a,b)=>a.id-b.id);if(perceives(p,o)&&perceives(o,p)){
+   const base=targets.get(p),q=jlTrial(197,()=>mtSupport(p,base,targets.get(o),ball,perceivedOpposition(p),knownTeammates(p).filter(m=>m.id!==owner.id&&m.id!==o.id&&m.memoryAge<=.4),peers(p),line));if(q)targets.set(p,q);
+  }}
+ }
+ return targets;
+}
+
+function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
 function jmReset(clear=true){jmFlightReset();if(clear)jmStats=jmFresh();}
 function jmOn(v){return ftHybrid&&!guided&&!restart&&!matchStopped&&jmModes.has(v);}
 function jmLive(t){return !!owner&&owner.t===t&&!flight&&!techAction;}

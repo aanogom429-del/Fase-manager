@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FASE MANAGER · 0.159 experimental</title><style>body{margin:0;background:#111c29;color:#fff;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:14px}h1{font-size:22px}#pitch{width:100%;height:auto;display:block;border-radius:12px;border:2px solid #486171}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}button,select{background:#253c56;color:white;border:1px solid #6b8ca5;border-radius:8px;padding:10px;font-size:16px}.pill{background:#26394b;padding:10px 14px;border-radius:8px}small{color:#c8d5df}.decision-panel{background:#192d40;border:1px solid #486171;border-radius:12px;padding:16px;margin:14px 0}.decision-panel h2{font-size:19px;margin:0 0 10px}.decision-panel p{line-height:1.5;margin:10px 0}.action-tools{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.action-tools label{display:flex;flex-direction:column;gap:6px}.action-tools select{max-width:100%}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.choices button{text-align:left;line-height:1.4;cursor:pointer}.choices strong,.choices small{display:block}.choices button:focus-visible,button:focus-visible{outline:3px solid #ffd166;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.decision-owner circle{stroke:#ffd166;stroke-width:4}.decision-target circle{stroke:#9ce7ef;stroke-width:3}#feedback{border-left:3px solid #ffd166;padding-left:12px}[hidden]{display:none!important}@media(max-width:600px){.choices{grid-template-columns:1fr}.decision-panel{padding:12px}}</style></head><body><main><h1>⚽ FASE MANAGER <small>Prototipo 0.159 experimental · Laboratorio táctico</small></h1><div class="bar"><strong class="pill">AZUL <span id="score">0 - 0</span> ROJO</strong><span class="pill" id="clock">00:00</span><button id="pause">⏸ Pausar</button><button id="restart">↻ Reiniciar</button><label>Velocidad <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><section id="decision-panel" class="decision-panel" aria-labelledby="decision-title"><div class="bar"><h2 id="decision-title">Situación 1 · Progresar ante presión</h2><button id="mode">Ver simulación libre</button></div><div id="guided-content"><p id="observation">Azul ataca hacia la derecha. El #7 tiene el balón y un rival se aproxima. Observa los apoyos y la posición de los defensores antes de decidir.</p><p><small><strong>Observa antes de actuar:</strong> posición del balón, compañeros, rivales y trayectorias disponibles. Los dos bracitos indican la orientación corporal; sus extremos se inclinan hacia el frente del jugador. En juego automático, debe girar para detectar opciones que quedan a su espalda. Consulta la guía visual de interacción, apoyo mutuo y cooperación junto al campo.</small></p><p id="decision-prompt">Juego detenido. ¿Qué intención quieres ejecutar?</p><div id="action-tools" class="action-tools"><label>Acción técnica<select id="technique"><option value="pass">Pases</option><option value="carry">Conducción</option><option value="duel">Regate y finta</option><option value="retain">Protección y giro</option><option value="finish">Tiro y centro</option></select></label><label id="target-label">Compañero para pase específico<select id="target-player"></select></label><label id="relay-label">Destino del pase al primer toque<select id="relay-player"></select></label></div><p id="action-context"><small>Elige una acción técnica para ejecutar tu intención. Las opciones dependen de la posición y la presión; ninguna garantiza el éxito.</small></p><div id="choices" class="choices"></div><p id="feedback" role="status" aria-live="polite" hidden></p><div class="bar"><button id="next" hidden>Continuar desde aquí →</button><button id="retry" hidden>↻ Comparar otra decisión</button><small>Controlas al azul: elige una intención, observa sus consecuencias y continúa desde la nueva situación. Puedes comparar alternativas sin perder el punto de partida. Los compañeros reajustan sus apoyos, amplitud y profundidad durante la jugada. Las jugadas se muestran a cámara lenta para facilitar la observación.</small></div><section id="comparison-panel" hidden aria-labelledby="comparison-title"><h3 id="comparison-title">Comparación de esta situación</h3><p><small>Últimos 8 intentos desde el mismo punto de partida. Avance positivo: hacia la portería roja. Tiros: total de ambos equipos. Goles: azul / rojo. Cada intento puede durar distinto tiempo; estos resultados no puntúan la calidad táctica. El registro se limpia al continuar, cargar una decisión, reiniciar o cambiar de modo; no se guarda ni se exporta.</small></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th scope="col">Decisión y órdenes</th><th scope="col">Tiempo</th><th scope="col">Posesión final</th><th scope="col">Avance</th><th scope="col">Tiros totales</th><th scope="col">Goles</th></tr></thead><tbody id="comparison-rows"></tbody></table></div></section><p id="history" aria-live="polite"></p></div><p id="free-description" hidden>Simulación automática: el poseedor valora conducir, pasar, centrar o tirar; sus compañeros ofrecen continuidad y llegada. Pulsa «Tomar decisiones» para volver a la situación guiada.</p></section><details class="decision-panel" aria-labelledby="saved-title"><summary id="saved-title">Herramientas opcionales · guardar situaciones</summary><div class="bar"><label>Espacio <select id="saved-slot"><option value="1">Situación 1</option><option value="2">Situación 2</option><option value="3">Situación 3</option></select></label><button id="save-decision">Guardar decisión</button><button id="load-decision">Recuperar decisión</button></div><div class="bar"><button id="export-decision">Exportar decisión actual</button><label>Cargar archivo en el espacio elegido <input id="import-decision" type="file" accept=".json,application/json"></label></div><p id="saved-status" role="status" aria-live="polite">Guarda cuando el modo guiado esté esperando tu decisión.</p><small>Tres situaciones en este navegador. Guardar sustituye el espacio elegido; recuperar sustituye la situación en pantalla y la deja pausada. Para trasladarlas, exporta un archivo y cárgalo en otro dispositivo; después pulsa Recuperar decisión. Cargar archivo sustituye el espacio elegido, sin cambiar la jugada en pantalla. Borrar los datos del navegador elimina los guardados.</small></details><svg id="pitch" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Campo de fútbol con 22 jugadores y balón">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FASE MANAGER · 0.162 experimental</title><style>body{margin:0;background:#111c29;color:#fff;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:14px}h1{font-size:22px}#pitch{width:100%;height:auto;display:block;border-radius:12px;border:2px solid #486171}.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}button,select{background:#253c56;color:white;border:1px solid #6b8ca5;border-radius:8px;padding:10px;font-size:16px}.pill{background:#26394b;padding:10px 14px;border-radius:8px}small{color:#c8d5df}.decision-panel{background:#192d40;border:1px solid #486171;border-radius:12px;padding:16px;margin:14px 0}.decision-panel h2{font-size:19px;margin:0 0 10px}.decision-panel p{line-height:1.5;margin:10px 0}.action-tools{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.action-tools label{display:flex;flex-direction:column;gap:6px}.action-tools select{max-width:100%}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.choices button{text-align:left;line-height:1.4;cursor:pointer}.choices strong,.choices small{display:block}.choices button:focus-visible,button:focus-visible{outline:3px solid #ffd166;outline-offset:3px}button:disabled{opacity:.5;cursor:default}.decision-owner circle{stroke:#ffd166;stroke-width:4}.decision-target circle{stroke:#9ce7ef;stroke-width:3}#feedback{border-left:3px solid #ffd166;padding-left:12px}[hidden]{display:none!important}@media(max-width:600px){.choices{grid-template-columns:1fr}.decision-panel{padding:12px}}</style></head><body><main><h1>⚽ FASE MANAGER <small>Prototipo 0.162 experimental · Auditoría ofensiva</small></h1><div class="bar"><strong class="pill">AZUL <span id="score">0 - 0</span> ROJO</strong><span class="pill" id="clock">00:00</span><button id="pause">⏸ Pausar</button><button id="restart">↻ Reiniciar</button><label>Velocidad <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div><section id="decision-panel" class="decision-panel" aria-labelledby="decision-title"><div class="bar"><h2 id="decision-title">Situación 1 · Progresar ante presión</h2><button id="mode">Ver simulación libre</button></div><div id="guided-content"><p id="observation">Azul ataca hacia la derecha. El #7 tiene el balón y un rival se aproxima. Observa los apoyos y la posición de los defensores antes de decidir.</p><p><small><strong>Observa antes de actuar:</strong> posición del balón, compañeros, rivales y trayectorias disponibles. Los dos bracitos indican la orientación corporal; sus extremos se inclinan hacia el frente del jugador. En juego automático, debe girar para detectar opciones que quedan a su espalda. Consulta la guía visual de interacción, apoyo mutuo y cooperación junto al campo.</small></p><p id="decision-prompt">Juego detenido. ¿Qué intención quieres ejecutar?</p><div id="action-tools" class="action-tools"><label>Acción técnica<select id="technique"><option value="pass">Pases</option><option value="carry">Conducción</option><option value="duel">Regate y finta</option><option value="retain">Protección y giro</option><option value="finish">Tiro y centro</option></select></label><label id="target-label">Compañero para pase específico<select id="target-player"></select></label><label id="relay-label">Destino del pase al primer toque<select id="relay-player"></select></label></div><p id="action-context"><small>Elige una acción técnica para ejecutar tu intención. Las opciones dependen de la posición y la presión; ninguna garantiza el éxito.</small></p><div id="choices" class="choices"></div><p id="feedback" role="status" aria-live="polite" hidden></p><div class="bar"><button id="next" hidden>Continuar desde aquí →</button><button id="retry" hidden>↻ Comparar otra decisión</button><small>Controlas al azul: elige una intención, observa sus consecuencias y continúa desde la nueva situación. Puedes comparar alternativas sin perder el punto de partida. Los compañeros reajustan sus apoyos, amplitud y profundidad durante la jugada. Las jugadas se muestran a cámara lenta para facilitar la observación.</small></div><section id="comparison-panel" hidden aria-labelledby="comparison-title"><h3 id="comparison-title">Comparación de esta situación</h3><p><small>Últimos 8 intentos desde el mismo punto de partida. Avance positivo: hacia la portería roja. Tiros: total de ambos equipos. Goles: azul / rojo. Cada intento puede durar distinto tiempo; estos resultados no puntúan la calidad táctica. El registro se limpia al continuar, cargar una decisión, reiniciar o cambiar de modo; no se guarda ni se exporta.</small></p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th scope="col">Decisión y órdenes</th><th scope="col">Tiempo</th><th scope="col">Posesión final</th><th scope="col">Avance</th><th scope="col">Tiros totales</th><th scope="col">Goles</th></tr></thead><tbody id="comparison-rows"></tbody></table></div></section><p id="history" aria-live="polite"></p></div><p id="free-description" hidden>Simulación automática: el poseedor valora conducir, pasar, centrar o tirar; sus compañeros ofrecen continuidad y llegada. Pulsa «Tomar decisiones» para volver a la situación guiada.</p></section><details class="decision-panel" aria-labelledby="saved-title"><summary id="saved-title">Herramientas opcionales · guardar situaciones</summary><div class="bar"><label>Espacio <select id="saved-slot"><option value="1">Situación 1</option><option value="2">Situación 2</option><option value="3">Situación 3</option></select></label><button id="save-decision">Guardar decisión</button><button id="load-decision">Recuperar decisión</button></div><div class="bar"><button id="export-decision">Exportar decisión actual</button><label>Cargar archivo en el espacio elegido <input id="import-decision" type="file" accept=".json,application/json"></label></div><p id="saved-status" role="status" aria-live="polite">Guarda cuando el modo guiado esté esperando tu decisión.</p><small>Tres situaciones en este navegador. Guardar sustituye el espacio elegido; recuperar sustituye la situación en pantalla y la deja pausada. Para trasladarlas, exporta un archivo y cárgalo en otro dispositivo; después pulsa Recuperar decisión. Cargar archivo sustituye el espacio elegido, sin cambiar la jugada en pantalla. Borrar los datos del navegador elimina los guardados.</small></details><svg id="pitch" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Campo de fútbol con 22 jugadores y balón">
 <rect width="1000" height="650" fill="#153c2a"/><rect x="45" y="34" width="91" height="582.4" fill="#236b40"/><rect x="136" y="34" width="91" height="582.4" fill="#267447"/><rect x="227" y="34" width="91" height="582.4" fill="#236b40"/><rect x="318" y="34" width="91" height="582.4" fill="#267447"/><rect x="409" y="34" width="91" height="582.4" fill="#236b40"/><rect x="500" y="34" width="91" height="582.4" fill="#267447"/><rect x="591" y="34" width="91" height="582.4" fill="#236b40"/><rect x="682" y="34" width="91" height="582.4" fill="#267447"/><rect x="773" y="34" width="91" height="582.4" fill="#236b40"/><rect x="864" y="34" width="91" height="582.4" fill="#267447"/>
 <g fill="none" stroke="#f5fff7" stroke-width="2.5"><rect x="45" y="34" width="910" height="582.4"/><path d="M500 34V616.4"/><circle cx="500" cy="325.2" r="83.3"/><rect x="45" y="143.2" width="150.2" height="364"/><rect x="804.8" y="143.2" width="150.2" height="364"/><rect x="45" y="241.5" width="50" height="167.4"/><rect x="905" y="241.5" width="50" height="167.4"/><path d="M45 291H29V359H45 M955 291H971V359H955"/></g>
 <g fill="white"><circle cx="500" cy="325.2" r="3.5"/><circle cx="145" cy="325.2" r="3.5"/><circle cx="855" cy="325.2" r="3.5"/></g>
@@ -786,7 +786,7 @@ function prepareDecision(){
  $('history').textContent=history.length?'Decisiones completadas: '+history.slice(-4).join(' · '):'Primera decisión de la secuencia.';
  checkpoint=savePosition();report('Decisión '+turnNumber+' pendiente · Balón '+(owner.t===0?'azul':'rojo'));syncControls();render();
 }
-function startSituation(){ftEndHybrid();ftReset("Nueva situación",true);resetComparison();destinationTrace.clear();destinationIntentTrace.clear();offBallPlans=[];offBallOrders=[];offBallPlayer=null;cardLog=[];matchStopped=false;
+function startSituation(){jlScenario='free';ftEndHybrid();ftReset("Nueva situación",true);resetComparison();destinationTrace.clear();destinationIntentTrace.clear();offBallPlans=[];offBallOrders=[];offBallPlayer=null;cardLog=[];matchStopped=false;
  measurement=null;lastExecution=null;lossTrace=null;offsidePhase=null;lastOffside=null;offsideCalls=[0,0];foulCalls=[0,0];lastFoul=null;advantage=null;lastAdvantage=null;restart=null;restartGuard=null;lastRuling='Juego abierto · aplicación parcial de las Reglas 2026/27';
  guided=true;running=false;flight=null;techAction=null;loose=false;ballHeight=0;technique='pass';targetNumber=null;relayNumber=null;trialSeed=73;turnNumber=1;history=[];
  elapsed=0;score=[0,0];passes=shots=turnovers=0;decision=.35;last=0;
@@ -983,7 +983,7 @@ function passExecution(p,x,y){
  const tx=x+Math.cos(angle)*amount,ty=y+Math.sin(angle)*amount;
  return {tx,ty,intendedX:x,intendedY:y,error:Math.hypot(tx-x,ty-y),pressure,length};
 }
-function releaseKick(p,x,y,kind,target=null,origin=null){if(matchStopped||p.sentOff||target&&target.sentOff)return;const ftRanking=kind==='pass'&&target&&!restart&&!guided?ftReceiver.inspect(p,target):null;const ftChanged=ftPolicyLaunch(p,target,x,y,kind);if(advantage&&p.t===advantage.t&&kind==='shot'&&(p.t===0?100-p.x:p.x)<=25&&Math.abs(p.y-32)<=18&&opp(p.t).every(q=>d(q,p)>2))confirmAdvantage('ocasión de tiro sin presión inmediata');markOffside(p,origin);let execution=null;if(kind==='pass'){execution=passExecution(p,x,y);x=execution.tx;y=execution.ty;lastExecution={...execution,t:p.t,n:p.n,time:elapsed};}const length=Math.hypot(x-p.x,y-p.y)||1;const duration=length/(kind==='shot'?48:kind==='pass'?35:29);flight={from:p,t:p.t,x:p.x,y:p.y,tx:x,ty:y,age:0,duration,kind,target,execution,prevX:p.x,prevY:p.y};if(ftRanking)ftReceiver.launch(flight,ftRanking);if(ftChanged){ftPolicyFlight=flight;ftPolicyStats.launches++;}lastTouchTeam=p.t;owner=null;loose=false;ballHeight=0;decision=.55;p.cool=.55;p.scanUntil=0;if(kind==='pass'){passes++;report((p.t?'Rojo':'Azul')+' #'+p.n+' pasa'+(target?' a #'+target.n:''));}else{shots++;report((p.t?'Rojo':'Azul')+' #'+p.n+' remata');}}
+function releaseKick(p,x,y,kind,target=null,origin=null){if(matchStopped||p.sentOff||target&&target.sentOff)return;const ftRanking=kind==='pass'&&target&&!restart&&!guided?ftReceiver.inspect(p,target):null;const ftChanged=ftPolicyLaunch(p,target,x,y,kind);if(advantage&&p.t===advantage.t&&kind==='shot'&&(p.t===0?100-p.x:p.x)<=25&&Math.abs(p.y-32)<=18&&opp(p.t).every(q=>d(q,p)>2))confirmAdvantage('ocasión de tiro sin presión inmediata');markOffside(p,origin);let execution=null;if(kind==='pass'){execution=passExecution(p,x,y);x=execution.tx;y=execution.ty;lastExecution={...execution,t:p.t,n:p.n,time:elapsed};}const length=Math.hypot(x-p.x,y-p.y)||1;const duration=length/(kind==='shot'?48:kind==='pass'?35:29);flight={from:p,t:p.t,x:p.x,y:p.y,tx:x,ty:y,age:0,duration,kind,target,execution,prevX:p.x,prevY:p.y};jlLaunch(p,flight);if(ftRanking)ftReceiver.launch(flight,ftRanking);if(ftChanged){ftPolicyFlight=flight;ftPolicyStats.launches++;}lastTouchTeam=p.t;owner=null;loose=false;ballHeight=0;decision=.55;p.cool=.55;p.scanUntil=0;if(kind==='pass'){passes++;report((p.t?'Rojo':'Azul')+' #'+p.n+' pasa'+(target?' a #'+target.n:''));}else{shots++;report((p.t?'Rojo':'Azul')+' #'+p.n+' remata');}}
 // Un golpeo normal requiere el destino dentro de un cono frontal de 60 grados.
 // No se inventan tacones: también el pase corto hacia atrás necesita perfilarse.
 function kickState(p){return p.kickPreparation?p.kickPreparation.meta:flight;}
@@ -1109,6 +1109,7 @@ function projectedOpposition(p,view){
 }
 function chooseAction(p){
  if(elapsed<p.controlUntil||p.kickPreparation)return;
+ if(jlWatching())jlStats.decisions++;
  observeTeammates(p);observeRivals(p);
  const view=perceivedOpposition(p),mates=knownTeammates(p),dir=direction(p.t);
  const pressure=perceivedSpace(p,view),goalDist=p.t?p.x:100-p.x,lateral=Math.abs(p.y-32);
@@ -1118,10 +1119,10 @@ function chooseAction(p){
    (m.x-p.x)*dir<=3&&!perceivedOffside(p,m,view)&&
    perceivedLane(p,m,view).risk<=3&&perceivedSpace(m,view)>=5)
    .sort((a,b)=>perceivedSpace(b,view)-perceivedSpace(a,view)||d(p,a)-d(p,b))[0];
-  if(outlet){delete p.recoveryUntil;delete p.phaseEntry;kickTo(p,outlet.x,outlet.y,'pass',outlet.actual);
+  if(outlet){jlBranch('recovery_pass');delete p.recoveryUntil;delete p.phaseEntry;kickTo(p,outlet.x,outlet.y,'pass',outlet.actual);
    report((p.t?'Rojo':'Azul')+' #'+p.n+' descarga tras recuperar con #'+outlet.n);return;}
   // Buscar una salida antes de arrancar: no inventar receptores a la espalda.
-  p.driveX=p.x;p.driveY=p.y;p.scanAngle=angleDelta(p.bodyAngle+Math.PI/2,0);
+  jlBranch('recovery_scan');p.driveX=p.x;p.driveY=p.y;p.scanAngle=angleDelta(p.bodyAngle+Math.PI/2,0);
   p.scanUntil=elapsed+.4;decision=.4;
   report((p.t?'Rojo':'Azul')+' #'+p.n+' asegura la recuperación y busca descarga');return;
  }
@@ -1134,7 +1135,7 @@ function chooseAction(p){
    perceivedLane(p,m,view).risk<=3&&perceivedSpace(m,view)>=5&&!perceivedOffside(p,m,view));
   const settled=exits.some(m=>(m.x-p.x)*dir<=2)&&exits.some(m=>(m.x-p.x)*dir>2);
   if(!settled&&(elapsed<p.reorderUntil||early<.75||p.scanUntil>elapsed)){
-   p.driveX=p.x;p.driveY=p.y;decision=.15;
+   jlBranch('wait_support');p.driveX=p.x;p.driveY=p.y;decision=.15;
    if(!exits.length&&!(p.scanUntil>elapsed)){p.scanAngle=angleDelta(p.bodyAngle+Math.PI/3,0);p.scanUntil=elapsed+.35;}
    if(exits.length&&!(p.scanUntil>elapsed)&&!perceives(p,{x:p.x+dir*8,y:p.y})){
     p.scanAngle=p.t?Math.PI:0;p.scanUntil=elapsed+Math.min(.9,Math.abs(angleDelta(p.scanAngle,p.bodyAngle))/(p.turnRate||perceptionModel.turnRate));
@@ -1143,6 +1144,7 @@ function chooseAction(p){
   }
  }
  if(isKeeper(p)){
+  jlBranch('keeper');
   // 0.63: salida corta contextual en juego abierto, sin modificar saques de meta.
   let outlet=null,outletValue=-Infinity;
   if(pressure>=7||p.keeperReceipt==='blocaje')for(const m of mates){
@@ -1192,14 +1194,15 @@ function chooseAction(p){
  const ftGood=ftQualityShot(p,shotGoal,goalDist,lateral,pressure,view);
  if($('ft-enabled')?.checked&&!guided&&shotGoal&&goalDist<25&&lateral<17){ftAttackStats.windows++;if(ftGood)ftAttackStats.quality++;}
  const normalShot=shotGoal&&goalDist<25&&lateral<17&&random()<(pressure>4?.65:.38);
+ jlShotDiagnostic(shotGoal,goalDist,lateral,normalShot);
  const extraShot=!normalShot&&ftAttackMode===2&&ftAttackActive()&&ftGood;
- if(normalShot||extraShot){if(extraShot)ftAttackStats.extraShots++;
+ if(normalShot||extraShot){jlBranch('shot');if(extraShot)ftAttackStats.extraShots++;
   const aimY=p.y+(shotGoal.y-p.y)*(goalDist+2)/Math.max(goalDist,.01);
   kickTo(p,p.t?-2:102,aimY+(random()-.5)*(5+goalDist*.3),'shot');return;
  }
  // 0.69: no forzar el centro automático hacia un rematador percibido muy marcado.
  const boxTargets=mates.filter(q=>q.memoryAge<.5&&!isKeeper(q)&&!perceivedOffside(p,q,view)&&perceivedSpace(q,view)>2.5&&(q.t?q.x:100-q.x)<23&&Math.abs(q.y-32)<14);
- if(goalDist<29&&lateral>17&&boxTargets.length&&random()<.6){
+ if(goalDist<29&&lateral>17&&boxTargets.length&&random()<.6){jlBranch('cross');
   const target=boxTargets.sort((a,b)=>perceivedSpace(a,view)-perceivedSpace(b,view)).pop();
   kickTo(p,target.x,target.y,'pass',target.actual);kickState(p).loft=5;kickState(p).cross=true;report((p.t?'Rojo':'Azul')+' #'+p.n+' centra hacia #'+target.n);return;
  }
@@ -1239,19 +1242,19 @@ function chooseAction(p){
  const organizing=phase.organize;
  const organizingOutlet=progress||safety;
  const circulation=buildupOutlet(p,mates,view,progress||(best&&best.memoryAge===0&&bestRisk<=3&&(best.x-p.x)*dir>3?best:null));
- if(circulation){kickTo(p,circulation.x,circulation.y,'pass',circulation.actual);
+ if(circulation){jlBranch('circulation');kickTo(p,circulation.x,circulation.y,'pass',circulation.actual);
   report((p.t?'Rojo':'Azul')+' #'+p.n+' circula hacia el lado libre con #'+circulation.n);return;}
  // 0.77: en organización, preferir apoyo fresco a una referencia antigua sin actualizarla a escondidas.
  const staleOption=best&&best.memoryAge>=.5;
  if((organizing||phase.name==='Superación')&&organizingOutlet&&(bestRisk>=4||staleOption)&&pressure>=4){
-  kickTo(p,organizingOutlet.x,organizingOutlet.y,'pass',organizingOutlet.actual);
+  jlBranch('organizing_pass');kickTo(p,organizingOutlet.x,organizingOutlet.y,'pass',organizingOutlet.actual);
   report(passIntentReport(p,organizingOutlet));return;
  }
  // Antes de despejar en iniciación, aprovechar una salida corta comprobada.
  if((p.t?100-p.x:p.x)<35&&pressure<3.5){
   const outlet=progress||safety;
-  if(outlet){kickTo(p,outlet.x,outlet.y,'pass',outlet.actual);report((p.t?'Rojo':'Azul')+' #'+p.n+' conserva la salida en corto con #'+outlet.n);return;}
-  if(random()<.65){clearBall(p);return;}
+  if(outlet){jlBranch('pressure_outlet');kickTo(p,outlet.x,outlet.y,'pass',outlet.actual);report((p.t?'Rojo':'Azul')+' #'+p.n+' conserva la salida en corto con #'+outlet.n);return;}
+  if(random()<.65){jlBranch('clearance');clearBall(p);return;}
  }
  // Comparar también el espacio para conducir: no pasar por sistema si se puede avanzar.
  const carryView=projectedOpposition(p,view);
@@ -1270,36 +1273,36 @@ function chooseAction(p){
  const go=carry&&pressure>4&&carry.clearance>3.2;
  const recentProgression=best&&best.memoryAge<.5&&bestRisk<=3&&(best.x-p.x)*dir>3&&perceivedSpace(best,view)>=5;
  const usefulPass=progress||(recentProgression?best:safety);
- if(usefulPass&&ftTryCarry(p,carry,usefulPass,view,carryView,pressure))return;
- if(usefulPass){const first=ftPool?ftPredictivePass(p,usefulPass,ftPool,view,mates):usefulPass;const pick=jmProgressPass(p,first,ftPool,view,mates);kickTo(p,pick.x,pick.y,'pass',pick.actual);
+ if(usefulPass&&ftTryCarry(p,carry,usefulPass,view,carryView,pressure)){jlBranch('experimental_carry');return;}
+ if(usefulPass){jlBranch((usefulPass.x-p.x)*dir>3?'useful_forward':'useful_conserve');const first=ftPool?ftPredictivePass(p,usefulPass,ftPool,view,mates):usefulPass;const pick=jmProgressPass(p,first,ftPool,view,mates);kickTo(p,pick.x,pick.y,'pass',pick.actual);
   report(passIntentReport(p,pick));return;}
- if(go&&(!best||bestScore<carryScore+3)){
+ if(go&&(!best||bestScore<carryScore+3)){jlBranch('carry');
   p.scanUntil=0;p.driveX=carry.x;p.driveY=carry.y;decision=.8;
   report((p.t?'Rojo':'Azul')+' #'+p.n+(carry.advance===0?' conduce lateralmente para buscar salida':' conduce hacia espacio libre'));return;
  }
  // 0.65: bajo presión, preferir progresión accesible antes que forzar mayor avance tapado.
  if(pressure<4&&best&&bestRisk>=8&&progress&&progress!==best){
-  kickTo(p,progress.x,progress.y,'pass',progress.actual);
+  jlBranch('pressure_forward');kickTo(p,progress.x,progress.y,'pass',progress.actual);
   report((p.t?'Rojo':'Azul')+' #'+p.n+' progresa por una línea menos expuesta hacia #'+progress.n);return;
  }
  if(pressure<4&&best&&bestRisk>=8&&safety&&safety!==best){
-  kickTo(p,safety.x,safety.y,'pass',safety.actual);
+  jlBranch('pressure_safety');kickTo(p,safety.x,safety.y,'pass',safety.actual);
   report((p.t?'Rojo':'Azul')+' #'+p.n+' busca conservar con el apoyo #'+safety.n);return;
  }
  // Con margen para explorar, no forzar una línea que ya se percibe expuesta.
  // Separar la aportación de rivales del riesgo global por falta de observación.
  if(best&&(bestScore>-12||pressure<7)&&(bestRisk-4*view.uncertainty<=3||pressure<4)){
-  kickTo(p,best.x,best.y,'pass',best.actual);if(best.anticipated)report((p.t?'Rojo':'Azul')+' #'+p.n+' pasa al espacio para #'+best.n);else if(best.memoryAge>0)report((p.t?'Rojo':'Azul')+' #'+p.n+' pasa hacia la última posición observada de #'+best.n);return;
+  jlBranch('fallback_pass');kickTo(p,best.x,best.y,'pass',best.actual);if(best.anticipated)report((p.t?'Rojo':'Azul')+' #'+p.n+' pasa al espacio para #'+best.n);else if(best.memoryAge>0)report((p.t?'Rojo':'Azul')+' #'+p.n+' pasa hacia la última posición observada de #'+best.n);return;
  }
  // Una salida recién observada puede orientar la preparación del pase sin esperar otro barrido.
  const rememberedOutlet=mates.filter(m=>m.memoryAge>0&&m.memoryAge<=.5&&
   d(p,m)>=5&&d(p,m)<=25&&(m.x-p.x)*dir<=3&&!perceivedOffside(p,m,view)&&
   perceivedLane(p,m,view).risk<=3&&perceivedSpace(m,view)>=5)
   .sort((a,b)=>a.memoryAge-b.memoryAge||d(p,a)-d(p,b))[0];
- if(rememberedOutlet){kickTo(p,rememberedOutlet.x,rememberedOutlet.y,'pass',rememberedOutlet.actual);
+ if(rememberedOutlet){jlBranch('remembered_pass');kickTo(p,rememberedOutlet.x,rememberedOutlet.y,'pass',rememberedOutlet.actual);
   report((p.t?'Rojo':'Azul')+' #'+p.n+' prepara la salida hacia el apoyo recién observado #'+rememberedOutlet.n);return;}
  // Si no elige una salida, se detiene y gira antes de volver a valorar.
- decision=.45;p.driveX=p.x;p.driveY=p.y;p.scanAngle=angleDelta(p.bodyAngle+Math.PI/2,0);p.scanUntil=elapsed+.6;
+ jlBranch('scan');decision=.45;p.driveX=p.x;p.driveY=p.y;p.scanAngle=angleDelta(p.bodyAngle+Math.PI/2,0);p.scanUntil=elapsed+.6;
  report((p.t?'Rojo':'Azul')+' #'+p.n+' gira para buscar salida');
 }
 // Recalcula las relaciones de apoyo desde el estado actual, no congela al equipo.
@@ -2164,6 +2167,7 @@ function capture(p,why){
  if(restartGuard&&players[restartGuard.taker]===p){beginRestart('indirect',1-p.t,bx,by,'Segundo toque del ejecutor sin intervención de otro jugador');return;}
  if(restartGuard)lastRuling=restartName(restartGuard.kind)+' · otro jugador toca: juego abierto';
  restartGuard=null;
+ jlReceipt(p,flight);
  const wall=techAction&&techAction.kind==='wall'&&techAction.phase===0&&techAction.target===p?techAction:null;
  const next=wall?(wall.nextTarget||wall.actor):null;
  const firstTouch=wall&&wall.firstTouch&&flight&&flight.target===p&&flight.from===wall.actor&&canFirstTouch(p,flight,(wall.relay||wall.repeat)?next:{x:wall.runX,y:wall.runY},next);
@@ -3127,6 +3131,59 @@ let ftPolicyMode=false;
 // Joint tactical lab 0.150–0.156. Independently switchable internal experiments.
 // Global teammate target reservations are existing collective coordination, never
 // new private opponent data. All opponent checks use the player's own view.
+
+// 0.160–0.162: non-steering attack audit and deterministic initial scenarios.
+// Decisions are classified at entry/exit, launches at actual release, receptions
+// after the rule checks. Global geometry is evaluation only.
+const jlFresh=()=>({decisions:0,branches:{},launches:0,passForward:0,passBack:0,passLateral:0,shots:0,receipts:0,intended:0,progressReceipts:0,thirdEntries:0,boxEntries:0,shotWindows:0,shotBlocked:0,shotOutside:0,shotDeclined:0,samples:0,thirdSamples:0,boxSamples:0,errors:0});
+let jlStats=jlFresh(),jlScenario='free',jlPrevious=null,jlLastTick=null,jlPending=null;
+function jlReset(clear=false){jlPrevious=null;jlLastTick=null;jlPending=null;if(clear)jlStats=jlFresh();}
+function jlWatching(){return $('ft-enabled')?.checked&&!guided&&!restart&&!matchStopped;}
+function jlBranch(name){if(jlWatching())jlStats.branches[name]=(jlStats.branches[name]||0)+1;}
+function jlShotDiagnostic(goal,dist,lateral,normal){if(!jlWatching())return;if(dist>=25||lateral>=17)jlStats.shotOutside++;else if(!goal)jlStats.shotBlocked++;else{jlStats.shotWindows++;if(!normal)jlStats.shotDeclined++;}}
+function jlLaunch(p,f){if(!jlWatching())return;try{
+ jlPending=null;if(f.kind==='shot'){jlStats.shots++;return;}
+ if(f.kind!=='pass')return; jlStats.launches++;
+ const q=f.execution||{intendedX:f.tx,intendedY:f.ty},advance=(q.intendedX-p.x)*direction(p.t);
+ if(advance>3)jlStats.passForward++;else if(advance< -3)jlStats.passBack++;else jlStats.passLateral++;
+ jlPending={f,team:p.t,x:p.x,target:f.target};
+ }catch(_){jlStats.errors++;}}
+function jlReceipt(p,f){if(!jlWatching()||!jlPending||jlPending.f!==f)return;
+ const a=jlPending;jlPending=null;if(p.t!==a.team)return;
+ jlStats.receipts++;if(p===a.target)jlStats.intended++;if((p.x-a.x)*direction(p.t)>3)jlStats.progressReceipts++;
+}
+function jlTick(){
+ if(!jlWatching()){jlPrevious=null;jlPending=null;return;}
+ if(jlPending&&flight!==jlPending.f)jlPending=null;
+ if(!owner||flight){return;}
+ const tick=Math.round(elapsed*120);if(jlLastTick===tick||tick%24!==0)return;
+ jlLastTick=tick;
+ const gd=owner.t?owner.x:100-owner.x,third=gd<=100/3,box=gd<=16&&Math.abs(owner.y-32)<=20;
+ jlStats.samples++;if(third)jlStats.thirdSamples++;if(box)jlStats.boxSamples++;
+ if(jlPrevious&&jlPrevious.t===owner.t){if(third&&!jlPrevious.third)jlStats.thirdEntries++;if(box&&!jlPrevious.box)jlStats.boxEntries++;}
+ jlPrevious={t:owner.t,third,box};
+}
+// Synthetic starting conditions, not replayed DFL matches. Set all 22 players
+// once before kick-off of the test; subsequent movement is normal engine.
+const jlScenarios={
+ buildup:{label:'Salida bajo presión',holder:6,ball:[28,20],attack:[[5,32],[20,8],[17,24],[17,40],[20,56],[32,12],[28,20],[38,39],[47,10],[50,32],[47,54]],defense:[[95,32],[68,8],[70,25],[70,40],[68,56],[48,16],[46,32],[48,48],[35,9],[35,23],[40,48]]},
+ progression:{label:'Superación de línea media',holder:6,ball:[50,32],attack:[[5,32],[36,8],[29,24],[29,40],[36,56],[43,19],[50,32],[55,45],[68,9],[67,32],[68,55]],defense:[[95,32],[78,8],[79,24],[79,40],[78,56],[59,13],[60,26],[60,43],[43,8],[45,49],[47,58]]},
+ flank:{label:'Ataque por banda',holder:8,ball:[76,9],attack:[[5,32],[50,8],[46,24],[46,40],[50,56],[65,17],[60,32],[68,44],[76,9],[84,30],[80,54]],defense:[[96,32],[86,8],[89,24],[89,40],[86,56],[73,20],[72,32],[74,48],[56,10],[56,32],[56,54]]},
+ finish:{label:'Finalización frontal',holder:9,ball:[85,32],attack:[[5,32],[55,9],[50,24],[50,40],[55,55],[69,18],[70,32],[71,45],[82,10],[85,32],[82,54]],defense:[[97,32],[91,8],[91,19],[91,45],[91,56],[74,10],[73,25],[74,45],[57,12],[57,32],[57,52]]},
+ blocked:{label:'Remate con línea cerrada',holder:9,ball:[83,32],attack:[[5,32],[55,9],[50,24],[50,40],[55,55],[69,18],[70,32],[71,45],[82,10],[83,32],[82,54]],defense:[[97,32],[91,8],[89,32],[91,45],[91,56],[74,10],[73,25],[74,45],[57,12],[57,32],[57,52]]}
+};
+function jlPlaceScenario(key,t=0){
+ const s=jlScenarios[key];if(!s||![0,1].includes(t))throw Error('Situación no válida');
+ // Must be called after fresh start, so no stale rules/intent state.
+ for(const p of players){const pos=(p.t===t?s.attack:s.defense)[formationSlot(p)];p.x=t?100-pos[0]:pos[0];p.y=t?64-pos[1]:pos[1];p.vx=0;p.vy=0;p.bodyAngle=p.t?Math.PI:0;p.driveX=p.x;p.driveY=p.y;p.visualMemory=[];p.rivalMemory=[];delete p.intentAt;delete p.intentX;delete p.intentY;delete p.attackOrigin;delete p.attackSupport;delete p.attackBalance;delete p.defOrigin;delete p.defDuty;}
+ owner=team(t).find(p=>formationSlot(p)===s.holder);if(!owner)throw Error('Poseedor no disponible');
+ bx=owner.x;by=owner.y;ballHeight=0;lastTouchTeam=t;decision=.1;flight=null;loose=false;
+ jlScenario=key; jlReset(true);report('Laboratorio: '+s.label);render();
+}
+function jlStartScenario(key,t=0,modes=[]){
+ ftStartHybrid(false,false,false,false,false,0,false,modes);jlPlaceScenario(key,t);
+}
+
 let jmModes=new Set(),jmStats=jmFresh();
 function jmFresh(){return Object.fromEntries(Array.from({length:10},(_,i)=>[150+i,{checks:0,changes:0,rejects:0,errors:0}]));}
 function jmReset(clear=true){jmFlightReset();if(clear)jmStats=jmFresh();}
@@ -3520,10 +3577,10 @@ function ftSpatialSupport(p,tx,ty,order){
 
 
 
-function ftReset(reason,clear=false){try{ftShadow.reset(reason,clear);ftBall.reset(clear);ftAccess.reset(clear);ftReceiver.reset(clear);ftSpace.reset(clear);ftPolicyReset(clear);ftAttackReset(clear);ftTemporalReset(clear);jmFlightReset();if(clear){jmReset();ftWidthReset();ftNeuralGeneration++;ftNeuralStats=ftNeuralFresh();}ftFlightIdentity=null;}catch(_){}}
+function ftReset(reason,clear=false){try{ftShadow.reset(reason,clear);ftBall.reset(clear);ftAccess.reset(clear);ftReceiver.reset(clear);ftSpace.reset(clear);ftPolicyReset(clear);ftAttackReset(clear);ftTemporalReset(clear);jlReset(clear);jmFlightReset();if(clear){jmReset();ftWidthReset();ftNeuralGeneration++;ftNeuralStats=ftNeuralFresh();}ftFlightIdentity=null;}catch(_){}}
 function ftObserve(){
   if(ftPolicyMode)ftPolicyTick();
-  ftAttackTick();
+  ftAttackTick();jlTick();
   if(!$('ft-enabled')?.checked)return;
   try{
     if(flight!==ftFlightIdentity){ftFlightIdentity=flight;ftFlightSerial++;}
@@ -3547,6 +3604,7 @@ function ftRender(){
     const rr=ftReceiver.report(),rs=rr.stats,rl=rr.latest;
     $('ft-width-state').textContent='Amplitud funcional '+(ftWidthMode?'activa':'desactivada')+' · cambios muestreados '+ftWidthStats.changes+'/'+ftWidthStats.checks;
     $('jm-state').textContent='Laboratorio táctico · '+[...jmModes].join(',')+' · '+Object.entries(jmStats).map(([v,s])=>v+': '+s.changes+'/'+s.checks).join(' · ');
+    $('jl-state').textContent='Situación '+jlScenario+' · decisiones '+jlStats.decisions+' · pases progresivos recibidos '+jlStats.progressReceipts+' · ventanas de tiro '+jlStats.shotWindows+' · tiros '+jlStats.shots+' · decisiones: '+Object.entries(jlStats.branches).map(([k,v])=>k+' '+v).join(' / ');
     const nn=ftNeuralStats,fmt=x=>nn.n?(x/nn.n).toFixed(3)+' m':'—';$('ft-neural-state').textContent=ftNeuralMessage+' · '+nn.n+' jugadores evaluados · neuronal '+fmt(nn.neuralSum)+' · Ridge '+fmt(nn.ridgeSum)+' · velocidad '+fmt(nn.cvSum)+' · errores '+nn.errors;
     $('ft-phase-state').textContent='Espacios de fase · '+ftTemporalPhase.frames+' muestras · I/AM/C '+(ftPhaseLatest?.counts.join('/')??'—')+' · apoyos complementarios '+ftTemporalPhase.complementary+'/'+ftTemporalPhase.pairFrames+' · errores '+ftTemporalPhase.errors;
     $('ft-attack-state').textContent='Ataque: '+ftAttackStats.third+'/'+ftAttackStats.decisions+' decisiones en último tercio · ventanas de tiro '+ftAttackStats.windows+' · conducciones experimentales '+ftAttackStats.applied;
@@ -3564,7 +3622,7 @@ function ftRender(){
 }
 const ftPanel=document.createElement('details');
 ftPanel.className='decision-panel';
-ftPanel.innerHTML='<summary><strong>Fase Tracking 1.61 · laboratorio conjunto experimental</strong></summary><p><label><input type="checkbox" id="ft-enabled"> Activar observador (no modifica el juego)</label> <button id="ft-reset" type="button">Limpiar medición</button></p><p><button id="ft-calibrate" type="button">Iniciar prueba libre calibrada</button> <button id="ft-support-exp" type="button">Prueba calibrada + apoyos (experimental)</button> <button id="ft-role" type="button">Prueba perfiles por puesto (experimental)</button> <button id="ft-collective" type="button" disabled>Coordinación: en evaluación</button> <button id="ft-space-exp" type="button" disabled>Control espacial activo: en evaluación</button> <button id="ft-policy" type="button" disabled>Decisión predictiva: en evaluación</button> <button id="ft-attack" type="button" disabled>Progresión activa: en evaluación</button> <button id="ft-width" type="button" disabled>Amplitud funcional: en evaluación</button> <button id="ft-return" type="button">Volver al motor original</button></p><p id="ft-hybrid-state">Motor original</p><small>Iniciar una prueba reinicia la situación y activa el modo libre. Los límites de velocidad y aceleración se aplican a la ejecución y a las estimaciones del motor, no al modelo neuronal. El ajuste lateral opcional de apoyos es una hipótesis no validada. La coordinación colectiva permanece desactivada. Los parámetros por puesto son referencias nominales, no capacidades máximas medidas. Volver al modo guiado o reiniciar desactiva la calibración.</small><p id="ft-state" role="status">Desactivado</p><p id="ft-errors"></p><p id="ft-extra"></p><p id="ft-ball-state" aria-live="off"></p><p id="ft-access-state" aria-live="off"></p><p id="ft-receiver-state" aria-live="off"></p><p id="ft-space-state" aria-live="off"></p><p id="ft-policy-state" aria-live="off"></p><p id="ft-attack-state" aria-live="off"></p><p id="ft-phase-state" aria-live="off"></p><p id="ft-width-state" aria-live="off"></p><p id="jm-state" aria-live="off"></p><small>Laboratorio 0.150–0.159: diez ensayos independientes de ataque, transición defensiva, intercepción causal y estabilidad de ayudas. Desactivados en uso normal; contadores de evaluaciones, no eventos únicos.</small><br><small>0.149: protección suave de la amplitud ya asignada; no altera coberturas, apoyos, órdenes ni complementariedad interior/exterior. Ensayo no validado.</small><br><p><label>Modelo neuronal 1.23 (JSON local) <input type="file" id="ft-neural-file" accept=".json,application/json"></label> <button id="ft-neural-unload" type="button">Descargar de memoria</button></p><p id="ft-neural-state" aria-live="off">Modelo no cargado</p><small>1.49: red temporal con mensajes de vecinos, inferencia local opcional, comparación con Ridge y velocidad constante sobre los mismos jugadores. No modifica decisiones. Cargue modelo_neuronal_1_49.json.</small><br><small>1.47: seguimiento de transiciones entre intervención, ayuda mutua y cooperación; complementariedad geométrica de dos apoyos. No sustituye las funciones tácticas.</small><br><small>1.46: diagnóstico de progresión y remate; ensayo activo bloqueado hasta validar.</small><br><small>Decisión 1.45: desempate restringido entre receptores visibles de la misma categoría de pase; no usa el mapa global ni altera las prioridades del motor. Experimental.</small><br><small>Control dinámico 1.44: 48 celdas, seis zonas desde portería azul hacia roja; para rojo se invierte la numeración relativa. El mapa global es diagnóstico. El ajuste local opcional usa únicamente percepción propia; no es una probabilidad de dominio.</small><br><small>Ranking 1.43: receptores visibles, riesgo de pase, espacio, perfil corporal y margen temporal estimado. Seguridad/continuidad/progresión son etiquetas geométricas provisionales, no intención táctica validada. No altera las elecciones del motor.</small><br><small>Accesibilidad 1.42: estimación experimental desde posiciones visibles, orientación, velocidad inicial y tiempo de llegada. No son probabilidades ni órdenes de intervención.</small><br><small>El predictor del balón observa pases rasos y controles por separado; no modifica los destinos ni las reglas de recepción. Los contactos y las interrupciones cancelan los horizontes pendientes.</small><br><small>Ridge entrenado en DFL. Historial a 5 Hz de tiempo simulado y predicción a +1 s; solo balón controlado en suelo. Comparación con el propio simulador, no con un partido real. Accesibilidad/receptores/control son aproximaciones geométricas en sombra; no órdenes ni intenciones. Conversión de 100×64 unidades a 105×68 m y orientación transversal aún por contrastar.</small>';
+ftPanel.innerHTML='<summary><strong>Fase Tracking 1.64 · laboratorio conjunto experimental</strong></summary><p><label><input type="checkbox" id="ft-enabled"> Activar observador (no modifica el juego)</label> <button id="ft-reset" type="button">Limpiar medición</button></p><p><button id="ft-calibrate" type="button">Iniciar prueba libre calibrada</button> <button id="ft-support-exp" type="button">Prueba calibrada + apoyos (experimental)</button> <button id="ft-role" type="button">Prueba perfiles por puesto (experimental)</button> <button id="ft-collective" type="button" disabled>Coordinación: en evaluación</button> <button id="ft-space-exp" type="button" disabled>Control espacial activo: en evaluación</button> <button id="ft-policy" type="button" disabled>Decisión predictiva: en evaluación</button> <button id="ft-attack" type="button" disabled>Progresión activa: en evaluación</button> <button id="ft-width" type="button" disabled>Amplitud funcional: en evaluación</button> <button id="ft-return" type="button">Volver al motor original</button></p><p id="ft-hybrid-state">Motor original</p><small>Iniciar una prueba reinicia la situación y activa el modo libre. Los límites de velocidad y aceleración se aplican a la ejecución y a las estimaciones del motor, no al modelo neuronal. El ajuste lateral opcional de apoyos es una hipótesis no validada. La coordinación colectiva permanece desactivada. Los parámetros por puesto son referencias nominales, no capacidades máximas medidas. Volver al modo guiado o reiniciar desactiva la calibración.</small><p id="ft-state" role="status">Desactivado</p><p id="ft-errors"></p><p id="ft-extra"></p><p id="ft-ball-state" aria-live="off"></p><p id="ft-access-state" aria-live="off"></p><p id="ft-receiver-state" aria-live="off"></p><p id="ft-space-state" aria-live="off"></p><p id="ft-policy-state" aria-live="off"></p><p id="ft-attack-state" aria-live="off"></p><p id="ft-phase-state" aria-live="off"></p><p id="ft-width-state" aria-live="off"></p><p id="jm-state" aria-live="off"></p><p><label>Situación reproducible <select id="jl-case"><option value="buildup">Salida bajo presión</option><option value="progression">Superación de línea media</option><option value="flank">Ataque por banda</option><option value="finish">Finalización frontal</option><option value="blocked">Remate con línea cerrada</option></select></label> <label>Equipo <select id="jl-side"><option value="0">Azul</option><option value="1">Rojo</option></select></label> <button id="jl-start" type="button">Iniciar situación calibrada</button></p><p id="jl-state" aria-live="off"></p><small>Escenarios sintéticos de laboratorio; no reproducción de partidos reales. Recolocación inicial únicamente. Auditoría de decisiones y recepciones posteriores al control reglamentario.</small><br><small>Laboratorio 0.150–0.159: diez ensayos independientes de ataque, transición defensiva, intercepción causal y estabilidad de ayudas. Desactivados en uso normal; contadores de evaluaciones, no eventos únicos.</small><br><small>0.149: protección suave de la amplitud ya asignada; no altera coberturas, apoyos, órdenes ni complementariedad interior/exterior. Ensayo no validado.</small><br><p><label>Modelo neuronal 1.23 (JSON local) <input type="file" id="ft-neural-file" accept=".json,application/json"></label> <button id="ft-neural-unload" type="button">Descargar de memoria</button></p><p id="ft-neural-state" aria-live="off">Modelo no cargado</p><small>1.49: red temporal con mensajes de vecinos, inferencia local opcional, comparación con Ridge y velocidad constante sobre los mismos jugadores. No modifica decisiones. Cargue modelo_neuronal_1_49.json.</small><br><small>1.47: seguimiento de transiciones entre intervención, ayuda mutua y cooperación; complementariedad geométrica de dos apoyos. No sustituye las funciones tácticas.</small><br><small>1.46: diagnóstico de progresión y remate; ensayo activo bloqueado hasta validar.</small><br><small>Decisión 1.45: desempate restringido entre receptores visibles de la misma categoría de pase; no usa el mapa global ni altera las prioridades del motor. Experimental.</small><br><small>Control dinámico 1.44: 48 celdas, seis zonas desde portería azul hacia roja; para rojo se invierte la numeración relativa. El mapa global es diagnóstico. El ajuste local opcional usa únicamente percepción propia; no es una probabilidad de dominio.</small><br><small>Ranking 1.43: receptores visibles, riesgo de pase, espacio, perfil corporal y margen temporal estimado. Seguridad/continuidad/progresión son etiquetas geométricas provisionales, no intención táctica validada. No altera las elecciones del motor.</small><br><small>Accesibilidad 1.42: estimación experimental desde posiciones visibles, orientación, velocidad inicial y tiempo de llegada. No son probabilidades ni órdenes de intervención.</small><br><small>El predictor del balón observa pases rasos y controles por separado; no modifica los destinos ni las reglas de recepción. Los contactos y las interrupciones cancelan los horizontes pendientes.</small><br><small>Ridge entrenado en DFL. Historial a 5 Hz de tiempo simulado y predicción a +1 s; solo balón controlado en suelo. Comparación con el propio simulador, no con un partido real. Accesibilidad/receptores/control son aproximaciones geométricas en sombra; no órdenes ni intenciones. Conversión de 100×64 unidades a 105×68 m y orientación transversal aún por contrastar.</small>';
 $('status').insertAdjacentElement('afterend',ftPanel);
 $('ft-enabled').onchange=()=>{ftShadow.setEnabled($('ft-enabled').checked);ftBall.setEnabled($('ft-enabled').checked);ftAccess.setEnabled($('ft-enabled').checked);ftReceiver.setEnabled($('ft-enabled').checked);ftSpace.setEnabled($('ft-enabled').checked);ftTemporalReset(true);ftAttackReset(true);ftNeuralGeneration++;ftNeuralStats=ftNeuralFresh();$('ft-state').textContent=$('ft-enabled').checked?'Esperando historial continuo':'Desactivado';$('ft-errors').textContent='';$('ft-extra').textContent='';$('ft-ball-state').textContent='';$('ft-access-state').textContent='';$('ft-receiver-state').textContent='';$('ft-space-state').textContent='';$('ft-policy-state').textContent='';$('ft-attack-state').textContent='';$('ft-phase-state').textContent='';$('ft-width-state').textContent='';ftRender();};
 $('ft-reset').onclick=()=>{ftReset('Medición reiniciada',true);ftRender();};
@@ -3576,6 +3634,7 @@ $('ft-space-exp').onclick=null;
 $('ft-policy').onclick=null;
 $('ft-neural-file').onchange=async e=>{try{const file=e.target.files?.[0];if(!file||file.size>1000000)throw Error('Archivo no válido o demasiado grande');ftLoadNeural(JSON.parse(await file.text()));}catch(_){ftUnloadNeural();ftNeuralMessage='Modelo incompatible; no se activa';} $('ft-neural-state').textContent=ftNeuralMessage;ftRender();};
 $('ft-neural-unload').onclick=()=>{ftUnloadNeural();$('ft-neural-file').value='';$('ft-neural-state').textContent=ftNeuralMessage;ftRender();};
+$('jl-start').onclick=()=>{jlStartScenario($('jl-case').value,Number($('jl-side').value));ftRender();};
 $('ft-return').onclick=()=>{startSituation();ftRender();};
 
 startSituation();requestAnimationFrame(frame);

@@ -26,7 +26,7 @@ try:
             page.goto(url, wait_until="domcontentloaded")
             expect(page.locator("#pitch")).to_be_visible()
             expect(page.locator("#players > g.player")).to_have_count(22)
-            page.get_by_text("Fase Tracking 1.91", exact=False).first.click()
+            page.get_by_text("Fase Tracking 1.92", exact=False).first.click()
             expect(page.locator("#ft-enabled")).not_to_be_checked()
             expect(page.locator("#ft-hybrid-state")).to_contain_text("Motor original")
             expect(page.locator("#ft-collective")).to_be_disabled()
@@ -56,7 +56,24 @@ try:
             page.wait_for_timeout(400)
             assert page.locator("#clock").inner_text() == paused, "Clock moved while paused"
             page.locator("#pause").click()
+            # Recorder uses simulated time, not wall-clock; explicit opt-in and export.
+            page.locator("#ft-record-start").click()
+            expect(page.locator("#ft-record-status")).to_contain_text("Grabando")
+            page.wait_for_function("parseInt(document.getElementById('ft-record-status').textContent.split(':')[1]) >= 3", timeout=15000)
+            page.locator("#ft-record-stop").click()
+            with page.expect_download() as info:
+                page.locator("#ft-record-export").click()
+            download = info.value
+            data = json.loads(download.path().read_text())
+            assert data["schema"] == "fase-manager-tracking-v1" and data["complete"]
+            assert data["sampleHz"] == 5 and len(data["frames"]) >= 3
+            assert len(data["frames"][0]["players"]) == 22
+            assert all(b["tick"] - a["tick"] == 24 for a, b in zip(data["frames"], data["frames"][1:]))
+            assert data["context"]["mode"] == "calibrated"
+            page.locator("#ft-record-start").click()
             page.locator("#ft-role").click()
+            expect(page.locator("#ft-record-export")).to_be_enabled()
+
             expect(page.locator("#ft-hybrid-state")).to_contain_text("perfiles por puesto")
             for formation in ("4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"):
                 page.locator("#system-blue").select_option(formation)

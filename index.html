@@ -527,7 +527,7 @@ function assessAdvantage(){
 const inPenaltyArea=(t,x,y)=>x>=0&&x<=100&&(t===0?x<=16.5:x>=83.5)&&Math.abs(y-32)<=20.16;
 // Episodio de entrada explícito: estar cerca no basta para producir una falta.
 // Solo se representa una entrada baja con error de sincronización, sin fuerza excesiva.
-function resolveChallenge(defender,carrier,timing=random()){
+function resolveChallenge(defender,carrier,timing=jxDraw('challenge_result',defender.id)){
  if(matchStopped||restart||defender.sentOff||carrier.sentOff||owner!==carrier||defender.t===carrier.t||defender.cool>0||d(defender,carrier)>=2.8)return 'none';
  defender.cool=.65;
  const gap=d(defender,carrier),protect=techAction&&techAction.actor===carrier&&techAction.kind==='protect';
@@ -617,16 +617,16 @@ function adjudicateExit(hit){
   if(hit.side===goalSide&&Math.abs(hit.y-32)+laws.radius<laws.goalHalf&&hit.z+laws.radius<laws.crossbar)confirmAdvantage('gol');
   else if(recallAdvantage('balón fuera antes de obtener beneficio'))return;
  }
- if(hit.side==='top'||hit.side==='bottom'){beginRestart('throw',1-lastTouchTeam,clamp(hit.x,0,100),hit.side==='top'?0:64,'Balón completamente fuera por banda');return;}
+ if(hit.side==='top'||hit.side==='bottom'){jxFinishShot('shotOut');beginRestart('throw',1-lastTouchTeam,clamp(hit.x,0,100),hit.side==='top'?0:64,'Balón completamente fuera por banda');return;}
  const defending=hit.side==='left'?0:1,attacking=1-defending;
  const goal=Math.abs(hit.y-32)+laws.radius<laws.goalHalf&&hit.z+laws.radius<laws.crossbar;
  if(goal){
   if(restartGuard&&(restartGuard.kind==='throw'||restartGuard.kind==='indirect'||defending===restartGuard.t)){
-   beginRestart(defending===restartGuard.t?'corner':'goalKick',defending===restartGuard.t?attacking:defending,hit.x,hit.y,'No vale gol directo de esta reanudación');return;
+   jxFinishShot('shotOther');beginRestart(defending===restartGuard.t?'corner':'goalKick',defending===restartGuard.t?attacking:defending,hit.x,hit.y,'No vale gol directo de esta reanudación');return;
   }
-  score[attacking]++;resetKickoff(defending);lastRuling='Gol '+(attacking?'rojo':'azul')+' · '+restartName('kickoff')+' '+(defending?'rojo':'azul');report(lastRuling);return;
+  jxFinishShot(jxShot?.team===attacking?'shotGoals':'shotOther');score[attacking]++;resetKickoff(defending);lastRuling='Gol '+(attacking?'rojo':'azul')+' · '+restartName('kickoff')+' '+(defending?'rojo':'azul');report(lastRuling);return;
  }
- const corner=lastTouchTeam===defending;
+ jxFinishShot('shotOut');const corner=lastTouchTeam===defending;
  beginRestart(corner?'corner':'goalKick',corner?attacking:defending,hit.x,hit.y,'Balón completamente fuera por línea de meta');
 }
 function restartTarget(p,r){
@@ -670,14 +670,14 @@ function advanceRestart(dt){
  if(!ready||r.age<1.2)return;
  if(r.kind==='penalty'){
   const p=players[r.taker];
-  kickTo(p,r.t===0?102:-2,32+(random()-.5)*9,'shot',null,'penalty');
+  kickTo(p,r.t===0?102:-2,32+(jxDraw('penalty_error',p.id)-.5)*9,'shot',null,'penalty');
   if(flight)finish();return;
  }
  const p=players[r.taker],mates=team(r.t).filter(q=>q!==p);
  // Reanudación automática válida; las decisiones del usuario llegan tras la recepción.
  const target=mates.sort((a,b)=>d(p,a)-d(p,b)||a.id-b.id)[0];
  const shortBlocked=opp(r.t).some(q=>d(q,target)<7);
- if(r.kind==='goalKick'&&(shortBlocked||random()<.6))goalkeeperLong(p,r.kind);
+ if(r.kind==='goalKick'&&(shortBlocked||jxDraw('restart_choice',p.id)<.6))goalkeeperLong(p,r.kind);
  else kickTo(p,target.x,target.y,'pass',target,r.kind);
  if(r.kind==='throw')kickState(p).loft=2;
  if(flight)finish();
@@ -1009,7 +1009,7 @@ function advanceKickPreparation(){
  if(flight)Object.assign(flight,k.meta);
 }
 function clearBall(p,height=0){
- (height>0?releaseKick:kickTo)(p,clamp(p.x+direction(p.t)*(32+random()*16),2,98),clamp(p.y+(random()-.5)*30,2,62),'pass');
+ (height>0?releaseKick:kickTo)(p,clamp(p.x+direction(p.t)*(32+jxDraw('clear_length',p.id)*16),2,98),clamp(p.y+(jxDraw('clear_angle',p.id)-.5)*30,2,62),'pass');
  kickState(p).loft=6;kickState(p).startHeight=height;ballHeight=height;kickState(p).clearance=true;
  p.controlUntil=elapsed;p.controlDuration=0;
  report((p.t?'Rojo':'Azul')+' #'+p.n+(height>0?' despeja de cabeza':' despeja en largo'));
@@ -1036,14 +1036,14 @@ function aerialContact(p,f,z){
  if(!aerialEligible(p,f,z))return false;
  // Fallar el salto no es tocar el balón; no modifica autoría ni fuera de juego.
  const pressure=opp(p.t).filter(q=>d(q,p)<3).length;
- if(random()>clamp(.82-pressure*.1,.15,.9)){p.cool=.25;report('#'+p.n+' no alcanza el cabeceo');return true;}
+ if(jxDraw('aerial_contact',p.id)>clamp(.82-pressure*.1,.15,.9)){p.cool=.25;report('#'+p.n+' no alcanza el cabeceo');return true;}
  capture(p,'contacta de cabeza');
  if(owner!==p)return true; // Fuera de juego u otra infracción.
  if(p.t!==f.t){clearBall(p,z);return true;}
  p.controlUntil=elapsed;p.controlDuration=0;
- const error=(random()-.5)*(5+pressure*3+(p.t?p.x:100-p.x)*.12);
+ const error=(jxDraw('header_error',p.id)-.5)*(5+pressure*3+(p.t?p.x:100-p.x)*.12);
  releaseKick(p,p.t?-2:102,32+error,'shot');
- flight.startHeight=z;ballHeight=z;flight.endHeight=.3+random()*3;flight.header=true;
+ flight.startHeight=z;ballHeight=z;flight.endHeight=.3+jxDraw('header_height',p.id)*3;flight.header=true;
  report((p.t?'Rojo':'Azul')+' #'+p.n+' remata de cabeza a portería');
  return true;
 }
@@ -2205,7 +2205,7 @@ function update(dt){if(matchStopped){running=false;syncControls();return;}elapse
  if(owner){bx=owner.x;by=owner.y;if(decision<=0&&(!guided||(owner.t===1&&trialTime<2)))chooseAction(owner);
  // Un pase o tiro deja el balón en vuelo y owner pasa a null.
  if(owner){const rivals=opp(owner.t).filter(p=>!isKeeper(p)&&p.cool===0);const nearestR=nearest(owner,rivals);
- if(!(owner.keeperReceipt==='blocaje'&&elapsed-owner.receivedAt<=8&&inPenaltyArea(owner.t,owner.x,owner.y)&&Math.hypot((owner.driveX??owner.x)-owner.x,(owner.driveY??owner.y)-owner.y)<1)&&nearestR&&d(owner,nearestR)<2.8&&random()<dt*(d(owner,nearestR)<1.7?.70:.27)*(techAction&&techAction.actor===owner&&techAction.kind==='protect'?.4:1)){resolveChallenge(nearestR,owner);}}}
+ if(!(owner.keeperReceipt==='blocaje'&&elapsed-owner.receivedAt<=8&&inPenaltyArea(owner.t,owner.x,owner.y)&&Math.hypot((owner.driveX??owner.x)-owner.x,(owner.driveY??owner.y)-owner.y)<1)&&nearestR&&d(owner,nearestR)<2.8&&jxDraw('challenge_attempt',nearestR.id)<dt*(d(owner,nearestR)<1.7?.70:.27)*(techAction&&techAction.actor===owner&&techAction.kind==='protect'?.4:1)){resolveChallenge(nearestR,owner);}}}
  if(restart)return;
  advanceTechnique(dt);
  movement(dt);
@@ -2223,7 +2223,7 @@ function update(dt){if(matchStopped){running=false;syncControls();return;}elapse
   return {p,u,gap:Math.hypot(p.x-old.x-u*vx,p.y-old.y-u*vy),z:old.z+(ballHeight-old.z)*u};
  }).filter(c=>(c.z<=1.4||aerialEligible(c.p,f,c.z)||isKeeper(c.p)&&inPenaltyArea(c.p.t,c.p.x,c.p.y)&&c.z<=2.8)&&c.gap<(c.p.t===f.t?2.2:1.65)).sort((a,b)=>a.u-b.u||a.gap-b.gap);
  if(touches.length){const {p,z}=touches[0];ftAccess.contact(f,p,elapsed);ftReceiver.contact(f,p);ftPolicyContact(f,p);if(!aerialContact(p,f,z))capture(p,isKeeper(p)&&f.kind==='shot'?'detiene el remate':p.t===f.t?'recibe':'intercepta');}
- if(flight===f&&hit){jxExit(hit);adjudicateExit(hit);return;}
+ if(flight===f&&hit){adjudicateExit(hit);return;}
  if(flight===f&&a>=1){flight=null;loose=true;ballHeight=0;report('Balón suelto: disputa por la recepción');}
  }
  if(restart)return;
@@ -3260,11 +3260,11 @@ function jxRecordLaunch(p,f){
  if(f.kind==='shot'){jxFinishShot('shotCensored');jxStats.shots++;jxStats.shotDistanceSum+=Math.hypot((p.t?0:100)-p.x,32-p.y)*1.05;jxStats.shotDelaySum+=Math.max(0,elapsed-(jxShotRequest?.id===p.id?jxShotRequest.time:elapsed));jxShot={f,team:p.t};jxShotRequest=null;}
 }
 function jxRecordReceipt(p,f){
- if(!jlWatching())return;
+ const watching=jlWatching();if(!watching&&!jmOn(173))return;
  if(jxShot&&jxShot.f===f)jxFinishShot(p.t!==f.t?(isKeeper(p)?'shotSaved':'shotBlocked'):'shotOther');
  if(!f||f.kind!=='pass'||f.loft||f.t!==p.t||p===f.from){jxChain=null;return;}
  const row={a:f.from.id,b:p.id,t:p.t,time:elapsed,fromX:f.x,toX:p.x};
- if(jxChain&&jxChain.t===row.t&&jxChain.b===row.a&&elapsed-jxChain.time<=3){
+ if(watching&&jxChain&&jxChain.t===row.t&&jxChain.b===row.a&&elapsed-jxChain.time<=3){
   if(jxChain.a===row.b)jxStats.wallChains++;
   else{jxStats.chains++;if((row.toX-jxChain.fromX)*direction(p.t)>5)jxStats.forwardChains++;}
  }
@@ -3276,7 +3276,7 @@ function jxExit(hit){
  const goal=attacking===jxShot.team&&Math.abs(hit.y-32)+laws.radius<laws.goalHalf&&hit.z+laws.radius<laws.crossbar&&!restartGuard;
  jxFinishShot(goal?'shotGoals':'shotOut');
 }
-function jxTick(){if(!jlWatching()){jxEndWait();jxChain=null;return;}if(jxWait&&owner?.id!==jxWait.id)jxEndWait();if(jxShot&&flight!==jxShot.f)jxFinishShot('shotCensored');if(jxChain&&elapsed-jxChain.time>3)jxChain=null;}
+function jxTick(){if(!jlWatching()){jxEndWait();if(!jmOn(173))jxChain=null;}if(jxWait&&owner?.id!==jxWait.id)jxEndWait();if(jxShot&&flight!==jxShot.f)jxFinishShot('shotCensored');if(jxChain&&elapsed-jxChain.time>3)jxChain=null;}
 // 0.172: replace repeated waiting only if a safe visible forward outlet is
 // already executable; no forced release without a passing option.
 function jxEarly(p,exits,view,early){
@@ -3757,7 +3757,7 @@ const ftPanel=document.createElement('details');
 ftPanel.className='decision-panel';
 ftPanel.innerHTML='<summary><strong>Fase Tracking 1.80 · laboratorio conjunto experimental</strong></summary><p><label><input type="checkbox" id="ft-enabled"> Activar observador (no modifica el juego)</label> <button id="ft-reset" type="button">Limpiar medición</button></p><p><button id="ft-calibrate" type="button">Iniciar prueba libre calibrada</button> <button id="ft-support-exp" type="button">Prueba calibrada + apoyos (experimental)</button> <button id="ft-role" type="button">Prueba perfiles por puesto (experimental)</button> <button id="ft-collective" type="button" disabled>Coordinación: en evaluación</button> <button id="ft-space-exp" type="button" disabled>Control espacial activo: en evaluación</button> <button id="ft-policy" type="button" disabled>Decisión predictiva: en evaluación</button> <button id="ft-attack" type="button" disabled>Progresión activa: en evaluación</button> <button id="ft-width" type="button" disabled>Amplitud funcional: en evaluación</button> <button id="ft-return" type="button">Volver al motor original</button></p><p id="ft-hybrid-state">Motor original</p><small>Iniciar una prueba reinicia la situación y activa el modo libre. Los límites de velocidad y aceleración se aplican a la ejecución y a las estimaciones del motor, no al modelo neuronal. El ajuste lateral opcional de apoyos es una hipótesis no validada. La coordinación colectiva permanece desactivada. Los parámetros por puesto son referencias nominales, no capacidades máximas medidas. Volver al modo guiado o reiniciar desactiva la calibración.</small><p id="ft-state" role="status">Desactivado</p><p id="ft-errors"></p><p id="ft-extra"></p><p id="ft-ball-state" aria-live="off"></p><p id="ft-access-state" aria-live="off"></p><p id="ft-receiver-state" aria-live="off"></p><p id="ft-space-state" aria-live="off"></p><p id="ft-policy-state" aria-live="off"></p><p id="ft-attack-state" aria-live="off"></p><p id="ft-phase-state" aria-live="off"></p><p id="ft-width-state" aria-live="off"></p><p id="jm-state" aria-live="off"></p><p><label>Situación reproducible <select id="jl-case"><option value="buildup">Salida bajo presión</option><option value="progression">Superación de línea media</option><option value="flank">Ataque por banda</option><option value="finish">Finalización frontal</option><option value="blocked">Remate con línea cerrada</option></select></label> <label>Equipo <select id="jl-side"><option value="0">Azul</option><option value="1">Rojo</option></select></label> <label>Semilla <input id="jx-seed" type="number" value="4701" min="0" max="4294967295"></label> <button id="jl-start" type="button">Iniciar situación calibrada</button></p><p id="jl-state" aria-live="off"></p><p id="jx-state" aria-live="off"></p><small>0.170–0.178: aleatoriedad separada para decisiones y errores de pase/remate en laboratorio, secuencias A-B-C y resolución de tiros. No equivale a xG ni valida intenciones.</small><br><small>0.160–0.169: escenarios sintéticos y ensayos ofensivos; no reproducción de partidos reales. 0.169: ningún nuevo ensayo activo ha superado la evaluación; se conserva el motor calibrado de referencia. Los ensayos 0.163–0.168 siguen disponibles en las pruebas internas. Recolocación inicial únicamente. Auditoría de decisiones y recepciones posteriores al control reglamentario.</small><br><small>Laboratorio 0.150–0.159: diez ensayos independientes de ataque, transición defensiva, intercepción causal y estabilidad de ayudas. Desactivados en uso normal; contadores de evaluaciones, no eventos únicos.</small><br><small>0.149: protección suave de la amplitud ya asignada; no altera coberturas, apoyos, órdenes ni complementariedad interior/exterior. Ensayo no validado.</small><br><p><label>Modelo neuronal 1.23 (JSON local) <input type="file" id="ft-neural-file" accept=".json,application/json"></label> <button id="ft-neural-unload" type="button">Descargar de memoria</button></p><p id="ft-neural-state" aria-live="off">Modelo no cargado</p><small>1.49: red temporal con mensajes de vecinos, inferencia local opcional, comparación con Ridge y velocidad constante sobre los mismos jugadores. No modifica decisiones. Cargue modelo_neuronal_1_49.json.</small><br><small>1.47: seguimiento de transiciones entre intervención, ayuda mutua y cooperación; complementariedad geométrica de dos apoyos. No sustituye las funciones tácticas.</small><br><small>1.46: diagnóstico de progresión y remate; ensayo activo bloqueado hasta validar.</small><br><small>Decisión 1.45: desempate restringido entre receptores visibles de la misma categoría de pase; no usa el mapa global ni altera las prioridades del motor. Experimental.</small><br><small>Control dinámico 1.44: 48 celdas, seis zonas desde portería azul hacia roja; para rojo se invierte la numeración relativa. El mapa global es diagnóstico. El ajuste local opcional usa únicamente percepción propia; no es una probabilidad de dominio.</small><br><small>Ranking 1.43: receptores visibles, riesgo de pase, espacio, perfil corporal y margen temporal estimado. Seguridad/continuidad/progresión son etiquetas geométricas provisionales, no intención táctica validada. No altera las elecciones del motor.</small><br><small>Accesibilidad 1.42: estimación experimental desde posiciones visibles, orientación, velocidad inicial y tiempo de llegada. No son probabilidades ni órdenes de intervención.</small><br><small>El predictor del balón observa pases rasos y controles por separado; no modifica los destinos ni las reglas de recepción. Los contactos y las interrupciones cancelan los horizontes pendientes.</small><br><small>Ridge entrenado en DFL. Historial a 5 Hz de tiempo simulado y predicción a +1 s; solo balón controlado en suelo. Comparación con el propio simulador, no con un partido real. Accesibilidad/receptores/control son aproximaciones geométricas en sombra; no órdenes ni intenciones. Conversión de 100×64 unidades a 105×68 m y orientación transversal aún por contrastar.</small>';
 $('status').insertAdjacentElement('afterend',ftPanel);
-$('ft-enabled').onchange=()=>{ftShadow.setEnabled($('ft-enabled').checked);ftBall.setEnabled($('ft-enabled').checked);ftAccess.setEnabled($('ft-enabled').checked);ftReceiver.setEnabled($('ft-enabled').checked);ftSpace.setEnabled($('ft-enabled').checked);ftTemporalReset(true);ftAttackReset(true);jlReset(true);ftNeuralGeneration++;ftNeuralStats=ftNeuralFresh();$('ft-state').textContent=$('ft-enabled').checked?'Esperando historial continuo':'Desactivado';$('ft-errors').textContent='';$('ft-extra').textContent='';$('ft-ball-state').textContent='';$('ft-access-state').textContent='';$('ft-receiver-state').textContent='';$('ft-space-state').textContent='';$('ft-policy-state').textContent='';$('ft-attack-state').textContent='';$('ft-phase-state').textContent='';$('ft-width-state').textContent='';$('jl-state').textContent='';ftRender();};
+$('ft-enabled').onchange=()=>{ftShadow.setEnabled($('ft-enabled').checked);ftBall.setEnabled($('ft-enabled').checked);ftAccess.setEnabled($('ft-enabled').checked);ftReceiver.setEnabled($('ft-enabled').checked);ftSpace.setEnabled($('ft-enabled').checked);ftTemporalReset(true);ftAttackReset(true);jlReset(true);jxReset(true);ftNeuralGeneration++;ftNeuralStats=ftNeuralFresh();$('ft-state').textContent=$('ft-enabled').checked?'Esperando historial continuo':'Desactivado';$('ft-errors').textContent='';$('ft-extra').textContent='';$('ft-ball-state').textContent='';$('ft-access-state').textContent='';$('ft-receiver-state').textContent='';$('ft-space-state').textContent='';$('ft-policy-state').textContent='';$('ft-attack-state').textContent='';$('ft-phase-state').textContent='';$('ft-width-state').textContent='';$('jl-state').textContent='';ftRender();};
 $('ft-reset').onclick=()=>{ftReset('Medición reiniciada',true);ftRender();};
 $('ft-calibrate').onclick=()=>{ftStartHybrid(false);ftRender();};
 $('ft-support-exp').onclick=()=>{ftStartHybrid(true);ftRender();};

@@ -1134,7 +1134,7 @@ function chooseAction(p){
  if(wall&&p===wall.target){
   const ret=jlTrial(264,()=>pos264Return(p,mates,view,wall));
   if(ret){pos264Wall=null;jlBranch('box_wall_return');kickTo(p,ret.x,ret.y,'pass',ret.actual);report('#'+p.n+' devuelve la pared hacia #'+ret.actual.n);return;}
-  if(elapsed<wall.until-.6&&perceivedSpace(p,view)>=5){p.driveX=p.x;p.driveY=p.y;decision=.12;return;}
+  if(elapsed<wall.until-.45&&perceivedSpace(p,view)>=5){p.driveX=p.x;p.driveY=p.y;p.scanAngle=Math.atan2(wall.run.y-p.y,wall.run.x-p.x);p.scanUntil=elapsed+.15;decision=.12;return;}
   pos264Wall=null;
  }
  const forwardCarry=jmOn(260)&&(!jmOn(262)||goalDist>30)?jlTrial(261,()=>pos261Carry(p,mates,view,projectedOpposition(p,view))):null;
@@ -1227,7 +1227,7 @@ function chooseAction(p){
   if(service.kind==='air'){const k=kickState(p);if(k){k.loft=2.6;k.endHeight=1.65;k.cross=true;}}
   report('#'+p.n+(service.kind==='air'?' centra al área':service.kind==='cutback'?' pase atrás al remate':' centro raso al área'));return;}
  const combination=jlTrial(264,()=>pos264Plan(p,mates,view));
- if(combination){pos264Wall={actor:p,target:combination.m.actual,run:combination.run,startX:p.x,until:elapsed+2.5};jlBranch('box_wall_start');kickTo(p,combination.m.x,combination.m.y,'pass',combination.m.actual);report('#'+p.n+' inicia pared para penetrar');return;}
+ if(combination){pos264Wall={actor:p,target:combination.m.actual,run:combination.run,startX:p.x,until:elapsed+3};jlBranch('box_wall_start');kickTo(p,combination.m.x,combination.m.y,'pass',combination.m.actual);report('#'+p.n+' inicia pared para penetrar');return;}
  const lateCarry=jmOn(262)&&goalDist<=30&&goalDist>24?jlTrial(261,()=>pos261Carry(p,mates,view,projectedOpposition(p,view))):null;
  if(lateCarry){jlBranch('positional_progress_carry');p.scanUntil=0;p.driveX=lateCarry.x;p.driveY=lateCarry.y;decision=.65;report('#'+p.n+' progresa hacia zona de finalización');return;}
  const cutback=goalDist<25&&lateral>=17?jlTrial(166,()=>jlCutback(p,mates,view)):null;
@@ -3582,7 +3582,7 @@ function pos264Active(){
 }
 function pos264Plan(p,mates,view){
  const gd=p.t?p.x:100-p.x,dir=direction(p.t);
- if(gd<15||gd>34||view.uncertainty>.75||!view.rivals.length||perceivedSpace(p,view)<3.5)return null;
+ if(gd<15||gd>28||view.uncertainty>.75||!view.rivals.length||perceivedSpace(p,view)<3.5)return null;
  if(pos264Active())return null;
  const opts=[];
  for(const m of mates){
@@ -3590,7 +3590,7 @@ function pos264Plan(p,mates,view){
   const a=(m.x-p.x)*dir;if(a<-3||a>11||Math.abs(m.y-p.y)<4)continue;
   for(const dy of [Math.sign(32-p.y)*4,0,-Math.sign(m.y-p.y)*4]){
    const q={x:clamp(p.x+dir*Math.min(12,gd-5),4,96),y:clamp(p.y+dy,14,50)};
-   if((q.x-p.x)*dir<7||d(q,m)<5||d(q,m)>22||!perceives(p,q)||perceivedSpace(q,view)<4.2||perceivedLane(m,q,view).risk>3.5)continue;
+   if((q.x-p.x)*dir<7||(p.t?q.x:100-q.x)>14||d(q,m)<5||d(q,m)>22||!perceives(p,q)||perceivedSpace(q,view)<4.2||perceivedLane(m,q,view).risk>3.5)continue;
    if(mates.some(v=>v.id!==m.id&&v.memoryAge===0&&d(v,q)<4))continue;
    opts.push({m,run:q,score:perceivedSpace(q,view)+perceivedSpace(m,view)-perceivedLane(m,q,view).risk});
   }
@@ -3600,10 +3600,10 @@ function pos264Plan(p,mates,view){
 function pos264Return(p,mates,view,w){
  if(!w||p!==w.target||w.actor.sentOff)return null;
  const m=mates.find(m=>m.id===w.actor.id&&m.memoryAge===0&&perceives(p,m));
- if(!m||perceivedOffside(p,m,view)||d(p,m)<4||d(p,m)>22||(m.x-w.startX)*direction(p.t)<3)return null;
+ if(!m||perceivedOffside(p,m,view)||d(p,m)<4||d(p,m)>22||(m.x-w.startX)*direction(p.t)<6||(p.t?m.x:100-m.x)>16)return null;
  const q=leadPassTarget(p,m.actual);
  const aim=q.anticipated&&perceives(p,q)&&d(p,q)<=24&&perceivedLane(p,q,view).risk<=3.5&&perceivedSpace(q,view)>=4? q:m;
- if(perceivedLane(p,aim,view).risk>3.5||perceivedSpace(aim,view)<4)return null;
+ if(perceivedLane(p,aim,view).risk>3.5||perceivedSpace(aim,view)<4||(p.t?aim.x:100-aim.x)>15)return null;
  return {...aim,actual:m.actual};
 }
 

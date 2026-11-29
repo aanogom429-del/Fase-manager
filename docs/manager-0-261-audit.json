@@ -257,5 +257,22 @@
     "Synthetic open and blocked cases use deliberately arranged geometry, not actual match replay. A blocked starting corridor can open later; unit tests verify blocked, blind, uncertain and keeper guards. Opportunity samples use candidate eligibility, not independent ground truth. Context and sample denominators differ. Movement episodes track designated-side carrier maximum forward displacement across uninterrupted possession beginning with a new carry decision, not isolated successful carries or causal displacement. Overall losses and progression are both teams, not solely carry outcomes.",
     "Prioritizing carry reduces progressive pass receipts; some open synthetic cases show increased off-ball lateral deviation; do not conclude overall superiority. Need coach evaluation and independent longer runs; no validated real data. Existing recovery, control, finishing zone and defensive policy preserved; actual trajectories can differ. 0.260 retained for comparison."
   ],
-  "decision": "If browser gate passes, make 0.261 available via existing explicit Juego de posición button, retaining 0.260 in laboratory and untouched older root and tracking pages; no default-mode promotion."
+  "decision": "If browser gate passes, make 0.261 available via existing explicit Juego de posición button, retaining 0.260 in laboratory and untouched older root and tracking pages; no default-mode promotion.",
+  "release": {
+    "commit": "da318891d53fbbedbb5a87962ad31a7f77a98d0f",
+    "blob": "6a2556ffe305a98244ad056f6ada446e7f34a55e",
+    "exact": true,
+    "root": "474c0f28d14d19d6bcf9b26b287142b0543fe769",
+    "tracking": "05710c526fe024a9a725a4a9195c5ca7dce6ce36",
+    "pagesDeployment": "not verified"
+  },
+  "browser": {
+    "run": 201,
+    "id": 46263412164,
+    "conclusion": "success",
+    "desktop": true,
+    "tabletLandscape": true,
+    "mobileViewport": true,
+    "physicalSafari": false
+  }
 }

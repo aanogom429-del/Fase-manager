@@ -26,7 +26,20 @@ try:
             page.goto(url, wait_until="domcontentloaded")
             expect(page.locator("#pitch")).to_be_visible()
             expect(page.locator("#players > g.player")).to_have_count(22)
+            # Pitch is first, with collapsed secondary research tools.
+            expect(page.locator("#fm-stage")).to_be_visible()
+            assert page.locator("#pitch").bounding_box()["y"] < 230
+            assert not page.locator("#fm-secondary > details").evaluate_all("(els) => els.some(e => e.open)")
+            page.locator("#fm-position").click()
+            expect(page.locator("#fm-active")).to_have_text("Juego de posición 0.260")
+            page.locator("#fm-circulation").click()
+            expect(page.locator("#fm-active")).to_have_text("Juego de posición 0.260")
+            page.locator("#fm-reference").click()
+            expect(page.locator("#fm-active")).to_have_text("Motor calibrado")
+            page.locator("#restart").click()
+            page.locator("#fm-secondary > details").filter(has_text="Fase Tracking · laboratorio y datos").locator(":scope > summary").click()
             page.get_by_text("Fase Tracking 1.92", exact=False).first.click()
+            page.locator("#ft-return").click()
             expect(page.locator("#ft-enabled")).not_to_be_checked()
             expect(page.locator("#ft-hybrid-state")).to_contain_text("Motor original")
             expect(page.locator("#ft-collective")).to_be_disabled()
@@ -91,7 +104,7 @@ try:
             page.locator("#ft-lab-start-type").select_option("scenario")
             page.locator("#jl-case").select_option("progression")
             page.locator("#jx-seed").fill("11213")
-            for preset, modes in [("reference","referencia"),("context","222"),("perception","224, 225"),("support","235"),("block","245"),("pair","219"),("combined","222, 224, 225, 235, 245")]:
+            for preset, modes in [("position","260"),("reference","referencia"),("context","222"),("perception","224, 225"),("support","235"),("block","245"),("pair","219"),("combined","222, 224, 225, 235, 245")]:
                 page.locator("#ft-lab-preset").select_option(preset)
                 page.locator("#ft-lab-start").click()
                 expect(page.locator("#ft-lab-status")).to_contain_text("Modos "+modes+" · semilla 11213 · situación progression")
@@ -103,7 +116,7 @@ try:
             with page.expect_download() as exp:
                 page.locator("#ft-record-export").click()
             rec = json.loads(exp.value.path().read_text())
-            assert rec["engine"] == "0.250 lab / 1.92"
+            assert rec["engine"] == "0.260 lab / 1.92"
             assert rec["context"]["modes"] == [222,224,225,235,245] and rec["context"]["seed"] == 11213
             page.locator("#ft-lab-start-type").select_option("free")
             page.locator("#ft-lab-preset").select_option("reference")

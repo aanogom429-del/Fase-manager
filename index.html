@@ -1146,7 +1146,7 @@ function chooseAction(p){
  const early=elapsed-(p.receivedAt??-Infinity);
  const continuity=goalDist>25?jlTrial(173,()=>jxContinuity(p,mates,view,early)):null;
  if(continuity){jlBranch('continuity_forward');kickTo(p,continuity.x,continuity.y,'pass',continuity.actual);return;}
- if(!isKeeper(p)&&early>=0&&early<1.4&&goalDist>25&&(!jmOn(262)||goalDist>30)&&pressure>=5&&
+ if(!isKeeper(p)&&early>=0&&early<1.4&&goalDist>25&&pressure>=5&&
   perceivedSpace(p,projectedOpposition(p,view))>=5){
   const exits=mates.filter(m=>m.memoryAge===0&&d(p,m)>=5&&d(p,m)<=25&&
    perceivedLane(p,m,view).risk<=3&&perceivedSpace(m,view)>=5&&!perceivedOffside(p,m,view));
@@ -1215,8 +1215,7 @@ function chooseAction(p){
  const normalShot=shotGoal&&goalDist<25&&lateral<17&&jxDraw('shot_decision',p.id)<(pressure>4?.65:.38);
  jlShotDiagnostic(shotGoal,goalDist,lateral,normalShot);
  const labShot=!normalShot&&shotGoal&&goalDist<25&&lateral<17&&jlTrial(168,()=>jlShotCandidate(p,shotGoal,goalDist,lateral,pressure,view));
- const boxFinish=!normalShot&&jmOn(262)&&goalDist<=16.5&&goalDist>=3&&lateral<=13&&pressure>=4.5&&shotGoal&&shotGoal.clearance>=2.8&&view.rivals.length&&view.uncertainty<=.7;
- const extraShot=!!labShot||!!boxFinish||!normalShot&&ftAttackMode===2&&ftAttackActive()&&ftGood;
+ const extraShot=!!labShot||!normalShot&&ftAttackMode===2&&ftAttackActive()&&ftGood;
  if(normalShot||extraShot){jlBranch('shot');if(extraShot)ftAttackStats.extraShots++;
   const aimY=p.y+(shotGoal.y-p.y)*(goalDist+2)/Math.max(goalDist,.01);
   if(jlWatching())jxShotRequest={id:p.id,time:elapsed};
@@ -3530,17 +3529,17 @@ function pos260Targets(t,ball,focus,out,locked,priority){
 // 0.262–264: final-third structure and local combinations. No defensive edits.
 function pos262Roles(t,ball,focus){
  const u=t?100-ball.x:ball.x,dir=direction(t),abs=x=>t?100-x:x,side=ball.y<32?-1:1,wide=Math.abs(ball.y-32)>13;
- const out=new Map();if(u<65)return out;
+ const out=new Map();if(u<60)return out;
  const ps=team(t),strikers=ps.filter(p=>p.role==='striker').sort((a,b)=>Math.abs(a.hy-ball.y)-Math.abs(b.hy-ball.y)||a.id-b.id);
  const line=(t?100-offsideLine(t,ball.x):offsideLine(t,ball.x))-.8;
  const add=(p,x,y)=>{if(p&&p!==focus)out.set(p,{x:abs(clamp(Math.min(x,line),4,96)),y:clamp(y,4,60)});};
  // One central reference even when the nine is carrying the ball; no automatic
  // dropping of both strikers. Against a high line hold onside outside the box.
  const available=strikers.filter(p=>p!==focus);
- if(available.length){add(available[0],Math.max(87,u+4),wide?32+side*5:32);if(available[1])add(available[1],Math.max(85,u+2),32-side*8);}
+ if(available.length){const depth=clamp(u+22,82,88);add(available[0],Math.max(depth,u+4),wide?32+side*5:32);if(available[1])add(available[1],Math.max(depth-2,u+2),32-side*8);}
  const wingers=ps.filter(p=>p.role==='winger'&&p!==focus);
  const far=wingers.filter(p=>(p.hy-32)*side<0).sort((a,b)=>Math.abs(b.hy-32)-Math.abs(a.hy-32)||a.id-b.id)[0];
- if(u>=72){if(!available.length)add(far||wingers[0],89,32);else if(wide&&available.length<2)add(far,88,32-side*11);}
+ if(u>=70){if(!available.length)add(far||wingers[0],89,32);else if(wide&&available.length<2)add(far,88,32-side*11);}
  const inside=ps.filter(p=>p!==focus&&p.role==='midfielder'&&!pos260Pivot(p)&&!isWide(p)).sort((a,b)=>Math.abs(a.hy-32)-Math.abs(b.hy-32)||a.id-b.id)[0];
  if(u>=73)add(inside,83,wide?32-side*2:32+(inside?.hy<32?-9:9));
  return out;

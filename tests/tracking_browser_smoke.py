@@ -87,6 +87,28 @@ try:
                 expect(page.locator("#jx-state")).to_contain_text("Secuencias")
                 expect(page.locator("#jl-state")).to_contain_text("Situación "+case)
                 expect(page.locator("#players > g.player")).to_have_count(22)
+            # 0.250 opt-in laboratory: each preset, deterministic setup and rollback.
+            page.locator("#ft-lab-start-type").select_option("scenario")
+            page.locator("#jl-case").select_option("progression")
+            page.locator("#jx-seed").fill("11213")
+            for preset, modes in [("reference","referencia"),("context","222"),("perception","224, 225"),("support","235"),("block","245"),("pair","219"),("combined","222, 224, 225, 235, 245")]:
+                page.locator("#ft-lab-preset").select_option(preset)
+                page.locator("#ft-lab-start").click()
+                expect(page.locator("#ft-lab-status")).to_contain_text("Modos "+modes+" · semilla 11213 · situación progression")
+                expect(page.locator("#players > g.player")).to_have_count(22)
+                page.wait_for_timeout(200)
+            page.locator("#ft-record-start").click()
+            page.wait_for_function("parseInt(document.getElementById('ft-record-status').textContent.split(':')[1]) >= 3", timeout=15000)
+            page.locator("#ft-record-stop").click()
+            with page.expect_download() as exp:
+                page.locator("#ft-record-export").click()
+            rec = json.loads(exp.value.path().read_text())
+            assert rec["engine"] == "0.250 lab / 1.92"
+            assert rec["context"]["modes"] == [222,224,225,235,245] and rec["context"]["seed"] == 11213
+            page.locator("#ft-lab-start-type").select_option("free")
+            page.locator("#ft-lab-preset").select_option("reference")
+            page.locator("#ft-lab-start").click()
+            expect(page.locator("#ft-lab-status")).to_contain_text("Modos referencia · semilla 11213 · situación free")
             page.locator("#ft-return").click()
             expect(page.locator("#ft-hybrid-state")).to_contain_text("Motor original")
             page.locator("#ft-enabled").uncheck()

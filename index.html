@@ -385,7 +385,7 @@ function renderPhase(){
  $('phase-ball').textContent=ballState+'. Participación estimada:';
  for(const key of ['i','a','c'])for(const t of [0,1]){const nums=groups[key][t];$('phase-'+key+'-'+(t?'red':'blue')).textContent=(t?'Rojo':'Azul')+' ('+nums.length+'): '+(nums.length?nums.map(n=>'#'+n).join(', '):'ninguno');}
 }
-$('phase-toggle').onclick=()=>{phaseVisible=!phaseVisible;$('phase-toggle').setAttribute('aria-pressed',String(phaseVisible));$('phase-toggle').textContent=phaseVisible?'Ocultar espacios':'Mostrar espacios';$('phase-details').hidden=!phaseVisible;renderPhase();};
+$('phase-toggle').onclick=()=>{phaseVisible=!phaseVisible;if($('fm-phase'))$('fm-phase').setAttribute('aria-pressed',String(phaseVisible));$('phase-toggle').setAttribute('aria-pressed',String(phaseVisible));$('phase-toggle').textContent=phaseVisible?'Ocultar espacios':'Mostrar espacios';$('phase-details').hidden=!phaseVisible;renderPhase();};
 let owner=players[6],flight=null,bx=owner.x,by=owner.y,elapsed=0,decision=.6,running=true,last=0,score=[0,0],speed=1,passes=0,shots=0,turnovers=0,action='Inicio';
 // La situación guiada deja la decisión al usuario; la IA solo ejecuta la secuencia.
 let guided=true,stage='choose',resolution=null,selected=null,trialTime=0,trialSeed=73;
@@ -4154,9 +4154,9 @@ function pos260Layout(){
  const systems=make('div','fm-systems');
  for(const id of ['system-blue','system-red'])systems.append($(id).closest('label'));
  const compact=make('div','fm-current');compact.append($('control-status'),$('status'));
- field.append(systems,pitch,quick,compact);actions.append(panel);stage.append(field,actions);
+ field.append(systems,pitch,quick,compact);actions.append(panel);stage.append(field,actions);main.append(stage,secondary);
  const instructions=make('details','fm-help'),summary=make('summary');summary.textContent='Ayuda y explicación de decisiones';
- instructions.append(summary);
+ instructions.append(summary);const descriptions=make('label');descriptions.innerHTML='<input type="checkbox" id="fm-choice-details"> Mostrar explicación de las acciones';instructions.append(descriptions);
  const guidedContent=$('guided-content');
  // Keep live decision prompt, choices, feedback and order tools at hand.
  for(const node of Array.from(guidedContent.children)){
@@ -4166,7 +4166,7 @@ function pos260Layout(){
  const foot=Array.from(guidedContent.children).find(n=>n.classList.contains('bar')&&n.contains($('next')));
  if(foot){const note=foot.querySelector('small');if(note)instructions.append(note);}
  instructions.append(drawHelp,$('free-description'));
- panel.append(instructions);
+ panel.append(instructions);$('fm-choice-details').onchange=()=>panel.classList.toggle('fm-show-details',$('fm-choice-details').checked);
  const comparison=$('comparison-panel');if(comparison)group('Comparación de decisiones',comparison);
  const saved=main.querySelector('details[aria-labelledby="saved-title"]');
  const recv=$('recv-preview').closest('label');
@@ -4193,7 +4193,7 @@ function pos260Layout(){
  .fm-current #status{font-size:13px;margin:5px 0;min-height:1.4em}.fm-current #control-status{font-size:12px}
  .fm-actions #decision-panel{margin:0;padding:10px;max-height:calc(100dvh - 90px);overflow:auto}
  .fm-actions #decision-panel p{font-size:13px;margin:5px 0}.fm-actions #observation{font-size:12px}
- .fm-actions .choices{grid-template-columns:1fr;gap:5px}.fm-actions .choices small{display:none}.fm-actions .choices button:disabled small{display:block}
+ .fm-actions .choices{grid-template-columns:1fr;gap:5px}.fm-actions .choices small{display:none}.fm-actions .choices button:disabled small,.fm-actions .fm-show-details .choices small{display:block}
  .fm-actions #history{max-height:3em;overflow:auto}
  .fm-help,.fm-group{border:1px solid #486171;border-radius:8px;padding:8px;margin:5px 0}
  .fm-help summary,.fm-group summary{cursor:pointer;font-weight:600;font-size:14px}

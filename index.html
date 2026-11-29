@@ -1130,9 +1130,6 @@ function chooseAction(p){
  }
  // El primer recuperador descarga sin demora. El receptor puede dar tiempo al bloque
  // sin retener bajo presión inmediata ni en una situación próxima al remate.
- const forwardCarry=jmOn(260)&&(!jmOn(262)||goalDist>30)?jlTrial(261,()=>pos261Carry(p,mates,view,projectedOpposition(p,view))):null;
- if(forwardCarry){jlBranch('positional_progress_carry');p.scanUntil=0;p.driveX=forwardCarry.x;p.driveY=forwardCarry.y;decision=.65;
-  report((p.t?'Rojo':'Azul')+' #'+p.n+' aprovecha espacio libre y progresa en conducción');return;}
  const wall=pos264Active();
  if(wall&&p===wall.target){
   const ret=jlTrial(264,()=>pos264Return(p,mates,view,wall));
@@ -1140,13 +1137,16 @@ function chooseAction(p){
   if(elapsed<wall.until-.6&&perceivedSpace(p,view)>=5){p.driveX=p.x;p.driveY=p.y;decision=.12;return;}
   pos264Wall=null;
  }
+ const forwardCarry=jmOn(260)&&(!jmOn(262)||goalDist>30)?jlTrial(261,()=>pos261Carry(p,mates,view,projectedOpposition(p,view))):null;
+ if(forwardCarry){jlBranch('positional_progress_carry');p.scanUntil=0;p.driveX=forwardCarry.x;p.driveY=forwardCarry.y;decision=.65;
+  report((p.t?'Rojo':'Azul')+' #'+p.n+' aprovecha espacio libre y progresa en conducción');return;}
  const positional=jlTrial(260,()=>pos260Outlet(p,mates,view));
  if(positional){jlBranch('positional_circulation');kickTo(p,positional.x,positional.y,'pass',positional.actual);report((p.t?'Rojo':'Azul')+' #'+p.n+' circula con #'+positional.n);return;}
  if(jmOn(260)&&pos260Scan(p,mates,view)){jlBranch('positional_scan');return;}
  const early=elapsed-(p.receivedAt??-Infinity);
  const continuity=goalDist>25?jlTrial(173,()=>jxContinuity(p,mates,view,early)):null;
  if(continuity){jlBranch('continuity_forward');kickTo(p,continuity.x,continuity.y,'pass',continuity.actual);return;}
- if(!isKeeper(p)&&early>=0&&early<1.4&&goalDist>25&&pressure>=5&&
+ if(!isKeeper(p)&&early>=0&&early<1.4&&goalDist>25&&(!jmOn(262)||goalDist>30)&&pressure>=5&&
   perceivedSpace(p,projectedOpposition(p,view))>=5){
   const exits=mates.filter(m=>m.memoryAge===0&&d(p,m)>=5&&d(p,m)<=25&&
    perceivedLane(p,m,view).risk<=3&&perceivedSpace(m,view)>=5&&!perceivedOffside(p,m,view));
@@ -1215,7 +1215,8 @@ function chooseAction(p){
  const normalShot=shotGoal&&goalDist<25&&lateral<17&&jxDraw('shot_decision',p.id)<(pressure>4?.65:.38);
  jlShotDiagnostic(shotGoal,goalDist,lateral,normalShot);
  const labShot=!normalShot&&shotGoal&&goalDist<25&&lateral<17&&jlTrial(168,()=>jlShotCandidate(p,shotGoal,goalDist,lateral,pressure,view));
- const extraShot=!!labShot||!normalShot&&ftAttackMode===2&&ftAttackActive()&&ftGood;
+ const boxFinish=!normalShot&&jmOn(262)&&goalDist<=16.5&&goalDist>=3&&lateral<=13&&pressure>=4.5&&shotGoal&&shotGoal.clearance>=2.8&&view.rivals.length&&view.uncertainty<=.7;
+ const extraShot=!!labShot||!!boxFinish||!normalShot&&ftAttackMode===2&&ftAttackActive()&&ftGood;
  if(normalShot||extraShot){jlBranch('shot');if(extraShot)ftAttackStats.extraShots++;
   const aimY=p.y+(shotGoal.y-p.y)*(goalDist+2)/Math.max(goalDist,.01);
   if(jlWatching())jxShotRequest={id:p.id,time:elapsed};
@@ -1224,10 +1225,12 @@ function chooseAction(p){
  // 0.69: no forzar el centro automático hacia un rematador percibido muy marcado.
  const service=jlTrial(263,()=>pos263Service(p,mates,view));
  if(service){jlBranch('box_'+service.kind);kickTo(p,service.m.x,service.m.y,'pass',service.m.actual);
-  if(service.kind==='air'){const k=kickState(p);if(k){k.loft=3;k.cross=true;}}
+  if(service.kind==='air'){const k=kickState(p);if(k){k.loft=2.6;k.endHeight=1.65;k.cross=true;}}
   report('#'+p.n+(service.kind==='air'?' centra al área':service.kind==='cutback'?' pase atrás al remate':' centro raso al área'));return;}
  const combination=jlTrial(264,()=>pos264Plan(p,mates,view));
  if(combination){pos264Wall={actor:p,target:combination.m.actual,run:combination.run,startX:p.x,until:elapsed+2.5};jlBranch('box_wall_start');kickTo(p,combination.m.x,combination.m.y,'pass',combination.m.actual);report('#'+p.n+' inicia pared para penetrar');return;}
+ const lateCarry=jmOn(262)&&goalDist<=30&&goalDist>24?jlTrial(261,()=>pos261Carry(p,mates,view,projectedOpposition(p,view))):null;
+ if(lateCarry){jlBranch('positional_progress_carry');p.scanUntil=0;p.driveX=lateCarry.x;p.driveY=lateCarry.y;decision=.65;report('#'+p.n+' progresa hacia zona de finalización');return;}
  const cutback=goalDist<25&&lateral>=17?jlTrial(166,()=>jlCutback(p,mates,view)):null;
  if(cutback){jlBranch('cutback');kickTo(p,cutback.x,cutback.y,'pass',cutback.actual);return;}
  const boxTargets=mates.filter(q=>q.memoryAge<.5&&!isKeeper(q)&&!perceivedOffside(p,q,view)&&perceivedSpace(q,view)>2.5&&(q.t?q.x:100-q.x)<23&&Math.abs(q.y-32)<14);
@@ -1354,7 +1357,8 @@ function selectAttackSupports(mates,focus,value,relations=null){
   const available=d(p,focus)<=25&&reading.lane<=3&&reading.space>=5;
   return baseValue(p)+(available?1:0);
  };
- const eligible=mates.filter(p=>p!==focus&&!isKeeper(p)&&!p.sentOff&&(!relations||relations.get(p)?.key==='a')&&(!jmOn(260)||!pos260Back(p))&&(!jmOn(262)||!focus||!pos262Roles(p.t,focus,focus).has(p)));
+ const boxRoles=jmOn(262)&&focus?pos262Roles(focus.t,focus,focus):new Map();
+ const eligible=mates.filter(p=>p!==focus&&!isKeeper(p)&&!p.sentOff&&(!relations||relations.get(p)?.key==='a')&&(!jmOn(260)||!pos260Back(p))&&!boxRoles.has(p));
  const slots=[1,2].map(slot=>eligible.find(p=>p.attackSupport===slot)||null);
  for(let i=0;i<2;i++){
   const challenger=eligible.filter(p=>!slots.includes(p)).sort((a,b)=>value(b)-value(a)||a.id-b.id)[0];
@@ -3536,7 +3540,7 @@ function pos262Roles(t,ball,focus){
  if(available.length){add(available[0],Math.max(87,u+4),wide?32+side*5:32);if(available[1])add(available[1],Math.max(85,u+2),32-side*8);}
  const wingers=ps.filter(p=>p.role==='winger'&&p!==focus);
  const far=wingers.filter(p=>(p.hy-32)*side<0).sort((a,b)=>Math.abs(b.hy-32)-Math.abs(a.hy-32)||a.id-b.id)[0];
- if(wide&&u>=72){if(!available.length)add(far,89,32);else if(available.length<2)add(far,88,32-side*11);}
+ if(u>=72){if(!available.length)add(far||wingers[0],89,32);else if(wide&&available.length<2)add(far,88,32-side*11);}
  const inside=ps.filter(p=>p!==focus&&p.role==='midfielder'&&!pos260Pivot(p)&&!isWide(p)).sort((a,b)=>Math.abs(a.hy-32)-Math.abs(b.hy-32)||a.id-b.id)[0];
  if(u>=73)add(inside,83,wide?32-side*2:32+(inside?.hy<32?-9:9));
  return out;
@@ -3561,7 +3565,7 @@ function pos263Service(p,mates,view){
  for(const m of mates){
   if(!m.actual||m.actual.sentOff||m.memoryAge!==0||!perceives(p,m)||isKeeper(m.actual)||perceivedOffside(p,m,view)||d(p,m)<7||d(p,m)>37)continue;
   const depth=m.t?m.x:100-m.x;
-  if(depth>17||depth<4||Math.abs(m.y-32)>17||Math.abs(m.y-p.y)<9)continue;
+  if(depth>16.5||depth<4||Math.abs(m.y-32)>17||Math.abs(m.y-p.y)<9)continue;
   const lane=perceivedLane(p,m,view),space=perceivedSpace(m,view),advance=(m.x-p.x)*dir;
   if(space>=4&&lane.risk<=3.5)options.push({m,kind:advance<-2?'cutback':'low',score:space-lane.risk*.8+5+(advance<-2?1:0)});
   // Air option only with a visible advanced target and plausible landing space.

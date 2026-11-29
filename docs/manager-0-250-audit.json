@@ -1,0 +1,464 @@
+{
+  "version": "0.250 coach laboratory candidate",
+  "base": "2f97be6de4b3b13dfa8b5c0884ef2f05c73b44ce",
+  "evaluatedEngine": "b54f706d961476ead3f20681cd3f0cab5f61d3f3",
+  "interfaceCandidate": "7e1a0beee5e9f00db0b1ccb18cb420eec4098f8d",
+  "protocols": {
+    "free": "3 fresh seeds x 6 arms x 45s; 18 runs",
+    "directed": "5 fresh seeds, one synthetic scenario/formation per seed, x 3 arms x 20s; 15 runs; alternating initial possession side. Not matched actual sequences."
+  },
+  "total": {
+    "runs": 33,
+    "seconds": 1110,
+    "steps": 133200
+  },
+  "summary": {
+    "free": {
+      "reference": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "passes": 117,
+        "shots": 0,
+        "turnovers": 16,
+        "frames": 457,
+        "steps": 16200,
+        "bothAll": 39,
+        "bothAssigned": 4,
+        "securityAssigned": 139,
+        "continuityAssigned": 26,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "225": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "235": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "245": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          }
+        }
+      },
+      "context": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "passes": 98,
+        "shots": 0,
+        "turnovers": 24,
+        "frames": 466,
+        "steps": 16200,
+        "bothAll": 33,
+        "bothAssigned": 1,
+        "securityAssigned": 138,
+        "continuityAssigned": 39,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 473,
+            "changes": 473,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "225": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "235": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "245": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          }
+        }
+      },
+      "perception": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "passes": 127,
+        "shots": 0,
+        "turnovers": 19,
+        "frames": 444,
+        "steps": 16200,
+        "bothAll": 33,
+        "bothAssigned": 6,
+        "securityAssigned": 176,
+        "continuityAssigned": 51,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 3579,
+            "changes": 2204,
+            "rejects": 1375,
+            "errors": 0
+          },
+          "225": {
+            "checks": 21,
+            "changes": 9,
+            "rejects": 12,
+            "errors": 0
+          },
+          "235": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "245": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          }
+        }
+      },
+      "support": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "passes": 103,
+        "shots": 0,
+        "turnovers": 24,
+        "frames": 462,
+        "steps": 16200,
+        "bothAll": 30,
+        "bothAssigned": 4,
+        "securityAssigned": 104,
+        "continuityAssigned": 16,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "225": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "235": {
+            "checks": 21505,
+            "changes": 523,
+            "rejects": 20982,
+            "errors": 0
+          },
+          "245": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          }
+        }
+      },
+      "block": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "passes": 109,
+        "shots": 0,
+        "turnovers": 21,
+        "frames": 484,
+        "steps": 16200,
+        "bothAll": 24,
+        "bothAssigned": 3,
+        "securityAssigned": 162,
+        "continuityAssigned": 33,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "225": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "235": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "245": {
+            "checks": 77916,
+            "changes": 3725,
+            "rejects": 74191,
+            "errors": 0
+          }
+        }
+      },
+      "combined": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "passes": 111,
+        "shots": 1,
+        "turnovers": 15,
+        "frames": 409,
+        "steps": 16200,
+        "bothAll": 27,
+        "bothAssigned": 5,
+        "securityAssigned": 121,
+        "continuityAssigned": 49,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 322,
+            "changes": 322,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 3082,
+            "changes": 1775,
+            "rejects": 1307,
+            "errors": 0
+          },
+          "225": {
+            "checks": 19,
+            "changes": 6,
+            "rejects": 13,
+            "errors": 0
+          },
+          "235": {
+            "checks": 18250,
+            "changes": 395,
+            "rejects": 17855,
+            "errors": 0
+          },
+          "245": {
+            "checks": 64546,
+            "changes": 3162,
+            "rejects": 61384,
+            "errors": 0
+          }
+        }
+      }
+    },
+    "directed": {
+      "reference": {
+        "runs": 5,
+        "seconds": 99.99999999999753,
+        "passes": 90,
+        "shots": 3,
+        "turnovers": 13,
+        "frames": 320,
+        "steps": 12000,
+        "bothAll": 26,
+        "bothAssigned": 4,
+        "securityAssigned": 88,
+        "continuityAssigned": 35,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "225": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "235": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "245": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          }
+        },
+        "thirdEntries": 0,
+        "boxEntries": 0,
+        "progress": 0
+      },
+      "perception": {
+        "runs": 5,
+        "seconds": 99.99999999999753,
+        "passes": 90,
+        "shots": 3,
+        "turnovers": 6,
+        "frames": 300,
+        "steps": 12000,
+        "bothAll": 24,
+        "bothAssigned": 2,
+        "securityAssigned": 113,
+        "continuityAssigned": 44,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 2744,
+            "changes": 1643,
+            "rejects": 1101,
+            "errors": 0
+          },
+          "225": {
+            "checks": 17,
+            "changes": 7,
+            "rejects": 10,
+            "errors": 0
+          },
+          "235": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "245": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          }
+        },
+        "thirdEntries": 0,
+        "boxEntries": 0,
+        "progress": 0
+      },
+      "combined": {
+        "runs": 5,
+        "seconds": 99.99999999999753,
+        "passes": 91,
+        "shots": 3,
+        "turnovers": 14,
+        "frames": 300,
+        "steps": 12000,
+        "bothAll": 19,
+        "bothAssigned": 3,
+        "securityAssigned": 95,
+        "continuityAssigned": 45,
+        "errors": 0,
+        "restored": true,
+        "policy": {
+          "222": {
+            "checks": 297,
+            "changes": 297,
+            "rejects": 0,
+            "errors": 0
+          },
+          "224": {
+            "checks": 2425,
+            "changes": 1374,
+            "rejects": 1051,
+            "errors": 0
+          },
+          "225": {
+            "checks": 10,
+            "changes": 3,
+            "rejects": 7,
+            "errors": 0
+          },
+          "235": {
+            "checks": 14393,
+            "changes": 240,
+            "rejects": 14153,
+            "errors": 0
+          },
+          "245": {
+            "checks": 46473,
+            "changes": 2661,
+            "rejects": 43812,
+            "errors": 0
+          }
+        },
+        "thirdEntries": 0,
+        "boxEntries": 0,
+        "progress": 0
+      }
+    }
+  },
+  "regression": {
+    "disabledParity": 18,
+    "recorderSamples": 93,
+    "guardFixtures": 9
+  },
+  "limitations": [
+    "Counters are repeated proposals/orientation evaluations and not unique tactical actions. 222 counts accepted context refreshes only, no denominator of all eligible changes. 224 uses receiver role already provided by existing motor; no claim of observed gaze or independent actual receiver inference. 245 is local weak-side shift, not complete collective defensive coordination. 235 preserves existing support height.",
+    "Temporal observer checks finite and bounds every step, functional proxies at 5Hz. No independent real matches. Aggregate turnovers both teams; not causal defensive efficacy. Directed seeds confound scenario and formation, cannot isolate formation differences. No added validated classifier of functional phase spaces.",
+    "0.221–0.250 is grouped research/development milestone, not 30 separately released versions. New active experimental rules 222/224/225/235/245, other planned topics partially assessed or still open. Existing tactical policies remain default-off."
+  ],
+  "decision": "No tactical promotion. Offer separate explicitly opt-in coach laboratory with reference and individually selectable alternatives, fixed seed, scenario/free play, local recording. Keep original root and previous tracking preview intact. Browser gate required before publishing."
+}

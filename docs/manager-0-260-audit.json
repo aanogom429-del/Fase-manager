@@ -419,14 +419,31 @@
     "disabledParity": 18,
     "recorderSamples": 93,
     "anchorFixtures": 10,
-    "defenseFixtures": 10
+    "defenseFixtures": 10,
+    "browser": {
+      "run": 191,
+      "id": 46261516957,
+      "conclusion": "success",
+      "desktop": true,
+      "tabletLandscape": true,
+      "mobileViewport": true
+    }
   },
   "limitations": [
     "Target lane error in internal units, excluding carrier; inversions include adjacent ordered backline pairs including carrier, repeated frames not independent. Anchor constrains destinations, not instantaneous position. Lateral rear availability uses gap>=3, carrier current visibility, lane and receiver space, not expert label. Counts and proportions across different possession contexts are descriptive.",
     "Switch proxy is a same-team received ground-pass chain across >=36 lateral units within 5 simulated seconds from a back/pivot/keeper initial source to backline receiver; not necessarily uninterrupted exclusive backline circulation, no expert validation. Does not prove any particular three-pass sequence.",
     "Initial candidate improved shape but had zero switch proxies and lower rear availability, refined to remember observed pass origin and favor safe transverse options except a clear line-breaking forward pass. Refined final still has lower rear support availability proportion; need observe user and improve. No forced pass or new defensive target policy. Fixed-state defensive equivalence does not imply match trajectories unchanged.",
     "Free play only, not guided mode; direct lateral scenario designed for four defenders, three-back selection falls back to buildup. No scientific validation or physical iPad check.",
-    "Browser smoke initially failed due detached DOM, then observer test assumption, then missing formation fallback; corrected. Final browser result pending."
+    "Browser smoke initially failed due detached DOM, then observer test assumption, then missing formation fallback; all corrected, CI #191 passed desktop, tablet landscape and mobile. No physical iPad Safari test."
   ],
-  "decision": "Offer 0.260 as opt-in alternative alongside reference after browser gate; retain older stable files."
+  "decision": "Publish opt-in positional mode in existing coach laboratory, reference readily accessible. No default or root engine change.",
+  "release": {
+    "path": "main/lab/index.html",
+    "commit": "2092e7e22e9a54d6745e18600203f9873192ba35",
+    "blob": "d6a0b9fe350cfc6c4e009f5c29e6ddd48c4c3ae1",
+    "exact": true,
+    "rootUnchanged": true,
+    "trackingUnchanged": true,
+    "pagesDeployment": "not verified"
+  }
 }

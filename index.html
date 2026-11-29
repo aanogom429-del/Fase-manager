@@ -125,7 +125,9 @@ function orientBody(p,tx,ty,dt){
  else if(p!==owner&&!isKeeper(p)&&!restart&&
    ((owner&&owner.t===p.t&&Math.hypot(tx-p.x,ty-p.y)<6)||
     (flight&&flight.t===p.t&&flight.target===p&&d(p,{x:bx,y:by})<15)))
-  target=openBodyAngle(p,{x:bx,y:by});
+  {target=openBodyAngle(p,{x:bx,y:by});
+   if(jmOn(224)&&flight&&flight.t===p.t&&flight.target===p&&flight.kind==='pass'&&!flight.loft){const q=jlTrial(224,()=>mtReceiverProfile(p,{x:bx,y:by},perceivedOpposition(p)));if(q)target=q.angle;}
+  }
  else if(p!==owner&&(p.t===0||p.t===1)&&!restart&&(owner||flight)){
   const ballAngle=Math.atan2(by-p.y,bx-p.x),heading=Math.atan2(ty-p.y,tx-p.x);
   // Desplazamiento y perfil no son lo mismo: correr de costado en el repliegue.
@@ -1140,7 +1142,7 @@ function chooseAction(p){
    const release=jlTrial(172,()=>jxEarly(p,exits,view,early))||jlTrial(164,()=>jlWaitRelease(p,exits,view,early));
    if(release){jlBranch('early_progress');kickTo(p,release.x,release.y,'pass',release.actual);return;}
    jxWaitRecord(p);jlBranch('wait_support');p.driveX=p.x;p.driveY=p.y;decision=.15;
-   if(!exits.length&&!(p.scanUntil>elapsed)){p.scanAngle=angleDelta(p.bodyAngle+Math.PI/3,0);p.scanUntil=elapsed+.35;}
+   if(!exits.length&&!(p.scanUntil>elapsed)){const q=jlTrial(225,()=>mtScanAngle(p,mates,view));p.scanAngle=q?q.angle:angleDelta(p.bodyAngle+Math.PI/3,0);p.scanUntil=elapsed+.35;}
    if(exits.length&&!(p.scanUntil>elapsed)&&!perceives(p,{x:p.x+dir*8,y:p.y})){
     p.scanAngle=p.t?Math.PI:0;p.scanUntil=elapsed+Math.min(.9,Math.abs(angleDelta(p.scanAngle,p.bodyAngle))/(p.turnRate||perceptionModel.turnRate));
    }
@@ -2145,10 +2147,13 @@ function movement(dt){if(matchStopped)return;pruneOffBall();
   // Cada jugador actualiza su lectura con una pequeña demora individual.
   // Se guarda en el estado para que comparar decisiones siga siendo reproducible.
   if(p!==owner&&!isKeeper(p)){
-   if(p.intentAt===undefined||elapsed>=p.intentAt||elapsed<p.intentAt-1){
+   const refreshed=jmOn(222)&&mtContextRefresh(p,attacking,ballPos,order);
+   if(refreshed){jmStats[222].checks++;jmStats[222].changes++;}
+   if(refreshed||p.intentAt===undefined||elapsed>=p.intentAt||elapsed<p.intentAt-1){
     if(ftHybrid&&ftSupportExperiment){const q=ftRefineSupport(p,tx,ty,order);tx=q.x;ty=q.y;}
     if(ftSpaceMode){const q=ftSpatialSupport(p,tx,ty,order);tx=q.x;ty=q.y;}
     p.intentX=tx;p.intentY=ty;p.intentAt=elapsed+p.reactionDelay*(relations.get(p)?.key==='i'?.5:1);
+    if(jmOn(222))mtIntentContext.set(p,{team:attacking,at:elapsed});
     traceIntent(p,tx,ty);
    }
    tx=p.intentX;ty=p.intentY;
@@ -2579,7 +2584,7 @@ function ftApplyProfile(p){
 function ftStartHybrid(withSupport=false,withRoles=false,withCollective=false,withSpace=false,withPolicy=false,attackMode=0,widthMode=false,jointModes=[]){
  startSituation();enterFreeMode();
  ftHybrid=true;ftSupportExperiment=withSupport===true;ftSupportCount=0;
- ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197)||v===204||v===207||v===219)));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
+ ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197)||v===204||v===207||v===219||[222,224,225,245].includes(v))));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
  ftCollectiveStats={opportunities:0,adjustments:0};
  for(const p of players)ftApplyProfile(p);
  ftPhaseAudit={frames:0,table:[[0,0,0],[0,0,0],[0,0,0]]};
@@ -3391,6 +3396,51 @@ function mtComplementSlots(slots,eligible,holder,value,view){
 
 
 // 0.219: compare a pair of already eligible local outlets without forcing a pass.
+
+// 0.222: context refresh after a real possession-side change, bounded by
+// a minimum perception delay. No change to locomotion or explicit orders.
+let mtIntentContext=new WeakMap();
+function mtContextRefresh(p,attacking,ball,order){
+ const before=mtIntentContext.get(p);
+ const valid=attacking!==null&&owner&&perceives(p,ball)&&!order&&!defenseCommitted(p)&&!techAction;
+ if(!valid)return false;
+ if(!before||before.team===attacking||elapsed-before.at<Math.max(.12,(p.reactionDelay||.2)*.5))return false;
+ if(!Number.isFinite(p.intentAt)||elapsed>=p.intentAt)return false;
+ return true;
+}
+// 0.224: pre-reception orientation using only current ball, current visible
+// opponents and current body profile. Never alter the reception timer.
+function mtReceiverProfile(p,ball,view){
+ if(!view.rivals.length||view.uncertainty>.65||!perceives(p,ball)||d(p,ball)<3||d(p,ball)>15||perceivedSpace(p,view)<5.5)return null;
+ const forward=p.t?Math.PI:0,ba=Math.atan2(ball.y-p.y,ball.x-p.x);
+ const q=angleDelta(ba+clamp(angleDelta(forward,ba),-Math.PI/2,Math.PI/2)*.75,0);
+ if(Math.abs(angleDelta(q,ba))>Math.PI/2||Math.abs(angleDelta(q,forward))>=Math.abs(angleDelta(openBodyAngle(p,ball),forward))-.05)return null;
+ if(Math.abs(angleDelta(q,p.bodyAngle))>Math.PI/2)return null;
+ return {angle:q};
+}
+// 0.225: choose a direction for the existing scan, not an extra scan. Use
+// last observed teammate positions only; no refreshed hidden coordinates.
+function mtScanAngle(p,mates,view){
+ if(view.uncertainty>.7||perceivedSpace(p,view)<5||!mates.length)return null;
+ const forward=p.t?Math.PI:0,base=angleDelta(p.bodyAngle+Math.PI/3,0);
+ const memory=mates.filter(m=>m.memoryAge>0&&m.memoryAge<=.8&&d(p,m)>=5&&d(p,m)<=25&&!perceives(p,m)&&!perceivedOffside(p,m,view)&&perceivedLane(p,m,view).risk<=3&&perceivedSpace(m,view)>=5);
+ if(!memory.length)return null;
+ const score=a=>memory.reduce((n,m)=>n+(Math.abs(angleDelta(Math.atan2(m.y-p.y,m.x-p.x),a))<=perceptionModel.halfAngle?1:0),0)-.1*Math.abs(angleDelta(a,forward));
+ const options=[-1,1].map(v=>angleDelta(p.bodyAngle+v*Math.PI/3,0)).sort((a,b)=>score(b)-score(a));
+ return score(options[0])>score(base)+.2?{angle:options[0]}:null;
+}
+// 0.245: local weak-side contraction by one unassigned defender,
+// only with an observed teammate securing the same line and a visible ball.
+function mtWeakSide(p,base,ball,view,mates){
+ if(view.uncertainty>.65||!view.rivals.length||Math.abs(ball.y-32)<12||(base.y-32)*(ball.y-32)>=0||Math.abs(base.y-32)<10)return null;
+ const dir=direction(p.t);
+ if((base.x-ball.x)*dir>-3||!mates.some(m=>Math.abs(m.x-base.x)<6&&Math.abs(m.y-base.y)<14))return null;
+ const q={x:base.x,y:base.y+Math.sign(ball.y-base.y)*2};
+ if(q.y<4||q.y>60||!perceives(p,q)||mates.some(m=>d(q,m)<Math.min(5,d(base,m))-.01))return null;
+ if(view.rivals.some(r=>r.radius<=1.2&&((guardsPassingLine(base,ball,r)&&!guardsPassingLine(q,ball,r))||d(r,base)<8&&d(r,q)>d(r,base)+.5)))return null;
+ return q;
+}
+
 function mtPair219(slots,eligible,holder,value,view){
  if(!holder||slots.length!==2||view.uncertainty>.65||!view.rivals.length)return null;
  const dir=direction(holder.t),quality=p=>{
@@ -3417,7 +3467,7 @@ function mtPair219(slots,eligible,holder,value,view){
 }
 
 function mtDefensive(t,order,targets,ball){
- if(!(jmOn(194)||jmOn(195)||jmOn(204))||!owner||owner.t===t||flight||techAction)return targets;
+ if(!(jmOn(194)||jmOn(195)||jmOn(204)||jmOn(245))||!owner||owner.t===t||flight||techAction)return targets;
  const press=order[0],cover=order[1];
  const safe=(p,base,q)=>q&&[...targets].every(([a,r])=>a===p||d(q,r)>=Math.min(4,d(base,r))-.01);
  if(jmOn(194)&&press&&cover&&targets.has(press)&&!defenseCommitted(press)&&!defenseCommitted(cover)&&perceives(press,owner)&&perceives(press,cover)){
@@ -3431,6 +3481,10 @@ function mtDefensive(t,order,targets,ball){
   if(order.indexOf(p)<2||p.markId==null||p.defSlotFor!=null||defenseCommitted(p)||!perceives(p,owner))continue;
   const q=jlTrial(195,()=>{const view=perceivedOpposition(p),r=view.rivals.find(a=>a.id===p.markId);const z=mtMark(p,base,ball,r,view);return safe(p,base,z)?z:null;});
   if(q)targets.set(p,q);
+ }
+ if(jmOn(245))for(const [p,base] of targets){
+  if(order.indexOf(p)<2||p.markId!=null||p.defSlotFor!=null||defenseCommitted(p)||!perceives(p,owner))continue;
+  const q=jlTrial(245,()=>{const z=mtWeakSide(p,base,ball,perceivedOpposition(p),knownTeammates(p).filter(m=>m.memoryAge<=.25&&m.id!==p.id));return safe(p,base,z)?z:null;});if(q)targets.set(p,q);
  }
  return targets;
 }
@@ -3454,8 +3508,8 @@ function mtAttacking(targets,locked,priority,t,ball){
  return targets;
 }
 
-function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
-function jmReset(clear=true){jmFlightReset();if(clear)jmStats=jmFresh();}
+function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219,222,224,225,245].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
+function jmReset(clear=true){jmFlightReset();mtIntentContext=new WeakMap();if(clear)jmStats=jmFresh();}
 function jmOn(v){return ftHybrid&&!guided&&!restart&&!matchStopped&&jmModes.has(v);}
 function jmLive(t){return !!owner&&owner.t===t&&!flight&&!techAction;}
 function jmDepth(t,p,b){return (p.x-b.x)*direction(t);}

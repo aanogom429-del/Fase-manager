@@ -2200,6 +2200,7 @@ function capture(p,why){
  for(const q of players)delete q.recoveryUntil;
  if(flight?.kind==='pass'&&!flight.loft&&flight.t===p.t&&flight.from!==p&&Math.hypot(flight.tx-flight.x,flight.ty-flight.y)<=25)flight.from.supportReturnUntil=elapsed+1.2;
  p.receivedAt=elapsed;
+ if(jmOn(260)){if(flight?.kind==='pass'&&flight.t===p.t&&!flight.loft&&flight.from!==p)pos260Incoming.set(p,{id:flight.from.id,y:flight.y,at:elapsed});else pos260Incoming.delete(p);}
  delete p.backpassUntil;
  if(flight?.kind==='pass'&&flight.t===p.t&&(flight.tx-flight.x)*direction(p.t)<-3)p.backpassUntil=elapsed+1;
  if((owner?owner.t:flight?flight.t:lastTouchTeam)!==p.t){
@@ -3503,8 +3504,10 @@ function pos260Outlet(p,mates,view){
  const dir=direction(p.t),u=p.t?100-p.x:p.x;if(u>66||view.uncertainty>.78||!view.rivals.length)return null;
  const safe=mates.filter(m=>m.actual&&!m.actual.sentOff&&m.memoryAge===0&&perceives(p,m)&&d(p,m)>=5&&d(p,m)<=38&&!perceivedOffside(p,m,view)&&perceivedLane(p,m,view).risk<=3.5&&perceivedSpace(m,view)>=4.5);
  // A clearly accessible forward connection is not sacrificed for circulation.
- if(safe.some(m=>(m.x-p.x)*dir>=9&&perceivedLane(p,m,view).risk<=2&&perceivedSpace(m,view)>=6))return null;
- const side=p.hy<32?1:-1;
+ if(safe.some(m=>(m.x-p.x)*dir>=9&&perceivedLane(p,m,view).risk<=2&&perceivedSpace(m,view)>=6&&jmLineCount(p,m,view)>=1))return null;
+ const incoming=pos260Incoming.get(p),recent=incoming&&incoming.at===p.receivedAt;
+ const sourceY=recent&&Math.abs(incoming.y-32)>5?incoming.y:p.hy;
+ const side=sourceY<32?1:-1;
  const nearCentre=m=>m.role==='centreBack'&&(m.actual.hy-32)*(p.hy-32)>0;
  const options=safe.filter(m=>(pos260Back(m.actual)||pos260Pivot(m.actual)||isKeeper(m.actual))&&(m.x-p.x)*dir>=-32&&(m.x-p.x)*dir<=12);
  const score=m=>{
@@ -3517,6 +3520,8 @@ function pos260Outlet(p,mates,view){
    else if(pos260Pivot(m.actual))value+=5;
   }else{
    if(dy>=9)value+=7;
+   if(recent&&Math.abs(m.y-incoming.y)>=18)value+=5;
+   if(recent&&m.id===incoming.id)value-=5;
    if(m.role==='fullback'&&dx>=-4)value+=3;
    if(m.role==='centreBack'&&dy>=9)value+=3;
    if(pos260Pivot(m.actual)&&dx>=0)value+=3;
@@ -3525,7 +3530,7 @@ function pos260Outlet(p,mates,view){
  };
  return options.sort((a,b)=>score(b)-score(a)||a.id-b.id)[0]||null;
 }
-let pos260Scanned=new WeakMap();
+let pos260Scanned=new WeakMap(),pos260Incoming=new WeakMap();
 function pos260Scan(p,mates,view){
  if(p.role!=='fullback'||(p.t?100-p.x:p.x)>60||perceivedSpace(p,view)<5||view.uncertainty>.75)return false;
  if(p.scanUntil>elapsed)return true;
@@ -3610,7 +3615,7 @@ function mtAttacking(targets,locked,priority,t,ball){
 }
 
 function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219,222,224,225,235,245,260].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
-function jmReset(clear=true){jmFlightReset();mtIntentContext=new WeakMap();pos260Scanned=new WeakMap();if(clear)jmStats=jmFresh();}
+function jmReset(clear=true){jmFlightReset();mtIntentContext=new WeakMap();pos260Scanned=new WeakMap();pos260Incoming=new WeakMap();if(clear)jmStats=jmFresh();}
 function jmOn(v){return ftHybrid&&!guided&&!restart&&!matchStopped&&jmModes.has(v);}
 function jmLive(t){return !!owner&&owner.t===t&&!flight&&!techAction;}
 function jmDepth(t,p,b){return (p.x-b.x)*direction(t);}

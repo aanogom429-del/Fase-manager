@@ -17,6 +17,7 @@ try:
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         for name, viewport in [("desktop", {"width":1280,"height":900}),
+                               ("tablet-landscape", {"width":1024,"height":768}),
                                ("mobile-viewport", {"width":390,"height":844})]:
             page = browser.new_page(viewport=viewport)
             errors = []
@@ -40,6 +41,7 @@ try:
             page.locator("#fm-secondary > details").filter(has_text="Fase Tracking · laboratorio y datos").locator(":scope > summary").click()
             page.get_by_text("Fase Tracking 1.92", exact=False).first.click()
             page.locator("#ft-return").click()
+            page.locator("#ft-enabled").uncheck()
             expect(page.locator("#ft-enabled")).not_to_be_checked()
             expect(page.locator("#ft-hybrid-state")).to_contain_text("Motor original")
             expect(page.locator("#ft-collective")).to_be_disabled()

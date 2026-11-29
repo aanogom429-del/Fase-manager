@@ -2584,7 +2584,7 @@ function ftApplyProfile(p){
 function ftStartHybrid(withSupport=false,withRoles=false,withCollective=false,withSpace=false,withPolicy=false,attackMode=0,widthMode=false,jointModes=[]){
  startSituation();enterFreeMode();
  ftHybrid=true;ftSupportExperiment=withSupport===true;ftSupportCount=0;
- ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197)||v===204||v===207||v===219||[222,224,225,245].includes(v))));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
+ ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197)||v===204||v===207||v===219||[222,224,225,235,245].includes(v))));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
  ftCollectiveStats={opportunities:0,adjustments:0};
  for(const p of players)ftApplyProfile(p);
  ftPhaseAudit={frames:0,table:[[0,0,0],[0,0,0],[0,0,0]]};
@@ -3441,6 +3441,21 @@ function mtWeakSide(p,base,ball,view,mates){
  return q;
 }
 
+
+// 0.235: support offers an observable passing angle, keeping its security or
+// continuity height. Candidate uses current observed carrier profile, not gaze.
+function mtVisibleSupport(p,base,ball,holder,view,mates,peers,line){
+ if(!holder||!perceives(p,holder)||perceives(holder,base)||view.uncertainty>.65||d(base,ball)<5||d(base,ball)>22)return null;
+ const dir=direction(p.t),depth=(base.x-ball.x)*dir;if(Math.abs(depth)<2)return null;
+ const opts=[];
+ for(const offset of [-3,3,-5,5]){
+  const q={x:base.x,y:base.y+offset};
+  if(!perceives(holder,q)||d(q,ball)<5||d(q,ball)>25||!jmOpen(p,q,base,ball,view,mates,peers,{line}))continue;
+  opts.push(q);
+ }
+ return opts[0]||null;
+}
+
 function mtPair219(slots,eligible,holder,value,view){
  if(!holder||slots.length!==2||view.uncertainty>.65||!view.rivals.length)return null;
  const dir=direction(holder.t),quality=p=>{
@@ -3489,7 +3504,7 @@ function mtDefensive(t,order,targets,ball){
  return targets;
 }
 function mtAttacking(targets,locked,priority,t,ball){
- if(!jmLive(t)||!(jmOn(196)||jmOn(197)))return targets;
+ if(!jmLive(t)||!(jmOn(196)||jmOn(197)||jmOn(235)))return targets;
  const line=offsideLine(t,ball.x);
  const peers=p=>[...targets].filter(([a])=>a!==p&&!isKeeper(a)).map(([,q])=>q).concat([...locked].filter(([a])=>a!==p).map(([,q])=>q));
  for(const [p,base] of targets){
@@ -3497,6 +3512,10 @@ function mtAttacking(targets,locked,priority,t,ball){
   if(jmOn(196)&&jmEligible(p,locked,priority)&&isWide(p)){
    const q=jlTrial(196,()=>mtWidth(p,base,ball,perceivedOpposition(p),knownTeammates(p).filter(m=>m.id!==owner.id&&m.memoryAge<=.4),peers(p),line));if(q)targets.set(p,q);
   }
+ }
+ if(jmOn(235))for(const [p,base] of targets){
+  if(p.attackSupport<=0||priority.get(p)!==2||locked.has(p)||defenseCommitted(p)||!perceives(p,owner))continue;
+  const q=jlTrial(235,()=>mtVisibleSupport(p,base,ball,owner,perceivedOpposition(p),knownTeammates(p).filter(m=>m.id!==owner.id&&m.memoryAge<=.4),peers(p),line));if(q)targets.set(p,q);
  }
  if(jmOn(197)){
   const pair=[...targets.keys()].filter(p=>p.attackSupport>0&&priority.get(p)===2&&!locked.has(p)&&!defenseCommitted(p)&&perceives(p,owner));
@@ -3508,7 +3527,7 @@ function mtAttacking(targets,locked,priority,t,ball){
  return targets;
 }
 
-function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219,222,224,225,245].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
+function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219,222,224,225,235,245].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
 function jmReset(clear=true){jmFlightReset();mtIntentContext=new WeakMap();if(clear)jmStats=jmFresh();}
 function jmOn(v){return ftHybrid&&!guided&&!restart&&!matchStopped&&jmModes.has(v);}
 function jmLive(t){return !!owner&&owner.t===t&&!flight&&!techAction;}

@@ -1,0 +1,594 @@
+{
+  "version": "0.220 research milestone",
+  "baseline": "9c7f0fb75ec4681c4f450eaa5b29ecdd6e766d82",
+  "candidate": "2f97be6de4b3b13dfa8b5c0884ef2f05c73b44ce",
+  "protocols": {
+    "temporal": "3 fresh seeds x 2 arms x 45s; prior modes 194/195/196/197/204/207 versus reference",
+    "pair": "3 other fresh seeds x 3 arms x 60s; 207 versus 219 versus reference"
+  },
+  "total": {
+    "runs": 15,
+    "seconds": 810
+  },
+  "summary": {
+    "temporal": {
+      "reference": {
+        "seconds": 134.99999999999426,
+        "shots": 0,
+        "passes": 103,
+        "turnovers": 18,
+        "frames": 469,
+        "steps": 16200,
+        "errors": 0,
+        "bounds": 0,
+        "jointErrors": 0,
+        "transitions": {
+          "c>c": 5037,
+          "a>a": 2133,
+          "a>c": 77,
+          "i>i": 405,
+          "c>a": 118,
+          "a>i": 16,
+          "i>c": 2
+        },
+        "rejections": {
+          "other": {
+            "total": 3353,
+            "viable": 303,
+            "first": {
+              "distance": 1761,
+              "visible": 558,
+              "lane": 576,
+              "space": 126,
+              "uncertainty": 7,
+              "neutral": 22
+            },
+            "all": {
+              "distance": 1761,
+              "visible": 1371,
+              "lane": 2019,
+              "space": 786,
+              "neutral": 182,
+              "uncertainty": 64,
+              "offside": 16,
+              "profile": 3
+            }
+          },
+          "assigned": {
+            "total": 877,
+            "viable": 221,
+            "first": {
+              "visible": 413,
+              "neutral": 41,
+              "space": 39,
+              "lane": 62,
+              "distance": 96,
+              "uncertainty": 5
+            },
+            "all": {
+              "visible": 470,
+              "neutral": 105,
+              "lane": 138,
+              "space": 124,
+              "distance": 96,
+              "uncertainty": 17,
+              "profile": 1
+            }
+          }
+        },
+        "spaces": {
+          "frames": 469,
+          "bothAll": 27,
+          "bothAssigned": 6,
+          "securityAll": 202,
+          "continuityAll": 82,
+          "securityAssigned": 147,
+          "continuityAssigned": 35,
+          "intervention": 543,
+          "help": 3030,
+          "cooperation": 6591
+        },
+        "cooperation": {
+          "frames": 469,
+          "wide": 302,
+          "behind": 1078,
+          "ahead": 610,
+          "players": 1809,
+          "distinctLanes": {
+            "n": 469,
+            "sum": 1111
+          }
+        },
+        "runs": 3,
+        "restored": true
+      },
+      "previous": {
+        "seconds": 134.99999999999426,
+        "shots": 0,
+        "passes": 104,
+        "turnovers": 14,
+        "frames": 452,
+        "steps": 16200,
+        "errors": 0,
+        "bounds": 0,
+        "jointErrors": 0,
+        "transitions": {
+          "c>c": 4774,
+          "a>a": 2150,
+          "a>c": 93,
+          "i>i": 388,
+          "c>a": 121,
+          "a>i": 15,
+          "i>c": 1,
+          "i>a": 4
+        },
+        "proposals": {
+          "194": {
+            "raw": 404,
+            "episodes": 28,
+            "stored": 9,
+            "applied": 9,
+            "progressSteps": 214,
+            "appliedSteps": 247,
+            "conflictSteps": 0,
+            "notStored": 19,
+            "superseded": 19,
+            "contextEnded": 9,
+            "censored": 0,
+            "latencySum": 0.9999999999999476
+          },
+          "195": {
+            "raw": 391,
+            "episodes": 14,
+            "stored": 8,
+            "applied": 8,
+            "progressSteps": 351,
+            "appliedSteps": 389,
+            "conflictSteps": 0,
+            "notStored": 6,
+            "superseded": 6,
+            "contextEnded": 8,
+            "censored": 0,
+            "latencySum": 0.5166666666666373
+          },
+          "196": {
+            "raw": 466,
+            "episodes": 14,
+            "stored": 7,
+            "applied": 7,
+            "progressSteps": 265,
+            "appliedSteps": 306,
+            "conflictSteps": 0,
+            "notStored": 7,
+            "superseded": 7,
+            "contextEnded": 6,
+            "censored": 1,
+            "latencySum": 0.9249999999999483
+          },
+          "197": {
+            "raw": 51,
+            "episodes": 4,
+            "stored": 0,
+            "applied": 0,
+            "progressSteps": 0,
+            "appliedSteps": 0,
+            "conflictSteps": 0,
+            "notStored": 4,
+            "superseded": 2,
+            "contextEnded": 2,
+            "censored": 0,
+            "latencySum": 0
+          },
+          "204": {
+            "raw": 2379,
+            "episodes": 90,
+            "stored": 46,
+            "applied": 46,
+            "progressSteps": 1609,
+            "appliedSteps": 1981,
+            "conflictSteps": 0,
+            "notStored": 44,
+            "superseded": 46,
+            "contextEnded": 44,
+            "censored": 0,
+            "latencySum": 6.183333333333026
+          }
+        },
+        "rejections": {
+          "other": {
+            "total": 3183,
+            "viable": 257,
+            "first": {
+              "distance": 1642,
+              "visible": 541,
+              "lane": 598,
+              "space": 109,
+              "neutral": 33,
+              "profile": 3
+            },
+            "all": {
+              "distance": 1642,
+              "visible": 1303,
+              "lane": 1869,
+              "space": 717,
+              "neutral": 319,
+              "uncertainty": 77,
+              "offside": 17,
+              "profile": 3
+            }
+          },
+          "assigned": {
+            "total": 885,
+            "viable": 202,
+            "first": {
+              "visible": 406,
+              "neutral": 14,
+              "space": 53,
+              "distance": 132,
+              "lane": 73,
+              "profile": 1,
+              "uncertainty": 4
+            },
+            "all": {
+              "visible": 475,
+              "neutral": 111,
+              "space": 143,
+              "distance": 132,
+              "lane": 163,
+              "uncertainty": 22,
+              "offside": 1,
+              "profile": 3
+            }
+          }
+        },
+        "spaces": {
+          "frames": 452,
+          "bothAll": 21,
+          "bothAssigned": 5,
+          "securityAll": 198,
+          "continuityAll": 64,
+          "securityAssigned": 135,
+          "continuityAssigned": 26,
+          "intervention": 520,
+          "help": 3071,
+          "cooperation": 6309
+        },
+        "cooperation": {
+          "frames": 452,
+          "wide": 287,
+          "behind": 845,
+          "ahead": 591,
+          "players": 1589,
+          "distinctLanes": {
+            "n": 452,
+            "sum": 1097
+          }
+        },
+        "runs": 3,
+        "restored": true
+      }
+    },
+    "pair": {
+      "reference": {
+        "seconds": 179.9999999999917,
+        "shots": 0,
+        "passes": 144,
+        "turnovers": 24,
+        "frames": 596,
+        "steps": 21600,
+        "errors": 0,
+        "bounds": 0,
+        "jointErrors": 0,
+        "transitions": {
+          "c>c": 5964,
+          "a>a": 2929,
+          "a>c": 118,
+          "i>i": 494,
+          "c>a": 150,
+          "a>i": 17,
+          "i>a": 7,
+          "i>c": 1
+        },
+        "pairStats": {
+          "old": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "new": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          }
+        },
+        "rejections": {
+          "other": {
+            "total": 4220,
+            "viable": 389,
+            "first": {
+              "distance": 2026,
+              "visible": 792,
+              "lane": 787,
+              "space": 174,
+              "neutral": 45,
+              "uncertainty": 7
+            },
+            "all": {
+              "distance": 2026,
+              "visible": 1596,
+              "lane": 2359,
+              "space": 989,
+              "neutral": 371,
+              "uncertainty": 91,
+              "offside": 1
+            }
+          },
+          "assigned": {
+            "total": 1152,
+            "viable": 310,
+            "first": {
+              "visible": 477,
+              "distance": 132,
+              "lane": 88,
+              "space": 84,
+              "neutral": 52,
+              "uncertainty": 9
+            },
+            "all": {
+              "visible": 539,
+              "distance": 132,
+              "space": 191,
+              "lane": 160,
+              "neutral": 143,
+              "uncertainty": 26,
+              "profile": 1
+            }
+          }
+        },
+        "spaces": {
+          "frames": 596,
+          "bothAll": 38,
+          "bothAssigned": 10,
+          "securityAll": 276,
+          "continuityAll": 121,
+          "securityAssigned": 208,
+          "continuityAssigned": 54,
+          "intervention": 676,
+          "help": 4211,
+          "cooperation": 8093
+        },
+        "cooperation": {
+          "frames": 596,
+          "wide": 458,
+          "behind": 1071,
+          "ahead": 663,
+          "players": 1923,
+          "distinctLanes": {
+            "n": 596,
+            "sum": 1283
+          }
+        },
+        "runs": 3,
+        "restored": true
+      },
+      "oldPair": {
+        "seconds": 179.9999999999917,
+        "shots": 0,
+        "passes": 142,
+        "turnovers": 20,
+        "frames": 617,
+        "steps": 21600,
+        "errors": 0,
+        "bounds": 0,
+        "jointErrors": 0,
+        "transitions": {
+          "c>c": 6293,
+          "a>a": 3075,
+          "a>c": 133,
+          "i>i": 504,
+          "c>a": 175,
+          "a>i": 19,
+          "i>a": 5,
+          "i>c": 4
+        },
+        "pairStats": {
+          "old": {
+            "checks": 14674,
+            "changes": 8,
+            "rejects": 14666,
+            "errors": 0
+          },
+          "new": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          }
+        },
+        "rejections": {
+          "other": {
+            "total": 4375,
+            "viable": 371,
+            "first": {
+              "distance": 2073,
+              "visible": 866,
+              "lane": 831,
+              "space": 173,
+              "uncertainty": 11,
+              "offside": 2,
+              "neutral": 48
+            },
+            "all": {
+              "distance": 2073,
+              "visible": 1702,
+              "lane": 2602,
+              "space": 1059,
+              "uncertainty": 91,
+              "neutral": 366,
+              "offside": 30
+            }
+          },
+          "assigned": {
+            "total": 1186,
+            "viable": 323,
+            "first": {
+              "visible": 495,
+              "distance": 138,
+              "lane": 88,
+              "neutral": 37,
+              "space": 93,
+              "uncertainty": 12
+            },
+            "all": {
+              "visible": 573,
+              "distance": 138,
+              "lane": 184,
+              "space": 211,
+              "uncertainty": 26,
+              "neutral": 136,
+              "profile": 1
+            }
+          }
+        },
+        "spaces": {
+          "frames": 617,
+          "bothAll": 39,
+          "bothAssigned": 12,
+          "securityAll": 276,
+          "continuityAll": 128,
+          "securityAssigned": 215,
+          "continuityAssigned": 61,
+          "intervention": 685,
+          "help": 4345,
+          "cooperation": 8434
+        },
+        "cooperation": {
+          "frames": 617,
+          "wide": 486,
+          "behind": 1169,
+          "ahead": 729,
+          "players": 2062,
+          "distinctLanes": {
+            "n": 617,
+            "sum": 1416
+          }
+        },
+        "runs": 3,
+        "restored": true
+      },
+      "newPair": {
+        "seconds": 179.9999999999917,
+        "shots": 0,
+        "passes": 142,
+        "turnovers": 20,
+        "frames": 617,
+        "steps": 21600,
+        "errors": 0,
+        "bounds": 0,
+        "jointErrors": 0,
+        "transitions": {
+          "c>c": 6293,
+          "a>a": 3075,
+          "a>c": 133,
+          "i>i": 504,
+          "c>a": 175,
+          "a>i": 19,
+          "i>a": 5,
+          "i>c": 4
+        },
+        "pairStats": {
+          "old": {
+            "checks": 0,
+            "changes": 0,
+            "rejects": 0,
+            "errors": 0
+          },
+          "new": {
+            "checks": 14674,
+            "changes": 8,
+            "rejects": 14666,
+            "errors": 0
+          }
+        },
+        "rejections": {
+          "other": {
+            "total": 4375,
+            "viable": 371,
+            "first": {
+              "distance": 2073,
+              "visible": 866,
+              "lane": 831,
+              "space": 173,
+              "uncertainty": 11,
+              "offside": 2,
+              "neutral": 48
+            },
+            "all": {
+              "distance": 2073,
+              "visible": 1702,
+              "lane": 2602,
+              "space": 1059,
+              "uncertainty": 91,
+              "neutral": 366,
+              "offside": 30
+            }
+          },
+          "assigned": {
+            "total": 1186,
+            "viable": 323,
+            "first": {
+              "visible": 495,
+              "distance": 138,
+              "lane": 88,
+              "neutral": 37,
+              "space": 93,
+              "uncertainty": 12
+            },
+            "all": {
+              "visible": 573,
+              "distance": 138,
+              "lane": 184,
+              "space": 211,
+              "uncertainty": 26,
+              "neutral": 136,
+              "profile": 1
+            }
+          }
+        },
+        "spaces": {
+          "frames": 617,
+          "bothAll": 39,
+          "bothAssigned": 12,
+          "securityAll": 276,
+          "continuityAll": 128,
+          "securityAssigned": 215,
+          "continuityAssigned": 61,
+          "intervention": 685,
+          "help": 4345,
+          "cooperation": 8434
+        },
+        "cooperation": {
+          "frames": 617,
+          "wide": 486,
+          "behind": 1169,
+          "ahead": 729,
+          "players": 2062,
+          "distinctLanes": {
+            "n": 617,
+            "sum": 1416
+          }
+        },
+        "runs": 3,
+        "restored": true
+      }
+    }
+  },
+  "limits": [
+    "Temporal instrumentation is test-only; 120Hz integrity and 5Hz space metrics. Proposals clustered by same player/policy/holder and successive target difference <=0.5 engine units and gap <=0.4s. Cached exact destination match tracks later execution and conflicts, not causal effect, distinct actions, or full movement completion. A cluster can end before a cached target is subsequently applied. Latency is from cluster first proposal. Destination proposal attribution excludes support-selection modes 207/219 (no destination hook).",
+    "Reject reasons overlap; first reason uses fixed order distance/visibility/profile/offside/lane/space/uncertainty/neutral, not causal priority. Strict operational thresholds and estimated teammate orientation are internal model proxies. Functional classes use existing phaseRelations, not expert labels. Six longitudinal zones oriented to possession; cooperation bins and support availability are geometric proxies. Transitions conditional on same holder and adjacent samples; not turnover transitions.",
+    "0.212–218 are instrumentation/diagnostic work, not new active movement persistence or phase-space policies. 219 is a guarded new internal pair selector; unit fixtures pass but game sample does not demonstrate improvement. No untouched real matches."
+  ],
+  "decision": "Do not promote 219 or previous policies. In three paired seeds 219 and 207 produced identical aggregate outcomes and change counts; need loosen only justified thresholds, isolate candidate restrictions, improve execution arbitration and validate expert phase-space labels before release."
+}

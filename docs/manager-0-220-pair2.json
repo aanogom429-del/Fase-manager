@@ -1,0 +1,1169 @@
+[
+  {
+    "seed": 10223,
+    "mode": "reference",
+    "seconds": 59.999999999997236,
+    "shots": 0,
+    "passes": 48,
+    "turnovers": 7,
+    "proposals": {},
+    "rejections": {
+      "0:2:other": {
+        "total": 334,
+        "viable": 33,
+        "first": {
+          "distance": 115,
+          "visible": 81,
+          "lane": 78,
+          "space": 23,
+          "neutral": 4
+        },
+        "all": {
+          "distance": 115,
+          "visible": 128,
+          "lane": 167,
+          "space": 89,
+          "neutral": 43
+        }
+      },
+      "0:2:assigned": {
+        "total": 89,
+        "viable": 35,
+        "first": {
+          "visible": 36,
+          "space": 4,
+          "distance": 4,
+          "neutral": 4,
+          "lane": 6
+        },
+        "all": {
+          "visible": 40,
+          "space": 10,
+          "distance": 4,
+          "neutral": 9,
+          "lane": 6
+        }
+      },
+      "0:3:other": {
+        "total": 151,
+        "viable": 3,
+        "first": {
+          "distance": 120,
+          "lane": 22,
+          "visible": 6
+        },
+        "all": {
+          "distance": 120,
+          "visible": 53,
+          "lane": 116,
+          "space": 16,
+          "neutral": 2
+        }
+      },
+      "0:3:assigned": {
+        "total": 29,
+        "viable": 10,
+        "first": {
+          "visible": 12,
+          "lane": 4,
+          "space": 2,
+          "distance": 1
+        },
+        "all": {
+          "visible": 12,
+          "lane": 6,
+          "space": 8,
+          "neutral": 2,
+          "distance": 1
+        }
+      },
+      "0:1:other": {
+        "total": 140,
+        "viable": 32,
+        "first": {
+          "visible": 39,
+          "lane": 18,
+          "distance": 39,
+          "space": 9,
+          "neutral": 3
+        },
+        "all": {
+          "visible": 62,
+          "neutral": 5,
+          "lane": 65,
+          "space": 37,
+          "distance": 39
+        }
+      },
+      "0:1:assigned": {
+        "total": 40,
+        "viable": 6,
+        "first": {
+          "space": 10,
+          "visible": 15,
+          "neutral": 4,
+          "distance": 5
+        },
+        "all": {
+          "space": 17,
+          "visible": 18,
+          "neutral": 12,
+          "distance": 5
+        }
+      },
+      "1:2:other": {
+        "total": 217,
+        "viable": 27,
+        "first": {
+          "lane": 62,
+          "distance": 61,
+          "visible": 52,
+          "space": 12,
+          "neutral": 3
+        },
+        "all": {
+          "lane": 121,
+          "uncertainty": 7,
+          "space": 45,
+          "distance": 61,
+          "neutral": 37,
+          "visible": 68
+        }
+      },
+      "1:2:assigned": {
+        "total": 62,
+        "viable": 9,
+        "first": {
+          "lane": 2,
+          "visible": 40,
+          "neutral": 3,
+          "space": 8
+        },
+        "all": {
+          "lane": 4,
+          "uncertainty": 2,
+          "visible": 40,
+          "neutral": 13,
+          "space": 8
+        }
+      },
+      "1:3:other": {
+        "total": 449,
+        "viable": 41,
+        "first": {
+          "visible": 116,
+          "distance": 185,
+          "lane": 86,
+          "space": 10,
+          "neutral": 8,
+          "uncertainty": 3
+        },
+        "all": {
+          "visible": 138,
+          "distance": 185,
+          "lane": 248,
+          "space": 108,
+          "neutral": 44,
+          "uncertainty": 7
+        }
+      },
+      "1:3:assigned": {
+        "total": 127,
+        "viable": 56,
+        "first": {
+          "visible": 30,
+          "space": 8,
+          "lane": 6,
+          "distance": 24,
+          "neutral": 3
+        },
+        "all": {
+          "visible": 36,
+          "space": 23,
+          "lane": 12,
+          "distance": 24,
+          "uncertainty": 2,
+          "neutral": 14
+        }
+      },
+      "1:4:other": {
+        "total": 42,
+        "viable": 0,
+        "first": {
+          "distance": 36,
+          "lane": 6
+        },
+        "all": {
+          "distance": 36,
+          "visible": 6,
+          "lane": 28,
+          "space": 13,
+          "neutral": 8
+        }
+      },
+      "1:4:assigned": {
+        "total": 12,
+        "viable": 2,
+        "first": {
+          "visible": 1,
+          "distance": 6,
+          "space": 3
+        },
+        "all": {
+          "visible": 2,
+          "space": 4,
+          "distance": 6
+        }
+      }
+    },
+    "spaces": {
+      "0:2": {
+        "frames": 47,
+        "bothAll": 6,
+        "bothAssigned": 2,
+        "securityAll": 32,
+        "continuityAll": 9,
+        "securityAssigned": 26,
+        "continuityAssigned": 6,
+        "intervention": 53,
+        "help": 368,
+        "cooperation": 613
+      },
+      "0:3": {
+        "frames": 20,
+        "bothAll": 0,
+        "bothAssigned": 0,
+        "securityAll": 10,
+        "continuityAll": 0,
+        "securityAssigned": 8,
+        "continuityAssigned": 0,
+        "intervention": 22,
+        "help": 92,
+        "cooperation": 326
+      },
+      "0:1": {
+        "frames": 20,
+        "bothAll": 2,
+        "bothAssigned": 0,
+        "securityAll": 9,
+        "continuityAll": 5,
+        "securityAssigned": 3,
+        "continuityAssigned": 3,
+        "intervention": 24,
+        "help": 165,
+        "cooperation": 251
+      },
+      "1:2": {
+        "frames": 31,
+        "bothAll": 1,
+        "bothAssigned": 1,
+        "securityAll": 12,
+        "continuityAll": 11,
+        "securityAssigned": 7,
+        "continuityAssigned": 2,
+        "intervention": 35,
+        "help": 258,
+        "cooperation": 389
+      },
+      "1:3": {
+        "frames": 64,
+        "bothAll": 1,
+        "bothAssigned": 0,
+        "securityAll": 36,
+        "continuityAll": 15,
+        "securityAssigned": 35,
+        "continuityAssigned": 11,
+        "intervention": 70,
+        "help": 468,
+        "cooperation": 826
+      },
+      "1:4": {
+        "frames": 6,
+        "bothAll": 0,
+        "bothAssigned": 0,
+        "securityAll": 2,
+        "continuityAll": 0,
+        "securityAssigned": 2,
+        "continuityAssigned": 0,
+        "intervention": 6,
+        "help": 35,
+        "cooperation": 91
+      }
+    },
+    "transitions": {
+      "c>c": 1786,
+      "a>a": 953,
+      "i>i": 150,
+      "c>a": 58,
+      "a>c": 37,
+      "a>i": 5,
+      "i>a": 3
+    },
+    "cooperation": {
+      "0:2": {
+        "frames": 47,
+        "wide": 28,
+        "behind": 67,
+        "ahead": 39,
+        "players": 126,
+        "distinctLanes": {
+          "n": 47,
+          "sum": 82
+        }
+      },
+      "0:3": {
+        "frames": 20,
+        "wide": 16,
+        "behind": 92,
+        "ahead": 18,
+        "players": 112,
+        "distinctLanes": {
+          "n": 20,
+          "sum": 65
+        }
+      },
+      "0:1": {
+        "frames": 20,
+        "wide": 6,
+        "behind": 21,
+        "ahead": 24,
+        "players": 47,
+        "distinctLanes": {
+          "n": 20,
+          "sum": 32
+        }
+      },
+      "1:2": {
+        "frames": 31,
+        "wide": 29,
+        "behind": 6,
+        "ahead": 37,
+        "players": 48,
+        "distinctLanes": {
+          "n": 31,
+          "sum": 45
+        }
+      },
+      "1:3": {
+        "frames": 64,
+        "wide": 36,
+        "behind": 86,
+        "ahead": 52,
+        "players": 162,
+        "distinctLanes": {
+          "n": 64,
+          "sum": 101
+        }
+      },
+      "1:4": {
+        "frames": 6,
+        "wide": 5,
+        "behind": 16,
+        "ahead": 0,
+        "players": 26,
+        "distinctLanes": {
+          "n": 6,
+          "sum": 14
+        }
+      }
+    },
+    "errors": 0,
+    "bounds": 0,
+    "frames": 188,
+    "steps": 7200,
+    "pairStats": {
+      "old": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "new": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "jointErrors": 0,
+    "restored": true
+  },
+  {
+    "seed": 10223,
+    "mode": "oldPair",
+    "seconds": 59.999999999997236,
+    "shots": 0,
+    "passes": 48,
+    "turnovers": 7,
+    "proposals": {},
+    "rejections": {
+      "0:2:other": {
+        "total": 334,
+        "viable": 33,
+        "first": {
+          "distance": 115,
+          "visible": 81,
+          "lane": 78,
+          "space": 23,
+          "neutral": 4
+        },
+        "all": {
+          "distance": 115,
+          "visible": 128,
+          "lane": 167,
+          "space": 89,
+          "neutral": 43
+        }
+      },
+      "0:2:assigned": {
+        "total": 89,
+        "viable": 35,
+        "first": {
+          "visible": 36,
+          "space": 4,
+          "distance": 4,
+          "neutral": 4,
+          "lane": 6
+        },
+        "all": {
+          "visible": 40,
+          "space": 10,
+          "distance": 4,
+          "neutral": 9,
+          "lane": 6
+        }
+      },
+      "0:3:other": {
+        "total": 151,
+        "viable": 3,
+        "first": {
+          "distance": 120,
+          "lane": 22,
+          "visible": 6
+        },
+        "all": {
+          "distance": 120,
+          "visible": 53,
+          "lane": 116,
+          "space": 16,
+          "neutral": 2
+        }
+      },
+      "0:3:assigned": {
+        "total": 29,
+        "viable": 10,
+        "first": {
+          "visible": 12,
+          "lane": 4,
+          "space": 2,
+          "distance": 1
+        },
+        "all": {
+          "visible": 12,
+          "lane": 6,
+          "space": 8,
+          "neutral": 2,
+          "distance": 1
+        }
+      },
+      "0:1:other": {
+        "total": 140,
+        "viable": 32,
+        "first": {
+          "visible": 39,
+          "lane": 18,
+          "distance": 39,
+          "space": 9,
+          "neutral": 3
+        },
+        "all": {
+          "visible": 62,
+          "neutral": 5,
+          "lane": 65,
+          "space": 37,
+          "distance": 39
+        }
+      },
+      "0:1:assigned": {
+        "total": 40,
+        "viable": 6,
+        "first": {
+          "space": 10,
+          "visible": 15,
+          "neutral": 4,
+          "distance": 5
+        },
+        "all": {
+          "space": 17,
+          "visible": 18,
+          "neutral": 12,
+          "distance": 5
+        }
+      },
+      "1:2:other": {
+        "total": 217,
+        "viable": 27,
+        "first": {
+          "lane": 62,
+          "distance": 61,
+          "visible": 52,
+          "space": 12,
+          "neutral": 3
+        },
+        "all": {
+          "lane": 121,
+          "uncertainty": 7,
+          "space": 45,
+          "distance": 61,
+          "neutral": 37,
+          "visible": 68
+        }
+      },
+      "1:2:assigned": {
+        "total": 62,
+        "viable": 9,
+        "first": {
+          "lane": 2,
+          "visible": 40,
+          "neutral": 3,
+          "space": 8
+        },
+        "all": {
+          "lane": 4,
+          "uncertainty": 2,
+          "visible": 40,
+          "neutral": 13,
+          "space": 8
+        }
+      },
+      "1:3:other": {
+        "total": 449,
+        "viable": 41,
+        "first": {
+          "visible": 116,
+          "distance": 185,
+          "lane": 86,
+          "space": 10,
+          "neutral": 8,
+          "uncertainty": 3
+        },
+        "all": {
+          "visible": 138,
+          "distance": 185,
+          "lane": 248,
+          "space": 108,
+          "neutral": 44,
+          "uncertainty": 7
+        }
+      },
+      "1:3:assigned": {
+        "total": 127,
+        "viable": 56,
+        "first": {
+          "visible": 30,
+          "space": 8,
+          "lane": 6,
+          "distance": 24,
+          "neutral": 3
+        },
+        "all": {
+          "visible": 36,
+          "space": 23,
+          "lane": 12,
+          "distance": 24,
+          "uncertainty": 2,
+          "neutral": 14
+        }
+      },
+      "1:4:other": {
+        "total": 42,
+        "viable": 0,
+        "first": {
+          "distance": 36,
+          "lane": 6
+        },
+        "all": {
+          "distance": 36,
+          "visible": 6,
+          "lane": 28,
+          "space": 13,
+          "neutral": 8
+        }
+      },
+      "1:4:assigned": {
+        "total": 12,
+        "viable": 2,
+        "first": {
+          "visible": 1,
+          "distance": 6,
+          "space": 3
+        },
+        "all": {
+          "visible": 2,
+          "space": 4,
+          "distance": 6
+        }
+      }
+    },
+    "spaces": {
+      "0:2": {
+        "frames": 47,
+        "bothAll": 6,
+        "bothAssigned": 2,
+        "securityAll": 32,
+        "continuityAll": 9,
+        "securityAssigned": 26,
+        "continuityAssigned": 6,
+        "intervention": 53,
+        "help": 368,
+        "cooperation": 613
+      },
+      "0:3": {
+        "frames": 20,
+        "bothAll": 0,
+        "bothAssigned": 0,
+        "securityAll": 10,
+        "continuityAll": 0,
+        "securityAssigned": 8,
+        "continuityAssigned": 0,
+        "intervention": 22,
+        "help": 92,
+        "cooperation": 326
+      },
+      "0:1": {
+        "frames": 20,
+        "bothAll": 2,
+        "bothAssigned": 0,
+        "securityAll": 9,
+        "continuityAll": 5,
+        "securityAssigned": 3,
+        "continuityAssigned": 3,
+        "intervention": 24,
+        "help": 165,
+        "cooperation": 251
+      },
+      "1:2": {
+        "frames": 31,
+        "bothAll": 1,
+        "bothAssigned": 1,
+        "securityAll": 12,
+        "continuityAll": 11,
+        "securityAssigned": 7,
+        "continuityAssigned": 2,
+        "intervention": 35,
+        "help": 258,
+        "cooperation": 389
+      },
+      "1:3": {
+        "frames": 64,
+        "bothAll": 1,
+        "bothAssigned": 0,
+        "securityAll": 36,
+        "continuityAll": 15,
+        "securityAssigned": 35,
+        "continuityAssigned": 11,
+        "intervention": 70,
+        "help": 468,
+        "cooperation": 826
+      },
+      "1:4": {
+        "frames": 6,
+        "bothAll": 0,
+        "bothAssigned": 0,
+        "securityAll": 2,
+        "continuityAll": 0,
+        "securityAssigned": 2,
+        "continuityAssigned": 0,
+        "intervention": 6,
+        "help": 35,
+        "cooperation": 91
+      }
+    },
+    "transitions": {
+      "c>c": 1786,
+      "a>a": 953,
+      "i>i": 150,
+      "c>a": 58,
+      "a>c": 37,
+      "a>i": 5,
+      "i>a": 3
+    },
+    "cooperation": {
+      "0:2": {
+        "frames": 47,
+        "wide": 28,
+        "behind": 67,
+        "ahead": 39,
+        "players": 126,
+        "distinctLanes": {
+          "n": 47,
+          "sum": 82
+        }
+      },
+      "0:3": {
+        "frames": 20,
+        "wide": 16,
+        "behind": 92,
+        "ahead": 18,
+        "players": 112,
+        "distinctLanes": {
+          "n": 20,
+          "sum": 65
+        }
+      },
+      "0:1": {
+        "frames": 20,
+        "wide": 6,
+        "behind": 21,
+        "ahead": 24,
+        "players": 47,
+        "distinctLanes": {
+          "n": 20,
+          "sum": 32
+        }
+      },
+      "1:2": {
+        "frames": 31,
+        "wide": 29,
+        "behind": 6,
+        "ahead": 37,
+        "players": 48,
+        "distinctLanes": {
+          "n": 31,
+          "sum": 45
+        }
+      },
+      "1:3": {
+        "frames": 64,
+        "wide": 36,
+        "behind": 86,
+        "ahead": 52,
+        "players": 162,
+        "distinctLanes": {
+          "n": 64,
+          "sum": 101
+        }
+      },
+      "1:4": {
+        "frames": 6,
+        "wide": 5,
+        "behind": 16,
+        "ahead": 0,
+        "players": 26,
+        "distinctLanes": {
+          "n": 6,
+          "sum": 14
+        }
+      }
+    },
+    "errors": 0,
+    "bounds": 0,
+    "frames": 188,
+    "steps": 7200,
+    "pairStats": {
+      "old": {
+        "checks": 4478,
+        "changes": 0,
+        "rejects": 4478,
+        "errors": 0
+      },
+      "new": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "jointErrors": 0,
+    "restored": true
+  },
+  {
+    "seed": 10223,
+    "mode": "newPair",
+    "seconds": 59.999999999997236,
+    "shots": 0,
+    "passes": 48,
+    "turnovers": 7,
+    "proposals": {},
+    "rejections": {
+      "0:2:other": {
+        "total": 334,
+        "viable": 33,
+        "first": {
+          "distance": 115,
+          "visible": 81,
+          "lane": 78,
+          "space": 23,
+          "neutral": 4
+        },
+        "all": {
+          "distance": 115,
+          "visible": 128,
+          "lane": 167,
+          "space": 89,
+          "neutral": 43
+        }
+      },
+      "0:2:assigned": {
+        "total": 89,
+        "viable": 35,
+        "first": {
+          "visible": 36,
+          "space": 4,
+          "distance": 4,
+          "neutral": 4,
+          "lane": 6
+        },
+        "all": {
+          "visible": 40,
+          "space": 10,
+          "distance": 4,
+          "neutral": 9,
+          "lane": 6
+        }
+      },
+      "0:3:other": {
+        "total": 151,
+        "viable": 3,
+        "first": {
+          "distance": 120,
+          "lane": 22,
+          "visible": 6
+        },
+        "all": {
+          "distance": 120,
+          "visible": 53,
+          "lane": 116,
+          "space": 16,
+          "neutral": 2
+        }
+      },
+      "0:3:assigned": {
+        "total": 29,
+        "viable": 10,
+        "first": {
+          "visible": 12,
+          "lane": 4,
+          "space": 2,
+          "distance": 1
+        },
+        "all": {
+          "visible": 12,
+          "lane": 6,
+          "space": 8,
+          "neutral": 2,
+          "distance": 1
+        }
+      },
+      "0:1:other": {
+        "total": 140,
+        "viable": 32,
+        "first": {
+          "visible": 39,
+          "lane": 18,
+          "distance": 39,
+          "space": 9,
+          "neutral": 3
+        },
+        "all": {
+          "visible": 62,
+          "neutral": 5,
+          "lane": 65,
+          "space": 37,
+          "distance": 39
+        }
+      },
+      "0:1:assigned": {
+        "total": 40,
+        "viable": 6,
+        "first": {
+          "space": 10,
+          "visible": 15,
+          "neutral": 4,
+          "distance": 5
+        },
+        "all": {
+          "space": 17,
+          "visible": 18,
+          "neutral": 12,
+          "distance": 5
+        }
+      },
+      "1:2:other": {
+        "total": 217,
+        "viable": 27,
+        "first": {
+          "lane": 62,
+          "distance": 61,
+          "visible": 52,
+          "space": 12,
+          "neutral": 3
+        },
+        "all": {
+          "lane": 121,
+          "uncertainty": 7,
+          "space": 45,
+          "distance": 61,
+          "neutral": 37,
+          "visible": 68
+        }
+      },
+      "1:2:assigned": {
+        "total": 62,
+        "viable": 9,
+        "first": {
+          "lane": 2,
+          "visible": 40,
+          "neutral": 3,
+          "space": 8
+        },
+        "all": {
+          "lane": 4,
+          "uncertainty": 2,
+          "visible": 40,
+          "neutral": 13,
+          "space": 8
+        }
+      },
+      "1:3:other": {
+        "total": 449,
+        "viable": 41,
+        "first": {
+          "visible": 116,
+          "distance": 185,
+          "lane": 86,
+          "space": 10,
+          "neutral": 8,
+          "uncertainty": 3
+        },
+        "all": {
+          "visible": 138,
+          "distance": 185,
+          "lane": 248,
+          "space": 108,
+          "neutral": 44,
+          "uncertainty": 7
+        }
+      },
+      "1:3:assigned": {
+        "total": 127,
+        "viable": 56,
+        "first": {
+          "visible": 30,
+          "space": 8,
+          "lane": 6,
+          "distance": 24,
+          "neutral": 3
+        },
+        "all": {
+          "visible": 36,
+          "space": 23,
+          "lane": 12,
+          "distance": 24,
+          "uncertainty": 2,
+          "neutral": 14
+        }
+      },
+      "1:4:other": {
+        "total": 42,
+        "viable": 0,
+        "first": {
+          "distance": 36,
+          "lane": 6
+        },
+        "all": {
+          "distance": 36,
+          "visible": 6,
+          "lane": 28,
+          "space": 13,
+          "neutral": 8
+        }
+      },
+      "1:4:assigned": {
+        "total": 12,
+        "viable": 2,
+        "first": {
+          "visible": 1,
+          "distance": 6,
+          "space": 3
+        },
+        "all": {
+          "visible": 2,
+          "space": 4,
+          "distance": 6
+        }
+      }
+    },
+    "spaces": {
+      "0:2": {
+        "frames": 47,
+        "bothAll": 6,
+        "bothAssigned": 2,
+        "securityAll": 32,
+        "continuityAll": 9,
+        "securityAssigned": 26,
+        "continuityAssigned": 6,
+        "intervention": 53,
+        "help": 368,
+        "cooperation": 613
+      },
+      "0:3": {
+        "frames": 20,
+        "bothAll": 0,
+        "bothAssigned": 0,
+        "securityAll": 10,
+        "continuityAll": 0,
+        "securityAssigned": 8,
+        "continuityAssigned": 0,
+        "intervention": 22,
+        "help": 92,
+        "cooperation": 326
+      },
+      "0:1": {
+        "frames": 20,
+        "bothAll": 2,
+        "bothAssigned": 0,
+        "securityAll": 9,
+        "continuityAll": 5,
+        "securityAssigned": 3,
+        "continuityAssigned": 3,
+        "intervention": 24,
+        "help": 165,
+        "cooperation": 251
+      },
+      "1:2": {
+        "frames": 31,
+        "bothAll": 1,
+        "bothAssigned": 1,
+        "securityAll": 12,
+        "continuityAll": 11,
+        "securityAssigned": 7,
+        "continuityAssigned": 2,
+        "intervention": 35,
+        "help": 258,
+        "cooperation": 389
+      },
+      "1:3": {
+        "frames": 64,
+        "bothAll": 1,
+        "bothAssigned": 0,
+        "securityAll": 36,
+        "continuityAll": 15,
+        "securityAssigned": 35,
+        "continuityAssigned": 11,
+        "intervention": 70,
+        "help": 468,
+        "cooperation": 826
+      },
+      "1:4": {
+        "frames": 6,
+        "bothAll": 0,
+        "bothAssigned": 0,
+        "securityAll": 2,
+        "continuityAll": 0,
+        "securityAssigned": 2,
+        "continuityAssigned": 0,
+        "intervention": 6,
+        "help": 35,
+        "cooperation": 91
+      }
+    },
+    "transitions": {
+      "c>c": 1786,
+      "a>a": 953,
+      "i>i": 150,
+      "c>a": 58,
+      "a>c": 37,
+      "a>i": 5,
+      "i>a": 3
+    },
+    "cooperation": {
+      "0:2": {
+        "frames": 47,
+        "wide": 28,
+        "behind": 67,
+        "ahead": 39,
+        "players": 126,
+        "distinctLanes": {
+          "n": 47,
+          "sum": 82
+        }
+      },
+      "0:3": {
+        "frames": 20,
+        "wide": 16,
+        "behind": 92,
+        "ahead": 18,
+        "players": 112,
+        "distinctLanes": {
+          "n": 20,
+          "sum": 65
+        }
+      },
+      "0:1": {
+        "frames": 20,
+        "wide": 6,
+        "behind": 21,
+        "ahead": 24,
+        "players": 47,
+        "distinctLanes": {
+          "n": 20,
+          "sum": 32
+        }
+      },
+      "1:2": {
+        "frames": 31,
+        "wide": 29,
+        "behind": 6,
+        "ahead": 37,
+        "players": 48,
+        "distinctLanes": {
+          "n": 31,
+          "sum": 45
+        }
+      },
+      "1:3": {
+        "frames": 64,
+        "wide": 36,
+        "behind": 86,
+        "ahead": 52,
+        "players": 162,
+        "distinctLanes": {
+          "n": 64,
+          "sum": 101
+        }
+      },
+      "1:4": {
+        "frames": 6,
+        "wide": 5,
+        "behind": 16,
+        "ahead": 0,
+        "players": 26,
+        "distinctLanes": {
+          "n": 6,
+          "sum": 14
+        }
+      }
+    },
+    "errors": 0,
+    "bounds": 0,
+    "frames": 188,
+    "steps": 7200,
+    "pairStats": {
+      "old": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "new": {
+        "checks": 4478,
+        "changes": 0,
+        "rejects": 4478,
+        "errors": 0
+      }
+    },
+    "jointErrors": 0,
+    "restored": true
+  }
+]

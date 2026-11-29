@@ -3480,7 +3480,7 @@ function pos260Anchor(p,ball,focus){
  if(isKeeper(p))return {x:absolute(clamp(back-14,4,15)),y:clamp(32+(ball.y-32)*.22,24,40)};
  if(pos260Pivot(p)&&u<64&&focus&&(pos260Back(focus)||isKeeper(focus)||pos260Pivot(focus)))return {x:absolute(clamp(back+17,19,72)),y};
  if(!pos260Back(p))return null;
- let x=p.role==='centreBack'?back:clamp(back+(p.formation.startsWith('3-')?9:5),12,76);
+ let x=p.role==='centreBack'?back:clamp(back+((p.formation||'4-3-3').startsWith('3-')?9:5),12,76);
  if(focus?.role==='fullback'&&p.role==='centreBack'){
   const centres=sys.roles.map((r,i)=>({r,i,lane:p.t?64-sys.lanes[i]:sys.lanes[i]})).filter(r=>r.r==='centreBack').sort((a,b)=>Math.abs(a.lane-focus.hy)-Math.abs(b.lane-focus.hy)||a.i-b.i);
   if(centres[0]?.i===formationSlot(p))x=clamp(Math.min(back,u-9),4,68);

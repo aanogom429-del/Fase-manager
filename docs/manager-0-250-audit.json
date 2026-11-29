@@ -344,9 +344,9 @@
             "errors": 0
           }
         },
-        "thirdEntries": 0,
-        "boxEntries": 0,
-        "progress": 0
+        "thirdEntries": 3,
+        "boxEntries": 1,
+        "progress": 26
       },
       "perception": {
         "runs": 5,
@@ -394,9 +394,9 @@
             "errors": 0
           }
         },
-        "thirdEntries": 0,
-        "boxEntries": 0,
-        "progress": 0
+        "thirdEntries": 6,
+        "boxEntries": 1,
+        "progress": 33
       },
       "combined": {
         "runs": 5,
@@ -444,21 +444,40 @@
             "errors": 0
           }
         },
-        "thirdEntries": 0,
-        "boxEntries": 0,
-        "progress": 0
+        "thirdEntries": 4,
+        "boxEntries": 1,
+        "progress": 34
       }
     }
   },
   "regression": {
     "disabledParity": 18,
     "recorderSamples": 93,
-    "guardFixtures": 9
+    "guardFixtures": 9,
+    "browser": {
+      "run": 165,
+      "id": 46225298543,
+      "conclusion": "success",
+      "desktop": true,
+      "mobileViewport": true,
+      "sevenPresets": true,
+      "recordingContext": true
+    }
   },
   "limitations": [
     "Counters are repeated proposals/orientation evaluations and not unique tactical actions. 222 counts accepted context refreshes only, no denominator of all eligible changes. 224 uses receiver role already provided by existing motor; no claim of observed gaze or independent actual receiver inference. 245 is local weak-side shift, not complete collective defensive coordination. 235 preserves existing support height.",
     "Temporal observer checks finite and bounds every step, functional proxies at 5Hz. No independent real matches. Aggregate turnovers both teams; not causal defensive efficacy. Directed seeds confound scenario and formation, cannot isolate formation differences. No added validated classifier of functional phase spaces.",
     "0.221–0.250 is grouped research/development milestone, not 30 separately released versions. New active experimental rules 222/224/225/235/245, other planned topics partially assessed or still open. Existing tactical policies remain default-off."
   ],
-  "decision": "No tactical promotion. Offer separate explicitly opt-in coach laboratory with reference and individually selectable alternatives, fixed seed, scenario/free play, local recording. Keep original root and previous tracking preview intact. Browser gate required before publishing."
+  "decision": "Publish separate coach laboratory with seven opt-in presets; no promotion to defaults. Old root and tracking preview unchanged. No claim of full tactical maturation or scientific validity.",
+  "release": {
+    "path": "main/lab/index.html",
+    "commit": "0a4966c57950a4eb311c1ae166a33ffaacf1aecf",
+    "blob": "7e1a0beee5e9f00db0b1ccb18cb420eec4098f8d",
+    "byteIdentical": true,
+    "rootUnchanged": true,
+    "trackingUnchanged": true,
+    "pagesDeployment": "not verified"
+  },
+  "correction": "Directed test initially read jlStats after reset, corrected to capture pre-reset and reran all 15 directed cases with identical passes/shots/turnovers/frames; corrected metrics replace invalid zeros. 33 distinct test conditions; 15 repeated runs for correction, not independent evidence."
 }

@@ -1,0 +1,281 @@
+{
+  "source": "data/metrica-analysis.json, Sample Game 1",
+  "method": "pass events only, nearest sampled frame <=2 source frames, existing candidateSupports filtered to non-keeper teammates 5-25 engine units from event origin, safety depth <=-2, continuity >2. Existing geometric candidates not equivalent to simulated perceived eligibility; selected clips, not independent validation.",
+  "sums": {
+    "away-progress": {
+      "n": 4,
+      "both": 2,
+      "security": 4,
+      "continuity": 2
+    },
+    "home-progress": {
+      "n": 3,
+      "both": 3,
+      "security": 3,
+      "continuity": 3
+    },
+    "circulation-loss": {
+      "n": 5,
+      "both": 3,
+      "security": 5,
+      "continuity": 3
+    },
+    "contrast-progress": {
+      "n": 6,
+      "both": 5,
+      "security": 5,
+      "continuity": 6
+    },
+    "transition-blue": {
+      "n": 2,
+      "both": 0,
+      "security": 2,
+      "continuity": 0
+    },
+    "transition-red": {
+      "n": 1,
+      "both": 1,
+      "security": 1,
+      "continuity": 1
+    },
+    "transition-check": {
+      "n": 2,
+      "both": 1,
+      "security": 1,
+      "continuity": 2
+    },
+    "transition-roles-check": {
+      "n": 2,
+      "both": 0,
+      "security": 2,
+      "continuity": 0
+    }
+  },
+  "rows": [
+    {
+      "clip": "away-progress",
+      "reserved": false,
+      "event": 20,
+      "frame": 763,
+      "eventFrame": 763,
+      "security": 2,
+      "continuity": 2
+    },
+    {
+      "clip": "away-progress",
+      "reserved": false,
+      "event": 21,
+      "frame": 784,
+      "eventFrame": 784,
+      "security": 3,
+      "continuity": 0
+    },
+    {
+      "clip": "away-progress",
+      "reserved": false,
+      "event": 22,
+      "frame": 834,
+      "eventFrame": 834,
+      "security": 2,
+      "continuity": 6
+    },
+    {
+      "clip": "away-progress",
+      "reserved": false,
+      "event": 23,
+      "frame": 976,
+      "eventFrame": 976,
+      "security": 2,
+      "continuity": 0
+    },
+    {
+      "clip": "home-progress",
+      "reserved": false,
+      "event": 26,
+      "frame": 1134,
+      "eventFrame": 1134,
+      "security": 1,
+      "continuity": 1
+    },
+    {
+      "clip": "home-progress",
+      "reserved": false,
+      "event": 27,
+      "frame": 1154,
+      "eventFrame": 1154,
+      "security": 2,
+      "continuity": 1
+    },
+    {
+      "clip": "home-progress",
+      "reserved": false,
+      "event": 28,
+      "frame": 1226,
+      "eventFrame": 1226,
+      "security": 4,
+      "continuity": 1
+    },
+    {
+      "clip": "circulation-loss",
+      "reserved": false,
+      "event": 2,
+      "frame": 1,
+      "eventFrame": 1,
+      "security": 3,
+      "continuity": 0
+    },
+    {
+      "clip": "circulation-loss",
+      "reserved": false,
+      "event": 3,
+      "frame": 3,
+      "eventFrame": 3,
+      "security": 3,
+      "continuity": 2
+    },
+    {
+      "clip": "circulation-loss",
+      "reserved": false,
+      "event": 5,
+      "frame": 77,
+      "eventFrame": 77,
+      "security": 2,
+      "continuity": 0
+    },
+    {
+      "clip": "circulation-loss",
+      "reserved": false,
+      "event": 6,
+      "frame": 191,
+      "eventFrame": 191,
+      "security": 3,
+      "continuity": 3
+    },
+    {
+      "clip": "circulation-loss",
+      "reserved": false,
+      "event": 7,
+      "frame": 279,
+      "eventFrame": 279,
+      "security": 2,
+      "continuity": 1
+    },
+    {
+      "clip": "contrast-progress",
+      "reserved": true,
+      "event": 157,
+      "frame": 11586,
+      "eventFrame": 11586,
+      "security": 0,
+      "continuity": 3
+    },
+    {
+      "clip": "contrast-progress",
+      "reserved": true,
+      "event": 158,
+      "frame": 11674,
+      "eventFrame": 11674,
+      "security": 1,
+      "continuity": 2
+    },
+    {
+      "clip": "contrast-progress",
+      "reserved": true,
+      "event": 159,
+      "frame": 11727,
+      "eventFrame": 11727,
+      "security": 1,
+      "continuity": 1
+    },
+    {
+      "clip": "contrast-progress",
+      "reserved": true,
+      "event": 160,
+      "frame": 11788,
+      "eventFrame": 11788,
+      "security": 1,
+      "continuity": 2
+    },
+    {
+      "clip": "contrast-progress",
+      "reserved": true,
+      "event": 161,
+      "frame": 11831,
+      "eventFrame": 11831,
+      "security": 1,
+      "continuity": 1
+    },
+    {
+      "clip": "contrast-progress",
+      "reserved": true,
+      "event": 162,
+      "frame": 11882,
+      "eventFrame": 11882,
+      "security": 3,
+      "continuity": 1
+    },
+    {
+      "clip": "transition-blue",
+      "reserved": false,
+      "event": 97,
+      "frame": 7203,
+      "eventFrame": 7203,
+      "security": 2,
+      "continuity": 0
+    },
+    {
+      "clip": "transition-blue",
+      "reserved": false,
+      "event": 98,
+      "frame": 7266,
+      "eventFrame": 7266,
+      "security": 3,
+      "continuity": 0
+    },
+    {
+      "clip": "transition-red",
+      "reserved": false,
+      "event": 134,
+      "frame": 9390,
+      "eventFrame": 9390,
+      "security": 4,
+      "continuity": 1
+    },
+    {
+      "clip": "transition-check",
+      "reserved": false,
+      "event": 67,
+      "frame": 5385,
+      "eventFrame": 5385,
+      "security": 0,
+      "continuity": 2
+    },
+    {
+      "clip": "transition-check",
+      "reserved": false,
+      "event": 68,
+      "frame": 5431,
+      "eventFrame": 5431,
+      "security": 3,
+      "continuity": 1
+    },
+    {
+      "clip": "transition-roles-check",
+      "reserved": false,
+      "event": 105,
+      "frame": 7519,
+      "eventFrame": 7519,
+      "security": 3,
+      "continuity": 0
+    },
+    {
+      "clip": "transition-roles-check",
+      "reserved": false,
+      "event": 106,
+      "frame": 7603,
+      "eventFrame": 7603,
+      "security": 3,
+      "continuity": 0
+    }
+  ]
+}

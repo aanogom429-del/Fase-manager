@@ -1,0 +1,2762 @@
+[
+  {
+    "seed": 12601,
+    "side": 0,
+    "form": "4-3-3",
+    "scene": "flank",
+    "mode": "baseline",
+    "seconds": 19.999999999999506,
+    "passes": 20,
+    "shots": 1,
+    "turnovers": 2,
+    "branches": {
+      "useful_forward": 3,
+      "useful_conserve": 4,
+      "cross": 2,
+      "fallback_pass": 1,
+      "recovery_pass": 2,
+      "positional_circulation": 7,
+      "recovery_scan": 2,
+      "positional_progress_carry": 5
+    },
+    "stats": {
+      "frames": 25,
+      "strikerEligibleFrames": 15,
+      "strikerBox": 15,
+      "strikerCount": 15,
+      "boxOccupants": 22,
+      "farOccupants": 5,
+      "boxEntries": 4,
+      "boxReceipts": 2,
+      "boxShots": 0,
+      "headerShots": 1,
+      "centres": 2,
+      "airCentres": 2,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 2.9083333333333257,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 16.83134158393005,
+            "pressure": 1.9244208092183144,
+            "zone": 5
+          },
+          "error": 0.2213503291678861,
+          "passPressure": 0.72460557000814,
+          "target": 6,
+          "recipient": 16,
+          "delay": 0
+        },
+        {
+          "time": 6.291666666666769,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 1,
+            "continuity": 1,
+            "nearest": 2.2104586179051404,
+            "pressure": 0.6121295499242914,
+            "zone": 0
+          },
+          "error": 0.6483777108890223,
+          "passPressure": 0.9125529214393869,
+          "target": 14,
+          "recipient": 9,
+          "delay": 0
+        }
+      ],
+      "samples": 55,
+      "security": 27,
+      "continuity": 24,
+      "both": 6,
+      "nearestSum": 569.5974482173726,
+      "nearestN": 55,
+      "losses": {
+        "ground_pass": 2
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "264": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12601,
+    "side": 0,
+    "form": "4-3-3",
+    "scene": "flank",
+    "mode": "candidate",
+    "seconds": 19.999999999999506,
+    "passes": 8,
+    "shots": 1,
+    "turnovers": 1,
+    "branches": {
+      "box_low": 1,
+      "useful_conserve": 1,
+      "shot": 1,
+      "positional_progress_carry": 11,
+      "positional_circulation": 1,
+      "carry": 2,
+      "positional_scan": 20,
+      "scan": 1,
+      "fallback_pass": 1,
+      "recovery_scan": 2,
+      "recovery_pass": 1,
+      "circulation": 1,
+      "wait_support": 2,
+      "organizing_pass": 1
+    },
+    "stats": {
+      "frames": 10,
+      "strikerEligibleFrames": 3,
+      "strikerBox": 1,
+      "strikerCount": 3,
+      "boxOccupants": 1,
+      "farOccupants": 1,
+      "boxEntries": 1,
+      "boxReceipts": 1,
+      "boxShots": 0,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 10.900000000000022,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 18.05630248131228,
+            "pressure": 3.0214952352819537,
+            "zone": 1
+          },
+          "error": 0.15509248941572043,
+          "passPressure": 0.5683578235311495,
+          "target": 21,
+          "recipient": 9,
+          "delay": 0.04999999999999716
+        }
+      ],
+      "samples": 63,
+      "security": 33,
+      "continuity": 20,
+      "both": 4,
+      "nearestSum": 840.1806665600174,
+      "nearestN": 60,
+      "losses": {
+        "ground_pass": 1
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 7,
+        "changes": 0,
+        "rejects": 7,
+        "errors": 0
+      },
+      "264": {
+        "checks": 7,
+        "changes": 0,
+        "rejects": 7,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 1992,
+        "changes": 1992,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 8,
+        "changes": 1,
+        "rejects": 7,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12601,
+    "side": 0,
+    "form": "4-3-3",
+    "scene": "flank",
+    "mode": "guarded",
+    "seconds": 19.999999999999506,
+    "passes": 13,
+    "shots": 0,
+    "turnovers": 1,
+    "branches": {
+      "box_low": 1,
+      "useful_conserve": 2,
+      "cross": 1,
+      "fallback_pass": 2,
+      "positional_progress_carry": 10,
+      "useful_forward": 3,
+      "recovery_scan": 2,
+      "recovery_pass": 1,
+      "positional_circulation": 2,
+      "carry": 4,
+      "circulation": 1
+    },
+    "stats": {
+      "frames": 12,
+      "strikerEligibleFrames": 7,
+      "strikerBox": 7,
+      "strikerCount": 7,
+      "boxOccupants": 7,
+      "farOccupants": 1,
+      "boxEntries": 2,
+      "boxReceipts": 1,
+      "boxShots": 0,
+      "headerShots": 0,
+      "centres": 2,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 4.683333333333356,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 1,
+            "nearest": 4.082769980511068,
+            "pressure": 1.071579511248999,
+            "zone": 4
+          },
+          "error": 0.5432212622597161,
+          "passPressure": 0.8483617092647397,
+          "target": 10,
+          "recipient": 19,
+          "delay": 0
+        }
+      ],
+      "samples": 73,
+      "security": 25,
+      "continuity": 26,
+      "both": 13,
+      "nearestSum": 715.0325013935163,
+      "nearestN": 72,
+      "losses": {
+        "ground_pass": 1
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 13,
+        "changes": 0,
+        "rejects": 13,
+        "errors": 0
+      },
+      "264": {
+        "checks": 13,
+        "changes": 0,
+        "rejects": 13,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 2400,
+        "changes": 2400,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 14,
+        "changes": 1,
+        "rejects": 13,
+        "errors": 0
+      },
+      "273": {
+        "checks": 950,
+        "changes": 468,
+        "rejects": 482,
+        "errors": 0
+      },
+      "274": {
+        "checks": 311,
+        "changes": 12,
+        "rejects": 299,
+        "errors": 0
+      },
+      "275": {
+        "checks": 183,
+        "changes": 183,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12602,
+    "side": 1,
+    "form": "4-3-3",
+    "scene": "flank",
+    "mode": "baseline",
+    "seconds": 19.999999999999506,
+    "passes": 16,
+    "shots": 1,
+    "turnovers": 4,
+    "branches": {
+      "useful_forward": 1,
+      "useful_conserve": 3,
+      "cross": 1,
+      "keeper": 4,
+      "positional_progress_carry": 7,
+      "positional_circulation": 2,
+      "recovery_scan": 3,
+      "recovery_pass": 2,
+      "wait_support": 1,
+      "scan": 1,
+      "fallback_pass": 5,
+      "carry": 1
+    },
+    "stats": {
+      "frames": 3,
+      "strikerEligibleFrames": 1,
+      "strikerBox": 1,
+      "strikerCount": 1,
+      "boxOccupants": 1,
+      "farOccupants": 1,
+      "boxEntries": 1,
+      "boxReceipts": 2,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 1,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 2.5166666666666604,
+          "team": 1,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 18.7442137837582,
+            "pressure": 3.7948596481120673,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 0,
+          "delay": 0.17499999999999938
+        },
+        {
+          "time": 8.716666666666812,
+          "team": 0,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 2,
+            "nearest": 5.626143391284665,
+            "pressure": 5.835408067380382,
+            "zone": 0
+          },
+          "error": 0.33767532799100747,
+          "passPressure": 0.16637027608851684,
+          "target": null,
+          "recipient": 14,
+          "delay": 3.725000000000108
+        },
+        {
+          "time": 13.008333333333235,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 10.197083976463297,
+            "pressure": 3.1569361267026066,
+            "zone": 3
+          },
+          "error": 0.4970418176861431,
+          "passPressure": 0.5490091247567706,
+          "target": 21,
+          "recipient": 9,
+          "delay": 0.04999999999999716
+        },
+        {
+          "time": 19.099999999999557,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 5.638871699624166,
+            "pressure": 3.3754317059465193,
+            "zone": 2
+          },
+          "error": 0.4056722386417316,
+          "passPressure": 0.5162661107710478,
+          "target": 8,
+          "recipient": 13,
+          "delay": 0.04999999999999716
+        }
+      ],
+      "samples": 64,
+      "security": 13,
+      "continuity": 27,
+      "both": 1,
+      "nearestSum": 491.1244510428176,
+      "nearestN": 64,
+      "losses": {
+        "shot_recovery": 1,
+        "aerial_pass": 1,
+        "ground_pass": 2
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "264": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12602,
+    "side": 1,
+    "form": "4-3-3",
+    "scene": "flank",
+    "mode": "candidate",
+    "seconds": 19.999999999999506,
+    "passes": 12,
+    "shots": 1,
+    "turnovers": 3,
+    "branches": {
+      "box_low": 2,
+      "useful_conserve": 3,
+      "fallback_pass": 2,
+      "carry": 1,
+      "wait_support": 4,
+      "positional_progress_carry": 4,
+      "cross": 1,
+      "recovery_scan": 4,
+      "recovery_pass": 3,
+      "shot": 1,
+      "scan": 1
+    },
+    "stats": {
+      "frames": 27,
+      "strikerEligibleFrames": 24,
+      "strikerBox": 24,
+      "strikerCount": 24,
+      "boxOccupants": 50,
+      "farOccupants": 18,
+      "boxEntries": 5,
+      "boxReceipts": 2,
+      "boxShots": 0,
+      "headerShots": 0,
+      "centres": 3,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 7.258333333333484,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 6.907657646204186,
+            "pressure": 1.3652988570290374,
+            "zone": 5
+          },
+          "error": 0.39840917464647796,
+          "passPressure": 0.806669748069104,
+          "target": 17,
+          "recipient": 1,
+          "delay": 0
+        },
+        {
+          "time": 8.758333333333477,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 9.742137567091078,
+            "pressure": 1.2073240720366931,
+            "zone": 0
+          },
+          "error": 0.5677106208904278,
+          "passPressure": 0.8075832546172641,
+          "target": 0,
+          "recipient": 21,
+          "delay": 0
+        },
+        {
+          "time": 14.649999999999809,
+          "team": 0,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 2,
+            "nearest": 3.4424560092871426,
+            "pressure": 11.1325125382113,
+            "zone": 0
+          },
+          "error": 0.3736175026542226,
+          "passPressure": 0,
+          "target": null,
+          "recipient": 13,
+          "delay": 3.274999999999814
+        }
+      ],
+      "samples": 49,
+      "security": 17,
+      "continuity": 11,
+      "both": 4,
+      "nearestSum": 497.37293887349506,
+      "nearestN": 47,
+      "losses": {
+        "ground_pass": 2,
+        "aerial_pass": 1
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 11,
+        "changes": 1,
+        "rejects": 10,
+        "errors": 0
+      },
+      "264": {
+        "checks": 10,
+        "changes": 0,
+        "rejects": 10,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 1809,
+        "changes": 1809,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 12,
+        "changes": 1,
+        "rejects": 11,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12602,
+    "side": 1,
+    "form": "4-3-3",
+    "scene": "flank",
+    "mode": "guarded",
+    "seconds": 19.999999999999506,
+    "passes": 10,
+    "shots": 1,
+    "turnovers": 4,
+    "branches": {
+      "box_low": 1,
+      "useful_conserve": 2,
+      "cross": 1,
+      "keeper": 26,
+      "recovery_scan": 5,
+      "recovery_pass": 2,
+      "positional_progress_carry": 4,
+      "positional_circulation": 1,
+      "useful_forward": 2
+    },
+    "stats": {
+      "frames": 3,
+      "strikerEligibleFrames": 1,
+      "strikerBox": 1,
+      "strikerCount": 1,
+      "boxOccupants": 1,
+      "farOccupants": 1,
+      "boxEntries": 1,
+      "boxReceipts": 2,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 2,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 2.5499999999999936,
+          "team": 1,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 19.477357994097463,
+            "pressure": 3.754012561381159,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 0,
+          "delay": 0.13333333333333286
+        },
+        {
+          "time": 9.40833333333344,
+          "team": 0,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 1,
+            "continuity": 2,
+            "nearest": 7.87343808899812,
+            "pressure": 8.456799069249366,
+            "zone": 0
+          },
+          "error": 0.3132226903702567,
+          "passPressure": 0,
+          "target": 9,
+          "recipient": 14,
+          "delay": 1.308333333333259
+        },
+        {
+          "time": 12.891666666666575,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "controla",
+          "context": {
+            "security": 1,
+            "continuity": 1,
+            "nearest": 7.923467325340821,
+            "pressure": 1.9359515754032695,
+            "zone": 3
+          },
+          "error": 0.20702593420543366,
+          "passPressure": 0.7229601092050775,
+          "target": 12,
+          "recipient": 10,
+          "delay": 2.0583333333332163
+        },
+        {
+          "time": 17.191666666666332,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 2,
+            "continuity": 0,
+            "nearest": 10.000485845222368,
+            "pressure": 1.8954199605188293,
+            "zone": 2
+          },
+          "error": 0.31454459234859183,
+          "passPressure": 0.7916683312143269,
+          "target": 2,
+          "recipient": 16,
+          "delay": 0
+        }
+      ],
+      "samples": 67,
+      "security": 22,
+      "continuity": 35,
+      "both": 9,
+      "nearestSum": 555.6236932109218,
+      "nearestN": 66,
+      "losses": {
+        "shot_recovery": 1,
+        "aerial_pass": 1,
+        "ground_pass": 2
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 5,
+        "changes": 0,
+        "rejects": 5,
+        "errors": 0
+      },
+      "264": {
+        "checks": 5,
+        "changes": 0,
+        "rejects": 5,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 2178,
+        "changes": 2178,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 6,
+        "changes": 1,
+        "rejects": 5,
+        "errors": 0
+      },
+      "273": {
+        "checks": 892,
+        "changes": 473,
+        "rejects": 419,
+        "errors": 0
+      },
+      "274": {
+        "checks": 154,
+        "changes": 12,
+        "rejects": 142,
+        "errors": 0
+      },
+      "275": {
+        "checks": 277,
+        "changes": 277,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12621,
+    "side": 0,
+    "form": "4-2-3-1",
+    "scene": "flank",
+    "mode": "baseline",
+    "seconds": 19.999999999999506,
+    "passes": 12,
+    "shots": 1,
+    "turnovers": 4,
+    "branches": {
+      "cross": 1,
+      "keeper": 7,
+      "wait_support": 1,
+      "positional_circulation": 3,
+      "recovery_scan": 3,
+      "recovery_pass": 3,
+      "positional_progress_carry": 3,
+      "clearance": 1
+    },
+    "stats": {
+      "frames": 1,
+      "strikerEligibleFrames": 1,
+      "strikerBox": 1,
+      "strikerCount": 1,
+      "boxOccupants": 2,
+      "farOccupants": 2,
+      "boxEntries": 0,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 1,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 0.9333333333333325,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 22.395103390330874,
+            "pressure": 8.004845145642719,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.2166666666666659
+        },
+        {
+          "time": 5.908333333333417,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 2,
+            "nearest": 5.957551609115979,
+            "pressure": 5.8825073789905105,
+            "zone": 0
+          },
+          "error": 0.299224076307016,
+          "passPressure": 0.15964180300135566,
+          "target": 19,
+          "recipient": 2,
+          "delay": 2.2750000000000936
+        },
+        {
+          "time": 6.525000000000114,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 8.403875358820247,
+            "pressure": 0.4238595547167803,
+            "zone": 3
+          },
+          "error": 0.28389608712419,
+          "passPressure": 0.8286708512005767,
+          "target": 1,
+          "recipient": 20,
+          "delay": 0
+        },
+        {
+          "time": 12.316666666666608,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 6.315723857786107,
+            "pressure": 3.398269074537338,
+            "zone": 1
+          },
+          "error": 0.49012577089077686,
+          "passPressure": 0.5145329893518089,
+          "target": null,
+          "recipient": 3,
+          "delay": 3.1749999999998195
+        }
+      ],
+      "samples": 42,
+      "security": 1,
+      "continuity": 24,
+      "both": 0,
+      "nearestSum": 347.57430125128207,
+      "nearestN": 41,
+      "losses": {
+        "shot_recovery": 1,
+        "aerial_pass": 2,
+        "ground_pass": 1
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "264": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12621,
+    "side": 0,
+    "form": "4-2-3-1",
+    "scene": "flank",
+    "mode": "candidate",
+    "seconds": 19.999999999999506,
+    "passes": 10,
+    "shots": 0,
+    "turnovers": 5,
+    "branches": {
+      "box_low": 1,
+      "useful_conserve": 3,
+      "carry": 1,
+      "positional_progress_carry": 8,
+      "box_air": 1,
+      "recovery_scan": 5,
+      "recovery_pass": 3,
+      "fallback_pass": 1,
+      "positional_circulation": 1
+    },
+    "stats": {
+      "frames": 13,
+      "strikerEligibleFrames": 11,
+      "strikerBox": 11,
+      "strikerCount": 11,
+      "boxOccupants": 18,
+      "farOccupants": 8,
+      "boxEntries": 1,
+      "boxReceipts": 1,
+      "boxShots": 0,
+      "headerShots": 0,
+      "centres": 2,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 4.908333333333367,
+          "team": 0,
+          "kind": "aerial_pass",
+          "why": "contacta de cabeza",
+          "context": {
+            "security": 0,
+            "continuity": 1,
+            "nearest": 10.957299432600669,
+            "pressure": 12,
+            "zone": 4
+          },
+          "error": 0.21031307023824394,
+          "passPressure": 0,
+          "target": 9,
+          "recipient": 18,
+          "delay": 0.6166666666666973
+        },
+        {
+          "time": 10.300000000000056,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 1,
+            "nearest": 3.023027775577673,
+            "pressure": 2.177701958899054,
+            "zone": 0
+          },
+          "error": 0.6400153819513685,
+          "passPressure": 0.688899720157278,
+          "target": null,
+          "recipient": 3,
+          "delay": 5.391666666666689
+        },
+        {
+          "time": 15.241666666666442,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 2.430482321617468,
+            "pressure": 3.4892305979949194,
+            "zone": 3
+          },
+          "error": 0.252889422120789,
+          "passPressure": 0.5864806658988246,
+          "target": 8,
+          "recipient": 17,
+          "delay": 0.06666666666666288
+        },
+        {
+          "time": 15.866666666666406,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 4.60447795411227,
+            "pressure": 1.4933896826154949,
+            "zone": 2
+          },
+          "error": 0.5162089640268935,
+          "passPressure": 0.8570738937912392,
+          "target": 14,
+          "recipient": 5,
+          "delay": 0
+        },
+        {
+          "time": 17.374999999999655,
+          "team": 0,
+          "kind": "possession_challenge",
+          "why": "recupera con entrada legal",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 8.147232496069087,
+            "pressure": 2.1910456715158264,
+            "zone": 3
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 15,
+          "delay": null
+        }
+      ],
+      "samples": 57,
+      "security": 24,
+      "continuity": 16,
+      "both": 9,
+      "nearestSum": 534.0192535687765,
+      "nearestN": 57,
+      "losses": {
+        "aerial_pass": 2,
+        "ground_pass": 2,
+        "possession_challenge": 1
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 6,
+        "changes": 1,
+        "rejects": 5,
+        "errors": 0
+      },
+      "264": {
+        "checks": 5,
+        "changes": 0,
+        "rejects": 5,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 1922,
+        "changes": 1922,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 7,
+        "changes": 1,
+        "rejects": 6,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12621,
+    "side": 0,
+    "form": "4-2-3-1",
+    "scene": "flank",
+    "mode": "guarded",
+    "seconds": 19.999999999999506,
+    "passes": 21,
+    "shots": 1,
+    "turnovers": 5,
+    "branches": {
+      "box_low": 1,
+      "useful_conserve": 3,
+      "cross": 1,
+      "keeper": 3,
+      "positional_circulation": 4,
+      "positional_progress_carry": 2,
+      "positional_scan": 1,
+      "scan": 1,
+      "fallback_pass": 4,
+      "clearance": 1,
+      "recovery_scan": 6,
+      "useful_forward": 3,
+      "recovery_pass": 3,
+      "box_air": 1
+    },
+    "stats": {
+      "frames": 28,
+      "strikerEligibleFrames": 26,
+      "strikerBox": 21,
+      "strikerCount": 26,
+      "boxOccupants": 42,
+      "farOccupants": 20,
+      "boxEntries": 3,
+      "boxReceipts": 2,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 3,
+      "airCentres": 2,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 2.758333333333326,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 11.227912985824984,
+            "pressure": 4.991497942063627,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.12499999999999956
+        },
+        {
+          "time": 6.350000000000105,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 2,
+            "nearest": 3.4773384624420234,
+            "pressure": 1.3554484775306812,
+            "zone": 0
+          },
+          "error": 0.848343914112413,
+          "passPressure": 0.8354888080616625,
+          "target": null,
+          "recipient": 7,
+          "delay": 0
+        },
+        {
+          "time": 12.608333333333258,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "controla",
+          "context": {
+            "security": 1,
+            "continuity": 1,
+            "nearest": 12.137755180798743,
+            "pressure": 8.717284311878217,
+            "zone": 4
+          },
+          "error": 0.19902080171424014,
+          "passPressure": 0,
+          "target": 8,
+          "recipient": 21,
+          "delay": 2.324999999999868
+        },
+        {
+          "time": 12.941666666666572,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 11.9877121617372,
+            "pressure": 1.351529996772558,
+            "zone": 0
+          },
+          "error": 0.6071346317011095,
+          "passPressure": 0.8092249733109069,
+          "target": 11,
+          "recipient": 8,
+          "delay": 0
+        },
+        {
+          "time": 17.39166666666632,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 4,
+            "continuity": 0,
+            "nearest": 10.762511672389047,
+            "pressure": 1.9565826741674097,
+            "zone": 5
+          },
+          "error": 0.6008846020137901,
+          "passPressure": 0.7204881894046558,
+          "target": 5,
+          "recipient": 19,
+          "delay": 0.00833333333333286
+        }
+      ],
+      "samples": 56,
+      "security": 19,
+      "continuity": 20,
+      "both": 9,
+      "nearestSum": 387.1167885237643,
+      "nearestN": 53,
+      "losses": {
+        "shot_recovery": 1,
+        "aerial_pass": 1,
+        "ground_pass": 3
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 15,
+        "changes": 1,
+        "rejects": 14,
+        "errors": 0
+      },
+      "264": {
+        "checks": 14,
+        "changes": 0,
+        "rejects": 14,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 2077,
+        "changes": 2077,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 16,
+        "changes": 1,
+        "rejects": 15,
+        "errors": 0
+      },
+      "273": {
+        "checks": 2725,
+        "changes": 1304,
+        "rejects": 1421,
+        "errors": 0
+      },
+      "274": {
+        "checks": 764,
+        "changes": 102,
+        "rejects": 662,
+        "errors": 0
+      },
+      "275": {
+        "checks": 759,
+        "changes": 759,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12622,
+    "side": 1,
+    "form": "4-2-3-1",
+    "scene": "flank",
+    "mode": "baseline",
+    "seconds": 19.999999999999506,
+    "passes": 16,
+    "shots": 1,
+    "turnovers": 3,
+    "branches": {
+      "useful_forward": 2,
+      "shot": 1,
+      "wait_support": 3,
+      "positional_circulation": 6,
+      "keeper": 5,
+      "recovery_scan": 2,
+      "recovery_pass": 3,
+      "positional_progress_carry": 5,
+      "useful_conserve": 1,
+      "positional_scan": 29,
+      "fallback_pass": 3,
+      "carry": 2
+    },
+    "stats": {
+      "frames": 1,
+      "strikerEligibleFrames": 0,
+      "strikerBox": 0,
+      "strikerCount": 0,
+      "boxOccupants": 0,
+      "farOccupants": 0,
+      "boxEntries": 1,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 0,
+      "centres": 0,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 8.875000000000137,
+          "team": 0,
+          "kind": "possession_challenge",
+          "why": "recupera con entrada legal",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": null,
+            "pressure": 1.3504676168799465,
+            "zone": 2
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 14,
+          "delay": null
+        },
+        {
+          "time": 10.000000000000073,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 2,
+            "continuity": 0,
+            "nearest": 2.246687958545493,
+            "pressure": 0.4062418101661571,
+            "zone": 3
+          },
+          "error": 0.13715262298660244,
+          "passPressure": 0.9091523504052951,
+          "target": 12,
+          "recipient": 9,
+          "delay": 0
+        },
+        {
+          "time": 17.724999999999635,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 4.678443140151041,
+            "pressure": 0.9726927116105526,
+            "zone": 2
+          },
+          "error": 0.4654078501503192,
+          "passPressure": 0.7762174132800435,
+          "target": 5,
+          "recipient": 19,
+          "delay": 0
+        }
+      ],
+      "samples": 65,
+      "security": 16,
+      "continuity": 17,
+      "both": 0,
+      "nearestSum": 555.0791799326246,
+      "nearestN": 65,
+      "losses": {
+        "possession_challenge": 1,
+        "ground_pass": 2
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "264": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12622,
+    "side": 1,
+    "form": "4-2-3-1",
+    "scene": "flank",
+    "mode": "candidate",
+    "seconds": 19.999999999999506,
+    "passes": 8,
+    "shots": 2,
+    "turnovers": 3,
+    "branches": {
+      "box_low": 1,
+      "shot": 2,
+      "wait_support": 5,
+      "positional_circulation": 2,
+      "keeper": 13,
+      "positional_progress_carry": 11,
+      "carry": 1,
+      "recovery_scan": 4,
+      "fallback_pass": 2
+    },
+    "stats": {
+      "frames": 1,
+      "strikerEligibleFrames": 0,
+      "strikerBox": 0,
+      "strikerCount": 0,
+      "boxOccupants": 0,
+      "farOccupants": 0,
+      "boxEntries": 1,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 15.708333333333082,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 23.92487473741105,
+            "pressure": 4.109124885731405,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.1666666666666572
+        },
+        {
+          "time": 17.083333333333005,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 2,
+            "nearest": 4.77513227948813,
+            "pressure": 1.9443852418442296,
+            "zone": 0
+          },
+          "error": 0.2502631914308831,
+          "passPressure": 0.7275468667522877,
+          "target": 12,
+          "recipient": 8,
+          "delay": 0.02499999999999858
+        },
+        {
+          "time": 19.883333333332846,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 2.5934389573384555,
+            "pressure": 1.917609473987269,
+            "zone": 5
+          },
+          "error": 0.8059755712698927,
+          "passPressure": 0.7305508907984946,
+          "target": 3,
+          "recipient": 20,
+          "delay": 0
+        }
+      ],
+      "samples": 79,
+      "security": 4,
+      "continuity": 23,
+      "both": 0,
+      "nearestSum": 535.4715334256512,
+      "nearestN": 54,
+      "losses": {
+        "shot_recovery": 1,
+        "ground_pass": 2
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 4,
+        "changes": 0,
+        "rejects": 4,
+        "errors": 0
+      },
+      "264": {
+        "checks": 4,
+        "changes": 0,
+        "rejects": 4,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 2255,
+        "changes": 2255,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 5,
+        "changes": 1,
+        "rejects": 4,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12622,
+    "side": 1,
+    "form": "4-2-3-1",
+    "scene": "flank",
+    "mode": "guarded",
+    "seconds": 19.999999999999506,
+    "passes": 14,
+    "shots": 1,
+    "turnovers": 4,
+    "branches": {
+      "box_low": 1,
+      "shot": 1,
+      "wait_support": 2,
+      "positional_circulation": 4,
+      "keeper": 5,
+      "fallback_pass": 4,
+      "recovery_pass": 4,
+      "positional_progress_carry": 3,
+      "recovery_scan": 5
+    },
+    "stats": {
+      "frames": 3,
+      "strikerEligibleFrames": 2,
+      "strikerBox": 0,
+      "strikerCount": 2,
+      "boxOccupants": 0,
+      "farOccupants": 0,
+      "boxEntries": 1,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 9.391666666666774,
+          "team": 0,
+          "kind": "possession_challenge",
+          "why": "recupera con entrada legal",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": null,
+            "pressure": 1.409924955961976,
+            "zone": 2
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 14,
+          "delay": null
+        },
+        {
+          "time": 13.624999999999867,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 9.040550104441273,
+            "pressure": 1.8935386216201342,
+            "zone": 3
+          },
+          "error": 0.39605462628926785,
+          "passPressure": 0.7355015465605161,
+          "target": 18,
+          "recipient": 9,
+          "delay": 0
+        },
+        {
+          "time": 15.249999999999774,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 3,
+            "continuity": 0,
+            "nearest": 8.24574868707109,
+            "pressure": 1.3045106434129858,
+            "zone": 2
+          },
+          "error": 0.8694093503396737,
+          "passPressure": 0.8145561791689739,
+          "target": 2,
+          "recipient": 21,
+          "delay": 0
+        },
+        {
+          "time": 17.549999999999645,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 7.659169900146808,
+            "pressure": 3.1000868837449955,
+            "zone": 3
+          },
+          "error": 0.44759092678580437,
+          "passPressure": 0.5624831948370781,
+          "target": 21,
+          "recipient": 9,
+          "delay": 0.03333333333333144
+        }
+      ],
+      "samples": 58,
+      "security": 18,
+      "continuity": 14,
+      "both": 1,
+      "nearestSum": 512.3532145005142,
+      "nearestN": 55,
+      "losses": {
+        "possession_challenge": 1,
+        "ground_pass": 3
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 4,
+        "changes": 0,
+        "rejects": 4,
+        "errors": 0
+      },
+      "264": {
+        "checks": 4,
+        "changes": 0,
+        "rejects": 4,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 1854,
+        "changes": 1854,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 5,
+        "changes": 1,
+        "rejects": 4,
+        "errors": 0
+      },
+      "273": {
+        "checks": 683,
+        "changes": 298,
+        "rejects": 385,
+        "errors": 0
+      },
+      "274": {
+        "checks": 91,
+        "changes": 45,
+        "rejects": 46,
+        "errors": 0
+      },
+      "275": {
+        "checks": 339,
+        "changes": 339,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12641,
+    "side": 0,
+    "form": "4-4-2",
+    "scene": "flank",
+    "mode": "baseline",
+    "seconds": 19.999999999999506,
+    "passes": 8,
+    "shots": 2,
+    "turnovers": 2,
+    "branches": {
+      "cross": 1,
+      "keeper": 4,
+      "wait_support": 1,
+      "positional_circulation": 3,
+      "positional_progress_carry": 13,
+      "carry": 1,
+      "positional_scan": 1,
+      "scan": 1,
+      "clearance": 1,
+      "recovery_pass": 1,
+      "shot": 1
+    },
+    "stats": {
+      "frames": 16,
+      "strikerEligibleFrames": 16,
+      "strikerBox": 0,
+      "strikerCount": 30,
+      "boxOccupants": 0,
+      "farOccupants": 0,
+      "boxEntries": 0,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 1,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 0.9333333333333325,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 21.870512682602985,
+            "pressure": 7.973685052865638,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.2166666666666659
+        },
+        {
+          "time": 7.075000000000141,
+          "team": 1,
+          "kind": "possession_challenge",
+          "why": "recupera con entrada legal",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 1.3247794337934626,
+            "pressure": 1.566728304964609,
+            "zone": 1
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 9,
+          "delay": null
+        }
+      ],
+      "samples": 67,
+      "security": 13,
+      "continuity": 30,
+      "both": 5,
+      "nearestSum": 650.2087630776556,
+      "nearestN": 67,
+      "losses": {
+        "shot_recovery": 1,
+        "possession_challenge": 1
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "264": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12641,
+    "side": 0,
+    "form": "4-4-2",
+    "scene": "flank",
+    "mode": "candidate",
+    "seconds": 19.999999999999506,
+    "passes": 13,
+    "shots": 4,
+    "turnovers": 10,
+    "branches": {
+      "box_low": 1,
+      "carry": 1,
+      "shot": 4,
+      "keeper": 24,
+      "recovery_scan": 5,
+      "recovery_pass": 5,
+      "scan": 1,
+      "clearance": 1,
+      "positional_progress_carry": 2,
+      "useful_conserve": 1
+    },
+    "stats": {
+      "frames": 27,
+      "strikerEligibleFrames": 27,
+      "strikerBox": 21,
+      "strikerCount": 27,
+      "boxOccupants": 39,
+      "farOccupants": 9,
+      "boxEntries": 5,
+      "boxReceipts": 3,
+      "boxShots": 4,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 1.9999999999999953,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 25.091159721406534,
+            "pressure": 5.158868372125832,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.14166666666666616
+        },
+        {
+          "time": 5.166666666666713,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 5.2095258515624305,
+            "pressure": 2.5360428205777445,
+            "zone": 0
+          },
+          "error": 0.7372150710889354,
+          "passPressure": 0.6377081684888937,
+          "target": 19,
+          "recipient": 9,
+          "delay": 0.025000000000001243
+        },
+        {
+          "time": 6.941666666666801,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 1.7554668804376603,
+            "pressure": 3.1828132076679116,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.025000000000001243
+        },
+        {
+          "time": 7.641666666666836,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 1,
+            "nearest": 5.33496155295851,
+            "pressure": 3.318501188974545,
+            "zone": 0
+          },
+          "error": 0.3075704511246819,
+          "passPressure": 0.525928401575065,
+          "target": 19,
+          "recipient": 8,
+          "delay": 0.04166666666666874
+        },
+        {
+          "time": 8.258333333333505,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 1.495440682263613,
+            "pressure": 3.5817670071573833,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.04999999999999716
+        },
+        {
+          "time": 9.275000000000114,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 11.812412145199954,
+            "pressure": 1.4287427689286063,
+            "zone": 0
+          },
+          "error": 0.6364719016571138,
+          "passPressure": 0.7958938901530562,
+          "target": 21,
+          "recipient": 8,
+          "delay": 0
+        },
+        {
+          "time": 9.833333333333416,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 2.615129358534833,
+            "pressure": 1.2612130517806168,
+            "zone": 5
+          },
+          "error": 0.464069778522312,
+          "passPressure": 0.8200073060199101,
+          "target": 10,
+          "recipient": 11,
+          "delay": 0
+        },
+        {
+          "time": 10.383333333333384,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 5.907100327361306,
+            "pressure": 2.4266492154520867,
+            "zone": 0
+          },
+          "error": 0.3279956346800678,
+          "passPressure": 0.6533358263639877,
+          "target": null,
+          "recipient": 8,
+          "delay": 0.04999999999999716
+        },
+        {
+          "time": 11.599999999999982,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 2,
+            "continuity": 0,
+            "nearest": 3.601722484652136,
+            "pressure": 0.5420284551243029,
+            "zone": 5
+          },
+          "error": 0.4458840304380723,
+          "passPressure": 0.8392340302203425,
+          "target": 5,
+          "recipient": 11,
+          "delay": 0
+        },
+        {
+          "time": 15.599999999999755,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 1,
+            "nearest": 10.273449871478162,
+            "pressure": 1.1354696293606685,
+            "zone": 0
+          },
+          "error": 0.6213027259687268,
+          "passPressure": 0.8377900529484759,
+          "target": null,
+          "recipient": 3,
+          "delay": 3.8166666666664497
+        }
+      ],
+      "samples": 66,
+      "security": 16,
+      "continuity": 18,
+      "both": 4,
+      "nearestSum": 461.7029397971568,
+      "nearestN": 63,
+      "losses": {
+        "shot_recovery": 3,
+        "aerial_pass": 4,
+        "ground_pass": 3
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 4,
+        "changes": 0,
+        "rejects": 4,
+        "errors": 0
+      },
+      "264": {
+        "checks": 4,
+        "changes": 0,
+        "rejects": 4,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 1919,
+        "changes": 1919,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 5,
+        "changes": 1,
+        "rejects": 4,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12641,
+    "side": 0,
+    "form": "4-4-2",
+    "scene": "flank",
+    "mode": "guarded",
+    "seconds": 19.999999999999506,
+    "passes": 10,
+    "shots": 1,
+    "turnovers": 1,
+    "branches": {
+      "box_low": 1,
+      "useful_conserve": 1,
+      "shot": 1,
+      "positional_progress_carry": 12,
+      "positional_circulation": 3,
+      "fallback_pass": 2,
+      "recovery_scan": 1,
+      "recovery_pass": 1,
+      "useful_forward": 1,
+      "carry": 1
+    },
+    "stats": {
+      "frames": 5,
+      "strikerEligibleFrames": 5,
+      "strikerBox": 2,
+      "strikerCount": 7,
+      "boxOccupants": 2,
+      "farOccupants": 2,
+      "boxEntries": 1,
+      "boxReceipts": 1,
+      "boxShots": 0,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 11.175000000000006,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 7.217226530766309,
+            "pressure": 2.8530260983212985,
+            "zone": 2
+          },
+          "error": 0.5359244886240334,
+          "passPressure": 0.5994612747472494,
+          "target": 20,
+          "recipient": 7,
+          "delay": 0.03333333333333144
+        }
+      ],
+      "samples": 63,
+      "security": 28,
+      "continuity": 28,
+      "both": 14,
+      "nearestSum": 628.9482472954809,
+      "nearestN": 60,
+      "losses": {
+        "ground_pass": 1
+      }
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 5,
+        "changes": 0,
+        "rejects": 5,
+        "errors": 0
+      },
+      "264": {
+        "checks": 5,
+        "changes": 0,
+        "rejects": 5,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 2050,
+        "changes": 2050,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 6,
+        "changes": 1,
+        "rejects": 5,
+        "errors": 0
+      },
+      "273": {
+        "checks": 792,
+        "changes": 527,
+        "rejects": 265,
+        "errors": 0
+      },
+      "274": {
+        "checks": 117,
+        "changes": 0,
+        "rejects": 117,
+        "errors": 0
+      },
+      "275": {
+        "checks": 148,
+        "changes": 148,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  }
+]

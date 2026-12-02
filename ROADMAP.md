@@ -1,3 +1,41 @@
+# Hoja de ruta vigente · consolidación y motor 0.401
+
+Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización: `893709c76694619bb84b507a994ae57421a83c42`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+
+## Inventario real de entradas (no versiones intercambiables)
+
+| Entrada | Versión comprobada en el HTML | Política |
+|---|---|---|
+| `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
+| `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
+| `tracking/index.html` | 0.191 | Integración histórica de tracking |
+| `lab/experimental.html` | 0.401 | Candidata activa; simulación y formación con física compartida |
+
+El laboratorio contiene un motor monolítico con presets. El conjunto consolidado es [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,306,311]. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. Los modos 305, 307/308, 310 y 174/224 siguen como variantes experimentales de anticipación en rodadura, control/primer toque, conducción y perfil corporal. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.401 · corrección físico-técnica
+
+El pase al espacio guiado calculaba el punto de encuentro con un tiempo de vuelo normal aunque la intensidad seleccionada cambiara el vuelo. Se transmite ahora la potencia normalizada (0.8/1/1.2) al cálculo iterativo y a la ejecución, se actualiza la descripción al cambiar el selector y se conserva la intensidad normal en acciones autónomas y motores históricos. No se toca el modelo de fricción, las posiciones tácticas ni el esquema de guardado physical-0400. Límite de anticipación de 1.2 s conservado.
+
+Commit del código: `9fe3ecd1e07c475a151e789aa54497fb4d453bf5`. Prueba reproducible: `node tests/lab_through_pass_power.cjs` (commit `5af6eb8d349764c313fbab91bd4f5f9d17a8f977`). El script se ejecutó en V8 con acceso al HTML recuperado y adaptadores de filesystem/DOM y tiempo de llegada simplificado: 57 comprobaciones PASS y compilación sintáctica del script completo; no equivale a ejecución de partido, regresión global ni prueba Safari. Un primer caso de prueba no distinguía potencias por saturación del horizonte; se corrigió el caso para comprobar distancias cortas y se añadió comprobación separada del límite. Ninguna promoción de las otras entradas.
+
+## Hitos y puertas de aceptación
+
+| Hito | Alcance / prioridad | Estado |
+|---|---|---|
+| 0.300 | Consolidación de rutas, modos y física 0.294 | Parcial; varias entradas y presets |
+| 0.400–0.499 | Coherencia físico-técnica, pase, rodadura, recepción, perfil, conducción, primer toque | 0.401 ejecutada; siguiente: comparar variantes control/primer toque y anticipación en rodadura con el consolidado, incluidas recepciones interceptadas |
+| 0.500–0.599 | Táctica individual y percepción/decisión en espacios de fase | Pendiente de consolidación; integrar MP1/MP3/MP4 y A2/A3/A5 |
+| 0.600–0.699 | Táctica colectiva, complementariedad, presión/cobertura, transiciones | Pendiente de consolidación; MP2/MP5–MP9 |
+| 0.700–0.799 | Validación integrada con tracking reservado, inspector y escenarios reales | Pendiente; MP10/MP11 y A7 |
+| 0.800–1.0 | Producto jugable, rendimiento, interfaz, persistencia y compatibilidad | Pendiente; etapa B; iOS etapa C después de estabilidad |
+
+No confundir número de versión con porcentaje completado. Esta ordenación de hitos es operativa; no elimina los requisitos antiguos. Antes de promover a las entradas estables: pruebas de sintaxis y arranque, ambos equipos/sistemas y modos, repetición por semilla, pases/recepciones/rodadura, órdenes, bloque alto/medio/bajo y actitud, reglas y comparación contra 0.294 y 0.400. Ejecutar simulaciones completas, comprobar contracasos y prueba visual/táctil. Mantener el código candidato separado hasta entonces.
+
+---
+
+## Historial anterior (alcance funcional conservado)
+
 # Hoja de ruta vigente · matriz posicional integral · 0.148
 
 Actualizada el 19 de noviembre de 2026. Esta sección sustituye las prioridades de las entradas históricas inferiores. La matriz aportada por el usuario es el alcance funcional del desarrollo; docs/MATRIZ_POSICIONAL.md conserva su síntesis y convenciones. No se considera implementada por estar documentada ni por ofrecer cinco sistemas en el selector.

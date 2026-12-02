@@ -1,4 +1,4 @@
-# Hoja de ruta vigente · consolidación y motor 0.401
+# Hoja de ruta vigente · consolidación y motor 0.404
 
 Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización: `893709c76694619bb84b507a994ae57421a83c42`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
@@ -9,9 +9,20 @@ Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.401 | Candidata activa; simulación y formación con física compartida |
+| `lab/experimental.html` | 0.404 | Candidata activa; simulación y formación con física compartida; 0.401 conservada como preset |
 
-El laboratorio contiene un motor monolítico con presets. El conjunto consolidado es [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,306,311]. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. Los modos 305, 307/308, 310 y 174/224 siguen como variantes experimentales de anticipación en rodadura, control/primer toque, conducción y perfil corporal. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.404 es [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,311,174,224]. El conjunto 0.401 se conserva en reference401. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 se incorporan a la candidata experimental 0.404; 308 (primer toque) y 310 (conducción) siguen aislados. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega conjunta 0.402–0.404 · rodadura, control y perfil receptor
+
+- 0.402: activa anticipación acotada del recuperador asignado ante balón en rodadura (305); incorpora el último intervalo fraccionario al buscar el punto de detención alcanzable. Respeta percepción, cooldown, horizonte y límites del campo. No cambia quién debe recuperar ni el frenado del balón.
+- 0.403: activa el coste de controlar pases según velocidad de contacto (307); estima velocidad en el punto de contacto del tramo barrido, no al final del paso temporal. Sin cambios en el coeficiente de frenado ni en las reglas arbitrales.
+- 0.404: incorpora las variantes 174/224 de perfil antes y después del contacto, incluyendo la recepción de un balón en rodadura. Conserva el giro progresivo, la oposición percibida y la intensidad del pase. No implica control orientado exitoso ni superioridad táctica demostrada.
+- La candidata experimental inicia con estos modos; referencia 0.401 seleccionable, entradas históricas intactas. Se conserva el formato de guardado y la selección táctica.
+
+Código: `ce163add1e2e68053cee74a8a8049bfae4f1bc0f`. Prueba: `tests/lab_reception_block.cjs`, commit `0226969d3a0c620eb5fea2e0cacff4fc40e42d1d`. Ejecutada sobre el HTML real con DOM mínimo simulado: 109 comprobaciones PASS, 12 secuencias de tres segundos (tres situaciones, dos equipos, dos presets; semilla 13001). Los recuentos de pases, tiros y pérdidas coincidieron entre los presets en esas seis parejas. El perfil previo se consultó 689 veces en la candidata; no hubo oportunidades de rodadura en esas secuencias, por lo que la anticipación se probó aparte en casos espejo, con cooldown, distancia y frenado. Pendiente comprobar interceptaciones en rodadura en secuencias de juego, efectividad del perfil y controles, regresión global, navegador/Safari y validación externa. No promover la candidata a la entrada histórica.
+
+Siguiente: 0.405 continuidad de movimiento tras control; 0.406 revisión de perfil previo; 0.407 primer toque; 0.408 ritmo de conducción; 0.409 cambio de dirección; 0.410 auditoría de bloque. No se declaran ejecutados.
 
 ## Entrega 0.401 · corrección físico-técnica
 
@@ -24,7 +35,7 @@ Commit del código: `9fe3ecd1e07c475a151e789aa54497fb4d453bf5`. Prueba reproduci
 | Hito | Alcance / prioridad | Estado |
 |---|---|---|
 | 0.300 | Consolidación de rutas, modos y física 0.294 | Parcial; varias entradas y presets |
-| 0.400–0.499 | Coherencia físico-técnica, pase, rodadura, recepción, perfil, conducción, primer toque | 0.401 ejecutada; siguiente: comparar variantes control/primer toque y anticipación en rodadura con el consolidado, incluidas recepciones interceptadas |
+| 0.400–0.499 | Coherencia físico-técnica, pase, rodadura, recepción, perfil, conducción, primer toque | 0.404 ejecutada con validación acotada; siguiente: continuidad tras control, primer toque, conducción y secuencias de recepción interceptadas |
 | 0.500–0.599 | Táctica individual y percepción/decisión en espacios de fase | Pendiente de consolidación; integrar MP1/MP3/MP4 y A2/A3/A5 |
 | 0.600–0.699 | Táctica colectiva, complementariedad, presión/cobertura, transiciones | Pendiente de consolidación; MP2/MP5–MP9 |
 | 0.700–0.799 | Validación integrada con tracking reservado, inspector y escenarios reales | Pendiente; MP10/MP11 y A7 |

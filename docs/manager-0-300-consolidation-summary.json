@@ -1,0 +1,924 @@
+{
+  "source": "97481813f9d31605e380f6d047123f13da485e47",
+  "registry": [
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    194,
+    195,
+    196,
+    197,
+    204,
+    207,
+    219,
+    222,
+    224,
+    225,
+    235,
+    245,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    282,
+    283,
+    284,
+    285,
+    286,
+    291,
+    292,
+    293,
+    294
+  ],
+  "guarded": [
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    172,
+    173,
+    174,
+    176,
+    177,
+    194,
+    195,
+    196,
+    197,
+    204,
+    207,
+    219,
+    222,
+    224,
+    225,
+    235,
+    245,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    282,
+    283,
+    284,
+    285,
+    286,
+    291,
+    292,
+    293,
+    294
+  ],
+  "active294": [
+    260,
+    261,
+    262,
+    263,
+    264,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    282,
+    283,
+    284,
+    285,
+    286,
+    291,
+    292,
+    293,
+    294
+  ],
+  "inactive": [
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    172,
+    173,
+    174,
+    176,
+    177,
+    194,
+    195,
+    196,
+    197,
+    204,
+    207,
+    219,
+    222,
+    224,
+    225,
+    235,
+    245,
+    265,
+    266,
+    267,
+    268
+  ],
+  "noGate": [
+    160,
+    161,
+    162,
+    169,
+    170,
+    171,
+    175,
+    178,
+    179
+  ],
+  "results": {
+    "base": {
+      "runs": 5,
+      "turnovers": 18,
+      "entries": 4,
+      "shots": 2,
+      "passes": 59,
+      "errors": 0,
+      "bounds": 0,
+      "policyErrors": 0,
+      "restored": true,
+      "policy": {
+        "260": {
+          "checks": 74,
+          "changes": 15,
+          "rejects": 59,
+          "errors": 0
+        },
+        "261": {
+          "checks": 92,
+          "changes": 30,
+          "rejects": 62,
+          "errors": 0
+        },
+        "262": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "263": {
+          "checks": 40,
+          "changes": 2,
+          "rejects": 38,
+          "errors": 0
+        },
+        "264": {
+          "checks": 38,
+          "changes": 0,
+          "rejects": 38,
+          "errors": 0
+        },
+        "273": {
+          "checks": 5585,
+          "changes": 2753,
+          "rejects": 2832,
+          "errors": 0
+        },
+        "274": {
+          "checks": 985,
+          "changes": 52,
+          "rejects": 933,
+          "errors": 0
+        },
+        "275": {
+          "checks": 1899,
+          "changes": 1899,
+          "rejects": 0,
+          "errors": 0
+        },
+        "276": {
+          "checks": 1847,
+          "changes": 1509,
+          "rejects": 338,
+          "errors": 0
+        },
+        "277": {
+          "checks": 10,
+          "changes": 0,
+          "rejects": 10,
+          "errors": 0
+        },
+        "278": {
+          "checks": 1509,
+          "changes": 1386,
+          "rejects": 123,
+          "errors": 0
+        },
+        "282": {
+          "checks": 1,
+          "changes": 1,
+          "rejects": 0,
+          "errors": 0
+        },
+        "283": {
+          "checks": 1349,
+          "changes": 1297,
+          "rejects": 52,
+          "errors": 0
+        },
+        "284": {
+          "checks": 2,
+          "changes": 1,
+          "rejects": 1,
+          "errors": 0
+        },
+        "285": {
+          "checks": 52,
+          "changes": 0,
+          "rejects": 52,
+          "errors": 0
+        },
+        "286": {
+          "checks": 10,
+          "changes": 0,
+          "rejects": 10,
+          "errors": 0
+        },
+        "291": {
+          "checks": 111,
+          "changes": 9,
+          "rejects": 102,
+          "errors": 0
+        },
+        "292": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "293": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "294": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        }
+      }
+    },
+    "perception": {
+      "runs": 5,
+      "turnovers": 17,
+      "entries": 4,
+      "shots": 2,
+      "passes": 59,
+      "errors": 0,
+      "bounds": 0,
+      "policyErrors": 0,
+      "restored": true,
+      "policy": {
+        "174": {
+          "checks": 64,
+          "changes": 13,
+          "rejects": 51,
+          "errors": 0
+        },
+        "224": {
+          "checks": 3290,
+          "changes": 2256,
+          "rejects": 1034,
+          "errors": 0
+        },
+        "225": {
+          "checks": 2,
+          "changes": 0,
+          "rejects": 2,
+          "errors": 0
+        },
+        "260": {
+          "checks": 72,
+          "changes": 18,
+          "rejects": 54,
+          "errors": 0
+        },
+        "261": {
+          "checks": 90,
+          "changes": 26,
+          "rejects": 64,
+          "errors": 0
+        },
+        "262": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "263": {
+          "checks": 36,
+          "changes": 2,
+          "rejects": 34,
+          "errors": 0
+        },
+        "264": {
+          "checks": 34,
+          "changes": 0,
+          "rejects": 34,
+          "errors": 0
+        },
+        "273": {
+          "checks": 4446,
+          "changes": 2471,
+          "rejects": 1975,
+          "errors": 0
+        },
+        "274": {
+          "checks": 495,
+          "changes": 52,
+          "rejects": 443,
+          "errors": 0
+        },
+        "275": {
+          "checks": 1532,
+          "changes": 1532,
+          "rejects": 0,
+          "errors": 0
+        },
+        "276": {
+          "checks": 1480,
+          "changes": 1142,
+          "rejects": 338,
+          "errors": 0
+        },
+        "277": {
+          "checks": 6,
+          "changes": 0,
+          "rejects": 6,
+          "errors": 0
+        },
+        "278": {
+          "checks": 1142,
+          "changes": 1019,
+          "rejects": 123,
+          "errors": 0
+        },
+        "282": {
+          "checks": 1,
+          "changes": 1,
+          "rejects": 0,
+          "errors": 0
+        },
+        "283": {
+          "checks": 859,
+          "changes": 807,
+          "rejects": 52,
+          "errors": 0
+        },
+        "284": {
+          "checks": 2,
+          "changes": 1,
+          "rejects": 1,
+          "errors": 0
+        },
+        "285": {
+          "checks": 52,
+          "changes": 0,
+          "rejects": 52,
+          "errors": 0
+        },
+        "286": {
+          "checks": 6,
+          "changes": 0,
+          "rejects": 6,
+          "errors": 0
+        },
+        "291": {
+          "checks": 107,
+          "changes": 9,
+          "rejects": 98,
+          "errors": 0
+        },
+        "292": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "293": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "294": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        }
+      }
+    },
+    "support": {
+      "runs": 5,
+      "turnovers": 17,
+      "entries": 5,
+      "shots": 2,
+      "passes": 60,
+      "errors": 0,
+      "bounds": 0,
+      "policyErrors": 0,
+      "restored": true,
+      "policy": {
+        "159": {
+          "checks": 12501,
+          "changes": 194,
+          "rejects": 0,
+          "errors": 0
+        },
+        "219": {
+          "checks": 7360,
+          "changes": 0,
+          "rejects": 7360,
+          "errors": 0
+        },
+        "235": {
+          "checks": 8390,
+          "changes": 162,
+          "rejects": 8228,
+          "errors": 0
+        },
+        "260": {
+          "checks": 66,
+          "changes": 15,
+          "rejects": 51,
+          "errors": 0
+        },
+        "261": {
+          "checks": 92,
+          "changes": 38,
+          "rejects": 54,
+          "errors": 0
+        },
+        "262": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "263": {
+          "checks": 37,
+          "changes": 2,
+          "rejects": 35,
+          "errors": 0
+        },
+        "264": {
+          "checks": 35,
+          "changes": 0,
+          "rejects": 35,
+          "errors": 0
+        },
+        "273": {
+          "checks": 7042,
+          "changes": 3305,
+          "rejects": 3737,
+          "errors": 0
+        },
+        "274": {
+          "checks": 1138,
+          "changes": 52,
+          "rejects": 1086,
+          "errors": 0
+        },
+        "275": {
+          "checks": 2651,
+          "changes": 2651,
+          "rejects": 0,
+          "errors": 0
+        },
+        "276": {
+          "checks": 2599,
+          "changes": 2261,
+          "rejects": 338,
+          "errors": 0
+        },
+        "277": {
+          "checks": 10,
+          "changes": 0,
+          "rejects": 10,
+          "errors": 0
+        },
+        "278": {
+          "checks": 2261,
+          "changes": 2217,
+          "rejects": 44,
+          "errors": 0
+        },
+        "282": {
+          "checks": 1,
+          "changes": 1,
+          "rejects": 0,
+          "errors": 0
+        },
+        "283": {
+          "checks": 1468,
+          "changes": 1416,
+          "rejects": 52,
+          "errors": 0
+        },
+        "284": {
+          "checks": 1,
+          "changes": 1,
+          "rejects": 0,
+          "errors": 0
+        },
+        "285": {
+          "checks": 52,
+          "changes": 0,
+          "rejects": 52,
+          "errors": 0
+        },
+        "286": {
+          "checks": 10,
+          "changes": 0,
+          "rejects": 10,
+          "errors": 0
+        },
+        "291": {
+          "checks": 121,
+          "changes": 19,
+          "rejects": 102,
+          "errors": 0
+        },
+        "292": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "293": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "294": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        }
+      }
+    },
+    "transition": {
+      "runs": 5,
+      "turnovers": 35,
+      "entries": 3,
+      "shots": 2,
+      "passes": 60,
+      "errors": 0,
+      "bounds": 0,
+      "policyErrors": 0,
+      "restored": true,
+      "policy": {
+        "222": {
+          "checks": 628,
+          "changes": 628,
+          "rejects": 0,
+          "errors": 0
+        },
+        "260": {
+          "checks": 61,
+          "changes": 12,
+          "rejects": 49,
+          "errors": 0
+        },
+        "261": {
+          "checks": 78,
+          "changes": 26,
+          "rejects": 52,
+          "errors": 0
+        },
+        "262": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "263": {
+          "checks": 28,
+          "changes": 1,
+          "rejects": 27,
+          "errors": 0
+        },
+        "264": {
+          "checks": 27,
+          "changes": 0,
+          "rejects": 27,
+          "errors": 0
+        },
+        "273": {
+          "checks": 4995,
+          "changes": 1672,
+          "rejects": 3323,
+          "errors": 0
+        },
+        "274": {
+          "checks": 614,
+          "changes": 52,
+          "rejects": 562,
+          "errors": 0
+        },
+        "275": {
+          "checks": 2761,
+          "changes": 2761,
+          "rejects": 0,
+          "errors": 0
+        },
+        "276": {
+          "checks": 2709,
+          "changes": 2416,
+          "rejects": 293,
+          "errors": 0
+        },
+        "277": {
+          "checks": 7,
+          "changes": 0,
+          "rejects": 7,
+          "errors": 0
+        },
+        "278": {
+          "checks": 2416,
+          "changes": 2319,
+          "rejects": 97,
+          "errors": 0
+        },
+        "282": {
+          "checks": 1,
+          "changes": 1,
+          "rejects": 0,
+          "errors": 0
+        },
+        "283": {
+          "checks": 874,
+          "changes": 822,
+          "rejects": 52,
+          "errors": 0
+        },
+        "284": {
+          "checks": 3,
+          "changes": 2,
+          "rejects": 1,
+          "errors": 0
+        },
+        "285": {
+          "checks": 52,
+          "changes": 0,
+          "rejects": 52,
+          "errors": 0
+        },
+        "286": {
+          "checks": 7,
+          "changes": 0,
+          "rejects": 7,
+          "errors": 0
+        },
+        "291": {
+          "checks": 102,
+          "changes": 15,
+          "rejects": 87,
+          "errors": 0
+        },
+        "292": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "293": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "294": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        }
+      }
+    },
+    "rupture": {
+      "runs": 5,
+      "turnovers": 16,
+      "entries": 4,
+      "shots": 2,
+      "passes": 57,
+      "errors": 0,
+      "bounds": 0,
+      "policyErrors": 0,
+      "restored": true,
+      "policy": {
+        "173": {
+          "checks": 42,
+          "changes": 4,
+          "rejects": 38,
+          "errors": 0
+        },
+        "176": {
+          "checks": 54,
+          "changes": 0,
+          "rejects": 54,
+          "errors": 0
+        },
+        "260": {
+          "checks": 71,
+          "changes": 15,
+          "rejects": 56,
+          "errors": 0
+        },
+        "261": {
+          "checks": 90,
+          "changes": 31,
+          "rejects": 59,
+          "errors": 0
+        },
+        "262": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "263": {
+          "checks": 36,
+          "changes": 2,
+          "rejects": 34,
+          "errors": 0
+        },
+        "264": {
+          "checks": 34,
+          "changes": 0,
+          "rejects": 34,
+          "errors": 0
+        },
+        "273": {
+          "checks": 4892,
+          "changes": 2438,
+          "rejects": 2454,
+          "errors": 0
+        },
+        "274": {
+          "checks": 985,
+          "changes": 52,
+          "rejects": 933,
+          "errors": 0
+        },
+        "275": {
+          "checks": 1521,
+          "changes": 1521,
+          "rejects": 0,
+          "errors": 0
+        },
+        "276": {
+          "checks": 1469,
+          "changes": 1131,
+          "rejects": 338,
+          "errors": 0
+        },
+        "277": {
+          "checks": 10,
+          "changes": 0,
+          "rejects": 10,
+          "errors": 0
+        },
+        "278": {
+          "checks": 1131,
+          "changes": 1131,
+          "rejects": 0,
+          "errors": 0
+        },
+        "282": {
+          "checks": 1,
+          "changes": 1,
+          "rejects": 0,
+          "errors": 0
+        },
+        "283": {
+          "checks": 1349,
+          "changes": 1297,
+          "rejects": 52,
+          "errors": 0
+        },
+        "284": {
+          "checks": 2,
+          "changes": 1,
+          "rejects": 1,
+          "errors": 0
+        },
+        "285": {
+          "checks": 52,
+          "changes": 0,
+          "rejects": 52,
+          "errors": 0
+        },
+        "286": {
+          "checks": 10,
+          "changes": 0,
+          "rejects": 10,
+          "errors": 0
+        },
+        "291": {
+          "checks": 109,
+          "changes": 9,
+          "rejects": 100,
+          "errors": 0
+        },
+        "292": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "293": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "294": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        }
+      }
+    }
+  },
+  "method": "Five fresh deterministic 20-second scenarios, each five configurations; both teams' turnovers including shot recovery, area entries from scene team; proposals are not independent actions; no causal isolation within groups."
+}

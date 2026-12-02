@@ -1196,6 +1196,7 @@ function chooseAction(p){
     report((p.t?'Rojo':'Azul')+' · portero espera amplitud y apoyos para iniciar'+(held&&age>=3?' · quedan '+Math.ceil(8-age)+' s':''));return;
    }
   }
+  if(jmOn(284)){const safe=jlTrial(284,()=>pos284Keeper(p,mates,view));if(safe)outlet=safe;}
   if(outlet){kickTo(p,outlet.x,outlet.y,'pass',outlet.actual);report((p.t?'Rojo':'Azul')+' · portero inicia en corto con #'+outlet.n);return;}
   goalkeeperLong(p);return;
  }
@@ -1223,7 +1224,7 @@ function chooseAction(p){
  }
  // 0.69: no forzar el centro automático hacia un rematador percibido muy marcado.
  // 0.277: a third-player continuity candidate after a recent ground reception.
- const third=goalDist<=30?jlTrial(277,()=>jxContinuity(p,mates,view,elapsed-(p.receivedAt??-Infinity))):null;
+ const third=goalDist<=30?(jlTrial(286,()=>pos286Third(p,mates,view,elapsed-(p.receivedAt??-Infinity)))||jlTrial(277,()=>jxContinuity(p,mates,view,elapsed-(p.receivedAt??-Infinity)))):null;
  if(third){jlBranch('third_continuity');kickTo(p,third.x,third.y,'pass',third.actual);return;}
  const boxPass=jlTrial(268,()=>pos268BoxPass(p,mates,view));
  if(boxPass){jlBranch('box_low');kickTo(p,boxPass.x,boxPass.y,'pass',boxPass.actual);report('#'+p.n+' conecta en corto con rematador');return;}
@@ -1362,6 +1363,11 @@ function selectAttackSupports(mates,focus,value,relations=null){
   return baseValue(p)+(available?1:0);
  };
  const boxRoles=jmOn(262)&&focus?pos262Roles(focus.t,focus,focus):new Map();
+ // 0.283: do not exclude an interior/winger from support allocation when
+ // the actual arrival gate would reject its run.
+ if(jmOn(283)&&focus===owner)for(const [p,q] of boxRoles){
+  if(p.role!=='striker'&&jlTrial(283,()=>!pos274Arrival(p,q,focus)||!pos275Arrival(p,q,focus,focus)))boxRoles.delete(p);
+ }
  const eligible=mates.filter(p=>p!==focus&&!isKeeper(p)&&!p.sentOff&&(!relations||relations.get(p)?.key==='a')&&(!jmOn(260)||!pos260Back(p))&&!boxRoles.has(p));
  const slots=[1,2].map(slot=>eligible.find(p=>p.attackSupport===slot)||null);
  for(let i=0;i<2;i++){
@@ -2616,7 +2622,7 @@ function ftApplyProfile(p){
 function ftStartHybrid(withSupport=false,withRoles=false,withCollective=false,withSpace=false,withPolicy=false,attackMode=0,widthMode=false,jointModes=[]){
  startSituation();enterFreeMode();
  ftHybrid=true;ftSupportExperiment=withSupport===true;ftSupportCount=0;
- ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197)||v===204||v===207||v===219||[222,224,225,235,245,260,261,262,263,264,265,266,267,268,273,274,275,276,277,278].includes(v))));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
+ ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197)||v===204||v===207||v===219||[222,224,225,235,245,260,261,262,263,264,265,266,267,268,273,274,275,276,277,278,282,283,284,285,286].includes(v))));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
  ftCollectiveStats={opportunities:0,adjustments:0};
  for(const p of players)ftApplyProfile(p);
  ftPhaseAudit={frames:0,table:[[0,0,0],[0,0,0],[0,0,0]]};
@@ -3304,11 +3310,11 @@ function jxRecordLaunch(p,f){
  if(f.kind==='shot'){jxFinishShot('shotCensored');jxStats.shots++;jxStats.shotDistanceSum+=Math.hypot((p.t?0:100)-p.x,32-p.y)*1.05;jxStats.shotDelaySum+=Math.max(0,elapsed-(jxShotRequest?.id===p.id?jxShotRequest.time:elapsed));jxShot={f,team:p.t};jxShotRequest=null;}
 }
 function jxRecordReceipt(p,f){
- const watching=jlWatching();if(!watching&&!jmOn(173)&&!jmOn(277))return;
+ const watching=jlWatching();if(!watching&&!jmOn(173)&&!jmOn(277)&&!jmOn(286))return;
  if(jxShot&&jxShot.f===f)jxFinishShot(p.t!==f.t?(isKeeper(p)?'shotSaved':'shotBlocked'):'shotOther');
  if(!f||f.kind!=='pass'||f.loft||f.t!==p.t||p===f.from){jxChain=null;jxDecisionChain=null;return;}
  const row={a:f.from.id,b:p.id,t:p.t,time:elapsed,fromX:f.x,toX:p.x};
- if(jmOn(173)||jmOn(277))jxDecisionChain=row;
+ if(jmOn(173)||jmOn(277)||jmOn(286))jxDecisionChain=row;
  if(watching&&jxChain&&jxChain.t===row.t&&jxChain.b===row.a&&elapsed-jxChain.time<=3){
   if(jxChain.a===row.b)jxStats.wallChains++;
   else{jxStats.chains++;if((row.toX-jxChain.fromX)*direction(p.t)>5)jxStats.forwardChains++;}
@@ -3323,6 +3329,11 @@ function jxEarly(p,exits,view,early){
  return exits.filter(m=>jmDepth(p.t,m,p)>=4&&jlVisiblePass(p,m,view)&&perceivedSpace(m,view)>=5.5&&Math.abs(angleDelta(Math.atan2(m.y-p.y,m.x-p.x),p.bodyAngle))<=Math.PI/3).sort((a,b)=>jmDepth(p.t,b,p)-jmDepth(p.t,a,p)||a.id-b.id)[0]||null;
 }
 // 0.173: early continuity after a same-team ground pass (not recovery).
+// 0.286: test an alternative bounded time window for three distinct players.
+function pos286Third(p,mates,view,early){
+ if(early<0||early>1.15||view.uncertainty>.65||elapsed<p.recoveryUntil||isKeeper(p)||!jxDecisionChain||jxDecisionChain.b!==p.id||jxDecisionChain.t!==p.t)return null;
+ return mates.filter(m=>m.id!==jxDecisionChain.a&&jmDepth(p.t,m,p)>=4&&jlVisiblePass(p,m,view,5,25)&&pos282Lane(p,m,view)&&perceivedSpace(m,view)>=5.5&&Math.abs(angleDelta(Math.atan2(m.y-p.y,m.x-p.x),p.bodyAngle))<=Math.PI/3).sort((a,b)=>jmDepth(p.t,b,p)-jmDepth(p.t,a,p)||a.id-b.id)[0]||null;
+}
 function jxContinuity(p,mates,view,early){
  if(early<0||early>.65||view.uncertainty>.6||elapsed<p.recoveryUntil||isKeeper(p))return null;
  if(!jxDecisionChain||jxDecisionChain.b!==p.id||jxDecisionChain.t!==p.t)return null;
@@ -3596,6 +3607,11 @@ function pos276Separated(p,q,locked){
 function pos278Balance(p,priority){
  return !p.attackBalance&&priority.get(p)>1&&p.lineCoverFor==null;
 }
+// 0.285: only commit extra runners if a nearby receiver can arrive within a bounded horizon.
+function pos285Timing(p,q,focus){
+ if(!focus||owner!==focus||focus.kickPreparation||!perceives(p,focus))return false;
+ return arrivalTime(p,q,2.2)<=1.8;
+}
 function pos262Targets(t,ball,focus,out,locked,priority){
  if(!jmOn(262)||techAction)return;
  for(const [p,proposed] of (jlTrial(266,()=>pos266Roles(t,ball,focus))||pos262Roles(t,ball,focus))){
@@ -3604,6 +3620,7 @@ function pos262Targets(t,ball,focus,out,locked,priority){
   if(jmOn(274)&&p.role!=='striker'&&!jlTrial(274,()=>pos274Arrival(p,proposed,focus)))continue;
   const q=jmOn(275)?jlTrial(275,()=>pos275Arrival(p,proposed,ball,focus)):proposed;
   if(!q)continue;
+  if(jmOn(285)&&p.role!=='striker'&&!jlTrial(285,()=>pos285Timing(p,q,focus)))continue;
   if(jmOn(276)&&!jlTrial(276,()=>pos276Separated(p,q,locked)))continue;
   if(jmOn(278)&&!jlTrial(278,()=>pos278Balance(p,priority)))continue;
   out.set(p,q);locked.set(p,q);priority.set(p,0);traceDestination(p,'Finalización · referencia y llegada 0.262',q.x,q.y);
@@ -3626,6 +3643,18 @@ function pos268BoxPass(p,mates,view){
  if(isKeeper(p)||(p.t?p.x:100-p.x)>30||view.uncertainty>.55||!view.rivals.length)return null;
  return mates.filter(m=>m.actual&&!m.actual.sentOff&&!isKeeper(m.actual)&&m.memoryAge===0&&perceives(p,m)&&!perceivedOffside(p,m,view)&&d(p,m)>=5&&d(p,m)<=25&&(p.t?m.x:100-m.x)>=4&&(p.t?m.x:100-m.x)<=16.5&&Math.abs(m.y-32)<=11&&(m.x-p.x)*direction(p.t)>=-3&&perceivedLane(p,m,view).risk<=2.5&&Math.min(perceivedSpace(m,view),perceivedSpace(m,projectedOpposition(p,view)))>=5.5).sort((a,b)=>(perceivedSpace(b,view)-Math.abs(b.y-32)*.2)-(perceivedSpace(a,view)-Math.abs(a.y-32)*.2)||a.id-b.id)[0]||null;
 }
+// 0.282: ground-service clearance against currently observed/remembered rivals.
+function pos282Lane(p,m,view){
+ if(!view.rivals.length||view.uncertainty>.7)return false;
+ const a=perceivedLane(p,m,view),b=perceivedLane(p,m,projectedOpposition(p,view));
+ return Math.min(a.clearance,b.clearance)>=2.8&&Math.max(a.risk,b.risk)<=3.5&&Math.min(perceivedSpace(m,view),perceivedSpace(m,projectedOpposition(p,view)))>=4.5;
+}
+// 0.284: safe short distribution before speculative long kick in live play.
+function pos284Keeper(p,mates,view){
+ if(!isKeeper(p)||!view.rivals.length||view.uncertainty>.7)return null;
+ const dir=direction(p.t);
+ return mates.filter(m=>m.actual&&!m.actual.sentOff&&!isKeeper(m.actual)&&m.memoryAge===0&&perceives(p,m)&&!perceivedOffside(p,m,view)&&d(p,m)>=6&&d(p,m)<=25&&(m.x-p.x)*dir>=0&&pos282Lane(p,m,view)&&perceivedSpace(m,view)>=5&&Math.max(0,m.actual.cool||0)<=d(p,m)/35+.05).sort((a,b)=>perceivedSpace(b,view)-perceivedSpace(a,view)||a.id-b.id)[0]||null;
+}
 function pos263Service(p,mates,view){
  const gd=p.t?p.x:100-p.x,dir=direction(p.t);
  if(gd>30||Math.abs(p.y-32)<15||view.uncertainty>.8||!view.rivals.length)return null;
@@ -3635,7 +3664,7 @@ function pos263Service(p,mates,view){
   const depth=m.t?m.x:100-m.x;
   if(depth>16.5||depth<4||Math.abs(m.y-32)>17||Math.abs(m.y-p.y)<9)continue;
   const lane=perceivedLane(p,m,view),space=perceivedSpace(m,view),advance=(m.x-p.x)*dir;
-  if(space>=4&&lane.risk<=3.5)options.push({m,kind:advance<-2?'cutback':'low',score:space-lane.risk*.8+5+(advance<-2?1:0)});
+  if(space>=4&&lane.risk<=3.5&&(!jmOn(282)||jlTrial(282,()=>pos282Lane(p,m,view))))options.push({m,kind:advance<-2?'cutback':'low',score:space-lane.risk*.8+5+(advance<-2?1:0)});
   // Air option only with a visible advanced target and plausible landing space.
   if(space>=3.6&&d(p,m)>=15&&depth<=15&&(!jmOn(265)||pos265AirViable(p,m,view)))options.push({m,kind:'air',score:space+2-Math.max(0,depth-10)*.18});
  }
@@ -3816,7 +3845,7 @@ function mtAttacking(targets,locked,priority,t,ball){
  return targets;
 }
 
-function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219,222,224,225,235,245,260,261,262,263,264,265,266,267,268,273,274,275,276,277,278].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
+function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219,222,224,225,235,245,260,261,262,263,264,265,266,267,268,273,274,275,276,277,278,282,283,284,285,286].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
 function jmReset(clear=true){jmFlightReset();mtIntentContext=new WeakMap();pos260Scanned=new WeakMap();pos260Incoming=new WeakMap();pos264Wall=null;if(clear)jmStats=jmFresh();}
 function jmOn(v){return ftHybrid&&!guided&&!restart&&!matchStopped&&jmModes.has(v);}
 function jmLive(t){return !!owner&&owner.t===t&&!flight&&!techAction;}

@@ -1,0 +1,479 @@
+{
+  "sums": {
+    "baseline": {
+      "passes": 107,
+      "shots": 9,
+      "turnovers": 37,
+      "attackingTurnovers": 20,
+      "attackingNonShotLoss": 14,
+      "otherTurnovers": 17,
+      "boxEntries": 5,
+      "boxReceipts": 5,
+      "strikerBox": 31,
+      "strikerEligibleFrames": 94,
+      "centralShots": 5,
+      "losses": {
+        "shot_recovery": 7,
+        "aerial_pass": 5,
+        "ground_pass": 22,
+        "possession_challenge": 3
+      },
+      "policy": {
+        "262": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "263": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "264": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "265": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "266": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "267": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "268": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "273": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "274": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "275": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "276": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "277": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "278": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "282": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "283": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "284": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "285": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "286": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        }
+      },
+      "transition": {
+        "n": 37,
+        "goalSide": 309,
+        "afterN": 24,
+        "afterGoalSide": 210
+      },
+      "arrival": {
+        "samples": 5,
+        "lossOfOutlet": 0,
+        "addedOutlet": 2
+      },
+      "support": {
+        "samples": 663,
+        "lostSecurity": 38,
+        "lostContinuity": 23,
+        "gainedSecurity": 43,
+        "gainedContinuity": 14
+      },
+      "both": 76,
+      "samples": 778
+    },
+    "refined": {
+      "passes": 112,
+      "shots": 5,
+      "turnovers": 31,
+      "attackingTurnovers": 17,
+      "attackingNonShotLoss": 12,
+      "otherTurnovers": 14,
+      "boxEntries": 7,
+      "boxReceipts": 5,
+      "strikerBox": 28,
+      "strikerEligibleFrames": 82,
+      "centralShots": 5,
+      "losses": {
+        "shot_recovery": 5,
+        "aerial_pass": 6,
+        "possession_challenge": 7,
+        "ground_pass": 13
+      },
+      "policy": {
+        "262": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "263": {
+          "checks": 84,
+          "changes": 4,
+          "errors": 0
+        },
+        "264": {
+          "checks": 80,
+          "changes": 0,
+          "errors": 0
+        },
+        "265": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "266": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "267": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "268": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "273": {
+          "checks": 5902,
+          "changes": 1220,
+          "errors": 0
+        },
+        "274": {
+          "checks": 1369,
+          "changes": 116,
+          "errors": 0
+        },
+        "275": {
+          "checks": 3429,
+          "changes": 3429,
+          "errors": 0
+        },
+        "276": {
+          "checks": 3429,
+          "changes": 2791,
+          "errors": 0
+        },
+        "277": {
+          "checks": 16,
+          "changes": 0,
+          "errors": 0
+        },
+        "278": {
+          "checks": 2791,
+          "changes": 2190,
+          "errors": 0
+        },
+        "282": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "283": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "284": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "285": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "286": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        }
+      },
+      "transition": {
+        "n": 31,
+        "goalSide": 235,
+        "afterN": 23,
+        "afterGoalSide": 195
+      },
+      "arrival": {
+        "samples": 5,
+        "lossOfOutlet": 1,
+        "addedOutlet": 1
+      },
+      "support": {
+        "samples": 702,
+        "lostSecurity": 43,
+        "lostContinuity": 42,
+        "gainedSecurity": 65,
+        "gainedContinuity": 19
+      },
+      "both": 96,
+      "samples": 822
+    },
+    "next": {
+      "passes": 100,
+      "shots": 9,
+      "turnovers": 30,
+      "attackingTurnovers": 15,
+      "attackingNonShotLoss": 10,
+      "otherTurnovers": 15,
+      "boxEntries": 8,
+      "boxReceipts": 5,
+      "strikerBox": 50,
+      "strikerEligibleFrames": 111,
+      "centralShots": 6,
+      "losses": {
+        "shot_recovery": 6,
+        "aerial_pass": 5,
+        "ground_pass": 15,
+        "possession_challenge": 4
+      },
+      "policy": {
+        "262": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "263": {
+          "checks": 76,
+          "changes": 5,
+          "errors": 0
+        },
+        "264": {
+          "checks": 71,
+          "changes": 0,
+          "errors": 0
+        },
+        "265": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "266": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "267": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "268": {
+          "checks": 0,
+          "changes": 0,
+          "errors": 0
+        },
+        "273": {
+          "checks": 8896,
+          "changes": 2400,
+          "errors": 0
+        },
+        "274": {
+          "checks": 1800,
+          "changes": 360,
+          "errors": 0
+        },
+        "275": {
+          "checks": 5056,
+          "changes": 5056,
+          "errors": 0
+        },
+        "276": {
+          "checks": 4696,
+          "changes": 4058,
+          "errors": 0
+        },
+        "277": {
+          "checks": 21,
+          "changes": 0,
+          "errors": 0
+        },
+        "278": {
+          "checks": 4058,
+          "changes": 3445,
+          "errors": 0
+        },
+        "282": {
+          "checks": 4,
+          "changes": 4,
+          "errors": 0
+        },
+        "283": {
+          "checks": 2367,
+          "changes": 2007,
+          "errors": 0
+        },
+        "284": {
+          "checks": 5,
+          "changes": 4,
+          "errors": 0
+        },
+        "285": {
+          "checks": 360,
+          "changes": 0,
+          "errors": 0
+        },
+        "286": {
+          "checks": 21,
+          "changes": 0,
+          "errors": 0
+        }
+      },
+      "transition": {
+        "n": 30,
+        "goalSide": 244,
+        "afterN": 21,
+        "afterGoalSide": 189
+      },
+      "arrival": {
+        "samples": 7,
+        "lossOfOutlet": 1,
+        "addedOutlet": 0
+      },
+      "support": {
+        "samples": 708,
+        "lostSecurity": 42,
+        "lostContinuity": 35,
+        "gainedSecurity": 48,
+        "gainedContinuity": 14
+      },
+      "both": 91,
+      "samples": 818
+    }
+  },
+  "repeat": [
+    {
+      "mode": "baseline",
+      "entries": 0,
+      "losses": 2,
+      "attacker": [
+        "shot_recovery"
+      ],
+      "other": [
+        {
+          "role": "striker",
+          "kind": "pass",
+          "pressure": 5.121964867265119
+        }
+      ]
+    },
+    {
+      "mode": "refined",
+      "entries": 7,
+      "losses": 9,
+      "attacker": [
+        "shot_recovery",
+        "shot_recovery",
+        "shot_recovery",
+        "ground_pass",
+        "shot_recovery"
+      ],
+      "other": [
+        {
+          "role": "keeper",
+          "kind": "pass",
+          "pressure": 2.448638612916979
+        },
+        {
+          "role": "centreBack",
+          "kind": "pass",
+          "pressure": 1.2250822383554076
+        },
+        {
+          "role": "centreBack",
+          "kind": "pass",
+          "pressure": 1.1346272578841148
+        },
+        {
+          "role": "keeper",
+          "kind": "pass",
+          "pressure": 1.3030153539472917
+        }
+      ]
+    },
+    {
+      "mode": "next",
+      "entries": 1,
+      "losses": 4,
+      "attacker": [
+        "shot_recovery",
+        "possession_challenge"
+      ],
+      "other": [
+        {
+          "role": "striker",
+          "kind": "pass",
+          "pressure": 0.35119487565755403
+        },
+        {}
+      ]
+    }
+  ],
+  "parity": [
+    {
+      "seed": 12601,
+      "checkpoints": 15,
+      "exact": true
+    },
+    {
+      "seed": 12611,
+      "checkpoints": 15,
+      "exact": true
+    }
+  ],
+  "integrity": true,
+  "scope": "21 fresh 30s trials and 3 repeated 20s trials; 7 fresh seeds, 3 arms. Both teams counted except attackingTurnovers and attackingNonShotLoss; transition metrics censor restart/new turnover/end; central shots are geometric proxies; not real-world validation."
+}

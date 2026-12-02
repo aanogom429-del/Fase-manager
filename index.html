@@ -1121,7 +1121,10 @@ function pos291Outlet(p,mates,view,side=null){
  const dir=direction(p.t),pressure=perceivedSpace(p,view);
  const safe=mates.filter(m=>m.actual&&!m.actual.sentOff&&m.memoryAge===0&&!isKeeper(m.actual)&&perceives(p,m)&&!perceivedOffside(p,m,view)&&d(p,m)>=5&&d(p,m)<=32&&perceivedLane(p,m,view).risk<=4&&perceivedLane(p,m,view).clearance>=1.8&&perceivedSpace(m,view)>=(side===null?Math.max(4.5,Math.min(6.5,pressure+.6)):4.8)&&Math.max(0,m.actual.cool||0)<=d(p,m)/35+.08);
  const score=m=>perceivedSpace(m,view)-perceivedLane(p,m,view).risk*1.5-d(p,m)*.09;
- if(side!==null)return safe.filter(m=>(m.y-p.y)*side>=9&&(m.x-p.x)*dir>=-12).sort((a,b)=>(score(b)+Math.abs(b.y-p.y)*.18)-(score(a)+Math.abs(a.y-p.y)*.18)||a.id-b.id)[0]||null;
+ if(side!==null){
+  const options=safe.filter(m=>(m.y-p.y)*side>=5&&(m.x-p.x)*dir>=-16);
+  return options.sort((a,b)=>(score(b)+Math.abs(b.y-p.y)*.28)-(score(a)+Math.abs(a.y-p.y)*.28)||a.id-b.id)[0]||null;
+ }
  return safe.filter(m=>(m.x-p.x)*dir<=2&&((m.x-p.x)*dir<=-3||Math.abs(m.y-32)<Math.abs(p.y-32)-4))
   .sort((a,b)=>(score(b)+Math.min(12,Math.abs(p.y-32)-Math.abs(b.y-32))*.18)-(score(a)+Math.min(12,Math.abs(p.y-32)-Math.abs(a.y-32))*.18)||a.id-b.id)[0]||null;
 }
@@ -1136,7 +1139,7 @@ function pos291Action(p,mates,view){
  const gd=p.t?p.x:100-p.x;
  if(!switching&&gd<=16&&Math.abs(p.y-32)<=9&&perceivedSpace(p,view)>=4&&perceives(p,{x:p.t?0:100,y:32})&&perceivedLane(p,{x:p.t?0:100,y:32},{...view,rivals:view.rivals.filter(r=>!isKeeper(players.find(q=>q.id===r.id)))}).clearance>=3)return null;
  const side=switching?switchInfo.side:null,m=pos291Outlet(p,mates,view,side);
- if(m)return {kind:switching?'switch':'reset',m};
+ if(m)return {kind:switching?'switch':'reset',m,side,hops:switching?switchInfo.hops:0};
  if(scanning)return {kind:'scan',angle:old.angle,until:old.until};
  if(same&&elapsed-old.until<1.6)return null;
  if(perceivedSpace(p,view)<2.1)return null;
@@ -1174,7 +1177,7 @@ function chooseAction(p){
  }
  const escape=jlTrial(291,()=>pos291Action(p,mates,view));
  if(escape){if(escape.kind==='scan'){jlBranch('pressure_turn');p.driveX=p.x;p.driveY=p.y;p.scanAngle=escape.angle;p.scanUntil=escape.until;decision=.12;report('#'+p.n+' gira hacia apoyo de seguridad');return;}
-  jlBranch(escape.kind==='switch'?'pressure_switch':'pressure_reset');kickTo(p,escape.m.x,escape.m.y,'pass',escape.m.actual);const k=kickState(p);if(k&&escape.kind==='reset')k.recycleSide=p.y<32?1:-1;pos291Switch.delete(p);report('#'+p.n+(escape.kind==='switch'?' cambia de orientación':' descarga para salir de presión'));return;}
+  jlBranch(escape.kind==='switch'?'pressure_switch':'pressure_reset');kickTo(p,escape.m.x,escape.m.y,'pass',escape.m.actual);const k=kickState(p);if(k&&escape.kind==='reset'){k.recycleSide=p.y<32?1:-1;k.recycleHops=0;}else if(k&&escape.kind==='switch'&&(escape.hops??0)<1&&(escape.m.y-32)*escape.side<8){k.recycleSide=escape.side;k.recycleHops=(escape.hops??0)+1;}pos291Switch.delete(p);report('#'+p.n+(escape.kind==='switch'?' cambia de orientación':' descarga para salir de presión'));return;}
  const forwardCarry=jmOn(260)&&(!jmOn(262)||goalDist>30)?jlTrial(261,()=>pos261Carry(p,mates,view,projectedOpposition(p,view))):null;
  if(forwardCarry){jlBranch('positional_progress_carry');p.scanUntil=0;p.driveX=forwardCarry.x;p.driveY=forwardCarry.y;decision=.65;
   report((p.t?'Rojo':'Azul')+' #'+p.n+' aprovecha espacio libre y progresa en conducción');return;}
@@ -2271,7 +2274,7 @@ function capture(p,why){
  for(const q of players)delete q.recoveryUntil;
  if(flight?.kind==='pass'&&!flight.loft&&flight.t===p.t&&flight.from!==p&&Math.hypot(flight.tx-flight.x,flight.ty-flight.y)<=25)flight.from.supportReturnUntil=elapsed+1.2;
  p.receivedAt=elapsed;
- if(jmOn(291)&&flight?.recycleSide&&flight.t===p.t)pos291Switch.set(p,{stamp:p.receivedAt,side:flight.recycleSide,at:elapsed});
+ if(jmOn(291)&&flight?.recycleSide&&flight.t===p.t)pos291Switch.set(p,{stamp:p.receivedAt,side:flight.recycleSide,hops:flight.recycleHops??0,at:elapsed});
  if(jmOn(260)){if(flight?.kind==='pass'&&flight.t===p.t&&!flight.loft&&flight.from!==p)pos260Incoming.set(p,{id:flight.from.id,y:flight.y,at:elapsed});else pos260Incoming.delete(p);}
  delete p.backpassUntil;
  if(flight?.kind==='pass'&&flight.t===p.t&&(flight.tx-flight.x)*direction(p.t)<-3)p.backpassUntil=elapsed+1;

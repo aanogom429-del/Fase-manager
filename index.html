@@ -169,6 +169,11 @@ function orientedTravelTime(p,q,distance){
  }
  return time;
 }
+function pos310CarryFactor(p,view){
+ if(!view.rivals.length||view.uncertainty>.75)return .85;
+ const space=perceivedSpace(p,view);
+ return clamp(.68+.032*space,.72,.95);
+}
 function advancePlayer(p,tx,ty,dt){
  if(dt<=0)return;
  if(!Number.isFinite(p.acceleration)){
@@ -192,12 +197,13 @@ function advancePlayer(p,tx,ty,dt){
   else{p.vx=0;p.vy=0;}
   return;
  }
+ const carryFactor=jmOn(310)&&p===owner&&!isKeeper(p)&&!p.kickPreparation?pos310CarryFactor(p,perceivedOpposition(p)):1;
  let remaining=dt;
  while(remaining>1e-9){
   const h=Math.min(remaining,1/60),from=p.bodyAngle,q={x:clamp(tx,2,98),y:clamp(ty,2,62)};
   const dx=q.x-p.x,dy=q.y-p.y,dd=Math.hypot(dx,dy);
   orientBody(p,q.x,q.y,h);
-  const angularSpeed=dd>.08?strideDistance(p.speed,Math.atan2(dy,dx),from,p.bodyAngle,h,contextualTurnRate(p))/h:0;
+  const angularSpeed=dd>.08?strideDistance(p.speed*carryFactor,Math.atan2(dy,dx),from,p.bodyAngle,h,contextualTurnRate(p))/h:0;
    const brake=p.braking||30,speed=Math.min(angularSpeed,Math.sqrt(2*brake*Math.max(0,dd-.08)));
    const desiredX=dd>.08?dx/dd*speed:0,desiredY=dd>.08?dy/dd*speed:0;
    const oldX=p.vx||0,oldY=p.vy||0,dvx=desiredX-oldX,dvy=desiredY-oldY,change=Math.hypot(dvx,dvy);
@@ -277,7 +283,7 @@ function leadPassTarget(p,target){
 }
 function canFirstTouch(p,f,q,target){
  if(!f||f.kind!=='pass'||f.loft||f.t!==p.t||!target||target.sentOff||isKeeper(p)||!Number.isFinite(f.duration)||f.duration<=0)return false;
- return Math.hypot(f.tx-f.x,f.ty-f.y)/f.duration<=38&&d(p,q)>=3&&d(p,q)<=24
+ return (jmOn(308)?(pos306Speed(f)??Infinity)<=24&&Math.abs(angleDelta(Math.atan2(q.y-p.y,q.x-p.x),p.bodyAngle))<=Math.PI/2:Math.hypot(f.tx-f.x,f.ty-f.y)/f.duration<=38)&&d(p,q)>=3&&d(p,q)<=24
   &&perceives(p,{x:f.x,y:f.y})&&perceives(p,q)
   &&opp(p.t).every(r=>d(p,r)>2)&&passLane(p,q,opp(p.t))<6;
 }
@@ -934,7 +940,7 @@ function executeTechnique(o){
   let x=target.x,y=target.y;
   if(kind==='through'){const destination=leadPassTarget(p,target);x=destination.x;y=destination.y;}
   if(kind==='wall'||kind==='relay'||kind==='repeat')techAction={kind:'wall',relay:kind==='relay',repeat:kind==='repeat',actor:p,target,nextTarget:kind==='relay'?nextTarget:p,firstTouch:o.firstTouch===true,phase:0,runX:clamp(p.x+9,3,97),runY:p.y};
-  kickTo(p,x,y,'pass',target);if(kind==='loft')kickState(p).loft=5;
+  kickTo(p,x,y,'pass',target);if(kind==='loft')kickState(p).loft=5;else if(jmOn(311)&&kind==='through')kickState(p).passPower=1.2;
  }else if(kind==='shot'){
   const error=(random()-.5)*(4+(100-p.x)*.25);kickTo(p,102,32+error,'shot');
  }else if(kind==='cross'){
@@ -2252,8 +2258,9 @@ function movement(dt){if(matchStopped)return;pruneOffBall();
  // Desde una línea o esquina se regresa a velocidad normal, sin recolocación.
  for(const {p,tx,ty} of moves){advancePlayer(p,tx,ty,dt);if(destinationTraceEnabled){const r=destinationTrace.get(p.id);if(r){r.endX=p.x;r.endY=p.y;r.forwardStep=(p.x-r.x)*direction(p.t);}}}
 }
-function capture(p,why){
+function capture(p,why,rollingContact=null){
  if(matchStopped||p.sentOff)return;
+ const rollInput=jmOn(306)&&rollingContact?rollingContact:null;
  pos292Roll=null;
  for(const q of players)delete q.kickPreparation;
  if(advantage&&(p.t!==advantage.t||offsidePhase&&offsidePhase.candidates.some(c=>players[c.i]===p))){recallAdvantage(p.t!==advantage.t?'recuperación rival':'recepción en fuera de juego');return;}
@@ -2267,7 +2274,8 @@ function capture(p,why){
  const wall=techAction&&techAction.kind==='wall'&&techAction.phase===0&&techAction.target===p?techAction:null;
  const next=wall?(wall.nextTarget||wall.actor):null;
  const firstTouch=wall&&wall.firstTouch&&flight&&flight.target===p&&flight.from===wall.actor&&canFirstTouch(p,flight,(wall.relay||wall.repeat)?next:{x:wall.runX,y:wall.runY},next);
- prepareReception(p,flight);
+ prepareReception(p,flight||rollInput?.incoming);
+ if(jmOn(307))pos307Control(p,rollInput?.speed??pos306Speed(flight));
  const profile=jlTrial(174,()=>jxControlAngle(p,flight,perceivedOpposition(p)));if(profile)p.controlAngle=profile.angle;
  for(const q of players)delete q.keeperReceipt;
  if(isKeeper(p)&&inPenaltyArea(p.t,p.x,p.y)&&flight){
@@ -2293,8 +2301,8 @@ function capture(p,why){
 let pos292Roll=null;
 // 0.293: continuous ground-pass speed, with length as the only available power proxy.
 // Constant rolling deceleration in engine units; not yet calibrated to real turf.
-function pos293Profile(length){
- const end=clamp(2+length*.27,3,11),deceleration=6;
+function pos293Profile(length,power=1){
+ const end=clamp(2+length*.27,3,11)*clamp(power,.7,1.3),deceleration=6;
  const start=Math.sqrt(end*end+2*deceleration*length);
  return {start,end,deceleration,time:(start-end)/deceleration};
 }
@@ -2307,7 +2315,22 @@ function pos293Fraction(f,age){
 function pos293Prepare(f){
  if(!jmOn(293)||f.groundProfile||f.kind!=='pass'||f.loft||f.startHeight||f.endHeight)return;
  const length=Math.hypot(f.tx-f.x,f.ty-f.y);if(length<=.1)return;
- f.groundProfile=pos293Profile(length);f.duration=f.groundProfile.time;
+ f.groundProfile=pos293Profile(length,jmOn(311)?(f.passPower??1):1);f.duration=f.groundProfile.time;
+}
+// Contact speed and elapsed time along the actual ground trajectory.
+function pos306Speed(f){
+ if(!f||f.kind!=='pass'||f.loft||!Number.isFinite(f.duration)||f.duration<=0)return null;
+ return f.groundProfile?Math.max(f.groundProfile.end,f.groundProfile.start-f.groundProfile.deceleration*clamp(f.age,0,f.duration)):Math.hypot(f.tx-f.x,f.ty-f.y)/f.duration;
+}
+function pos309TimeAt(length,fraction){
+ const u=clamp(fraction,0,1);if(!jmOn(293)||length<=.1)return pos293Time(length)*u;
+ const g=pos293Profile(length);return 2*length*u/(g.start+Math.sqrt(Math.max(0,g.start*g.start-2*g.deceleration*length*u)));
+}
+function pos307Control(p,speed){
+ if(!Number.isFinite(speed)||speed<0||isKeeper(p)||!p.controlDuration)return;
+ // Bounded burden of speed, combined with existing angular cost.
+ const extra=clamp((speed-10)*.012,0,.20)*(1+.5*p.controlError/Math.PI);
+ p.controlDuration+=extra;p.controlUntil=elapsed+p.controlDuration;
 }
 function pos292Residual(f){
  const length=Math.hypot(f.tx-f.x,f.ty-f.y);
@@ -2336,7 +2359,7 @@ function pos292Advance(dt){
  bx=hit?hit.x:next.x;by=hit?hit.y:next.y;r.speed=step.speed;
  const vx=bx-old.x,vy=by-old.y,ll=vx*vx+vy*vy||1;
  const touch=activePlayers().filter(p=>p.cool<=0).map(p=>{const u=clamp(((p.x-old.x)*vx+(p.y-old.y)*vy)/ll,0,1);return {p,u,gap:Math.hypot(p.x-old.x-u*vx,p.y-old.y-u*vy)};}).filter(c=>c.gap<(c.p.t===r.source.t?2.2:1.65)).sort((a,b)=>a.u-b.u||a.gap-b.gap)[0];
- if(touch){pos292Roll=null;capture(touch.p,'controla balón en rodadura');return;}
+ if(touch){const contact={speed:Math.max(0,r.speed+6*dt*(1-touch.u)),incoming:{kind:'pass',x:old.x-r.ux*2,y:old.y-r.uy*2,t:r.source.t}};pos292Roll=null;capture(touch.p,'controla balón en rodadura',contact);return;}
  if(hit){pos292Roll=null;adjudicateExit(hit);return;}
  if(r.speed<=.01)pos292Roll=null;
 }
@@ -2723,7 +2746,7 @@ function ftApplyProfile(p){
 function ftStartHybrid(withSupport=false,withRoles=false,withCollective=false,withSpace=false,withPolicy=false,attackMode=0,widthMode=false,jointModes=[]){
  startSituation();enterFreeMode();
  ftHybrid=true;ftSupportExperiment=withSupport===true;ftSupportCount=0;
- ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197)||v===204||v===207||v===219||[222,224,225,235,245,260,261,262,263,264,265,266,267,268,273,274,275,276,277,278,282,283,284,285,286,291,292,293,294,305].includes(v))));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
+ ftRoleMode=withRoles===true;ftCollectiveMode=withCollective===true;ftSpaceMode=withSpace===true;ftPolicyMode=withPolicy===true;ftPolicyReset(true);ftAttackMode=[1,2].includes(attackMode)?attackMode:0;ftAttackReset(true);ftWidthMode=widthMode===true;ftWidthReset();jmModes=new Set(jointModes.filter(v=>Number.isInteger(v)&&((v>=150&&v<=177)||(v>=194&&v<=197)||v===204||v===207||v===219||[222,224,225,235,245,260,261,262,263,264,265,266,267,268,273,274,275,276,277,278,282,283,284,285,286,291,292,293,294,305,306,307,308,310,311].includes(v))));jmReset();ftTemporalReset(true);ftSpaceChoices={opportunities:0,adjustments:0,gain:0};
  ftCollectiveStats={opportunities:0,adjustments:0};
  for(const p of players)ftApplyProfile(p);
  ftPhaseAudit={frames:0,table:[[0,0,0],[0,0,0],[0,0,0]]};
@@ -3174,7 +3197,7 @@ function ftReceiverCandidates(p,mates,view){
   let margin=Infinity;
   for(const rival of view.rivals)for(let k=1;k<=8;k++){
    const u=k/8,ball={x:p.x+(q.x-p.x)*u,y:p.y+(q.y-p.y)*u};
-   margin=Math.min(margin,Math.max(0,d(ball,rival)-rival.radius-1.65)/8.5-time*u);
+   margin=Math.min(margin,Math.max(0,d(ball,rival)-rival.radius-1.65)/8.5-pos309TimeAt(d(p,q),u));
   }
   // Unknown opposition is not evidence of a clear pass.
   if(!Number.isFinite(margin))margin=0;
@@ -3967,9 +3990,9 @@ function mtAttacking(targets,locked,priority,t,ball){
  return targets;
 }
 
-function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219,222,224,225,235,245,260,261,262,263,264,265,266,267,268,273,274,275,276,277,278,282,283,284,285,286,291,292,293,294,305].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
+function jmFresh(){return Object.fromEntries([...Array.from({length:30},(_,i)=>150+i),194,195,196,197,204,207,219,222,224,225,235,245,260,261,262,263,264,265,266,267,268,273,274,275,276,277,278,282,283,284,285,286,291,292,293,294,305,306,307,308,310,311].map(v=>[v,{checks:0,changes:0,rejects:0,errors:0}]));}
 function jmReset(clear=true){jmFlightReset();mtIntentContext=new WeakMap();pos260Scanned=new WeakMap();pos260Incoming=new WeakMap();pos264Wall=null;pos291Scans=new WeakMap();pos291Switch=new WeakMap();pos292Roll=null;if(clear)jmStats=jmFresh();}
-function fmSharedEngine(){return ftHybrid&&(jmModes.size===ftLabPresets.consolidated.length||jmModes.size===ftLabPresets.rolling305.length&&jmModes.has(305))&&ftLabPresets.consolidated.every(v=>jmModes.has(v));}
+function fmSharedEngine(){return ftHybrid&&ftLabPresets.consolidated.every(v=>jmModes.has(v))&&[...jmModes].every(v=>ftLabPresets.consolidated.includes(v)||[305,306,307,308,310,311,174,224].includes(v));}
 function jmOn(v){return ftHybrid&&(!guided||fmSharedEngine())&&!restart&&!matchStopped&&jmModes.has(v);}
 function jmLive(t){return !!owner&&owner.t===t&&!flight&&!techAction;}
 function jmDepth(t,p,b){return (p.x-b.x)*direction(t);}

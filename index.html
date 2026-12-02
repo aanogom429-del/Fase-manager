@@ -1119,7 +1119,7 @@ function pos291Crowded(p,view){
 }
 function pos291Outlet(p,mates,view,side=null){
  const dir=direction(p.t),pressure=perceivedSpace(p,view);
- const safe=mates.filter(m=>m.actual&&!m.actual.sentOff&&m.memoryAge===0&&!isKeeper(m.actual)&&perceives(p,m)&&!perceivedOffside(p,m,view)&&d(p,m)>=5&&d(p,m)<=32&&perceivedLane(p,m,view).risk<=4&&perceivedLane(p,m,view).clearance>=1.8&&perceivedSpace(m,view)>=Math.max(4.5,pressure+.6)&&Math.max(0,m.actual.cool||0)<=d(p,m)/35+.08);
+ const safe=mates.filter(m=>m.actual&&!m.actual.sentOff&&m.memoryAge===0&&!isKeeper(m.actual)&&perceives(p,m)&&!perceivedOffside(p,m,view)&&d(p,m)>=5&&d(p,m)<=32&&perceivedLane(p,m,view).risk<=4&&perceivedLane(p,m,view).clearance>=1.8&&perceivedSpace(m,view)>=(side===null?Math.max(4.5,Math.min(6.5,pressure+.6)):4.8)&&Math.max(0,m.actual.cool||0)<=d(p,m)/35+.08);
  const score=m=>perceivedSpace(m,view)-perceivedLane(p,m,view).risk*1.5-d(p,m)*.09;
  if(side!==null)return safe.filter(m=>(m.y-p.y)*side>=9&&(m.x-p.x)*dir>=-12).sort((a,b)=>(score(b)+Math.abs(b.y-p.y)*.18)-(score(a)+Math.abs(a.y-p.y)*.18)||a.id-b.id)[0]||null;
  return safe.filter(m=>(m.x-p.x)*dir<=2&&((m.x-p.x)*dir<=-3||Math.abs(m.y-32)<Math.abs(p.y-32)-4))

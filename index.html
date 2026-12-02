@@ -1518,12 +1518,12 @@ const possessionSystems={
  '3-5-2':{offsets:[-38,-25,-28,-25,-5,-10,-14,-10,14,14,-5],lanes:[32,16,32,48,8,21,32,43,24,40,56],roles:['keeper','centreBack','centreBack','centreBack','fullback','midfielder','midfielder','midfielder','striker','striker','fullback']}
 };
 const systemPanel=document.createElement('section');systemPanel.className='bar';
-systemPanel.innerHTML='<label>Sistema azul <select id="system-blue"></select></label><label>Sistema rojo <select id="system-red"></select></label><small>Arquitectura con balón: reajuste progresivo, no recolocación instantánea.</small>';
+systemPanel.innerHTML='<label>Sistema <select aria-label="Sistema azul" id="system-blue"></select></label><label>Sistema <select aria-label="Sistema rojo" id="system-red"></select></label><small>Arquitectura con balón: reajuste progresivo, no recolocación instantánea.</small>';
 $('pitch').insertAdjacentElement('beforebegin',systemPanel);
 for(const [t,label] of ['azul','rojo'].entries()){
- systemPanel.insertAdjacentHTML('beforeend',`<label>Defensa ${label} <select id="def-policy-${t}"><option value="auto">Equilibrada</option><option value="recuperar">Buscar recuperación</option><option value="replegar">Priorizar repliegue</option></select></label>`);
+ systemPanel.insertAdjacentHTML('beforeend',`<label>Actitud <select aria-label="Actitud defensiva ${label}" id="def-policy-${t}"><option value="auto">Equilibrada</option><option value="recuperar">Presionar</option><option value="replegar">Replegar</option></select></label>`);
  const el=$('def-policy-'+t);el.onchange=()=>{if(!['auto','recuperar','replegar'].includes(el.value))return;for(const p of players.filter(q=>q.t===t))p.defPolicy=el.value;};
- systemPanel.insertAdjacentHTML('beforeend',`<label>Altura del bloque ${label} <select id="def-height-${t}"><option value="medio">Medio</option><option value="alto">Alto</option><option value="bajo">Bajo</option></select></label>`);
+ systemPanel.insertAdjacentHTML('beforeend',`<label>Bloque <select aria-label="Altura del bloque ${label}" id="def-height-${t}"><option value="medio">Medio</option><option value="alto">Alto</option><option value="bajo">Bajo</option></select></label>`);
  const height=$('def-height-'+t);height.onchange=()=>{if(!['medio','alto','bajo'].includes(height.value))return;for(const p of players.filter(q=>q.t===t))p.defHeight=height.value;};
 }
 for(const [t,id] of ['system-blue','system-red'].entries()){
@@ -4536,8 +4536,14 @@ function pos260Layout(){
  const group=(label,...nodes)=>{const e=make('details','fm-group'),sum=make('summary');sum.textContent=label;e.append(sum,...nodes.filter(Boolean));secondary.append(e);return e;};
  // Move existing nodes, never recreate controls or lose listeners.
  quick.innerHTML='<button id="fm-position" type="button">Simulación libre</button><button id="fm-scene" type="button">Probar situación</button><button id="fm-phase" type="button" aria-pressed="false">Espacios</button><small id="fm-active" role="status">Iniciando…</small>';
- const systems=make('div','fm-systems');
- for(const id of ['system-blue','system-red'])systems.append($(id).closest('label'));
+ const systems=make('div','fm-team-settings');
+ // Collect all connected labels first, then move them as a unit. Retain the
+ // original selects and onchange handlers; do not clone controls or reset tactics.
+ const rows=['blue','red'].map((side,t)=>({t,side,labels:['system-'+side,'def-height-'+t,'def-policy-'+t].map(id=>$(id).closest('label'))}));
+ for(const {t,side,labels} of rows){
+  const row=make('div','fm-team-row fm-team-'+side),name=make('strong','fm-team-name');
+  name.textContent=t?'Rojo':'Azul';row.append(name,...labels);systems.append(row);
+ }
  const compact=make('div','fm-current');compact.append($('control-status'),$('status'));
  const comparisonControls=make('details','fm-help'),comparisonSummary=make('summary');comparisonSummary.textContent='Situaciones y semilla';comparisonControls.append(comparisonSummary);
  const comparisonRow=make('div','fm-systems');
@@ -4563,7 +4569,7 @@ function pos260Layout(){
  const comparison=$('comparison-panel');if(comparison)group('Comparación de decisiones',comparison);
  const saved=main.querySelector('details[aria-labelledby="saved-title"]');
  const recv=$('recv-preview').closest('label');
- group('Configuración táctica',systemPanel,recv);
+ group('Configuración táctica adicional',systemPanel,recv);
  group('Análisis · espacios de fase y trayectorias',phasePanel,destinationPanel,measurementPanel,executionPanel,defensePanel);
  group('Fase Tracking · investigación avanzada y versiones anteriores',ftPanel,referencePanel);
  group('Reglas, guardados y capacidades',rulesPanel,saved,capabilitiesPanel);
@@ -4585,6 +4591,7 @@ function pos260Layout(){
  .fm-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,300px);gap:10px;align-items:start}
  .fm-field,.fm-actions{min-width:0}
  .fm-field #pitch{display:block;width:100%;height:auto;max-height:calc(100dvh - 190px);object-fit:contain;background:#153c2a}
+ .fm-team-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0}.fm-team-row{display:flex;align-items:end;gap:6px;min-width:0;padding:5px 7px;border:1px solid #486171;border-radius:6px;flex-wrap:wrap}.fm-team-name{font-size:12px;align-self:center}.fm-team-blue .fm-team-name{color:#8ac7ff}.fm-team-red .fm-team-name{color:#ffaaaa}.fm-team-row label{display:flex;flex-direction:column;gap:2px;font-size:11px;flex:1;min-width:70px}.fm-team-row select{font-size:12px;padding:4px;min-height:32px;width:100%}.fm-team-row label:last-child{min-width:91px}@media(max-width:750px){.fm-team-settings{grid-template-columns:1fr}.fm-team-row{padding:3px 5px;flex-wrap:nowrap}.fm-team-row label{min-width:0}.fm-team-row label:last-child{min-width:0}} 
  .fm-systems,.fm-quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0}
  .fm-systems label,.fm-quick small{font-size:12px}.fm-systems select,.fm-quick button{font-size:13px;padding:7px;min-height:36px}
  .fm-current #status{font-size:13px;margin:5px 0;min-height:1.4em}.fm-current #control-status{font-size:12px}
@@ -4596,7 +4603,7 @@ function pos260Layout(){
  .fm-help summary,.fm-group summary{cursor:pointer;font-weight:600;font-size:14px}
  .fm-secondary{display:block}.fm-group .decision-panel{margin:8px 0}
  @media(max-width:750px){.fm-stage{display:flex;flex-direction:column}.fm-field,.fm-actions{width:100%}.fm-field #pitch{max-height:none}.fm-actions #decision-panel{max-height:none}.fm-actions .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
- @media(orientation:landscape) and (max-height:600px){.fm-field #pitch{max-height:calc(100dvh - 150px)}.fm-actions #decision-panel{max-height:calc(100dvh - 85px)}}
+ @media(orientation:landscape) and (max-height:600px){.fm-field #pitch{max-height:calc(100dvh - 200px)}.fm-actions #decision-panel{max-height:calc(100dvh - 85px)}}
  `;document.head.append(css);
 }
 // Start the frame loop even if a future optional layout enhancement fails.

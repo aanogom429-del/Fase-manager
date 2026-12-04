@@ -1,4 +1,4 @@
-# Hoja de ruta vigente · consolidación y motor 0.440
+# Hoja de ruta vigente · consolidación y motor 0.450
 
 Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización: `893709c76694619bb84b507a994ae57421a83c42`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
@@ -9,9 +9,21 @@ Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.440 | Candidata activa; continuidad contextual y circulación; 0.430, 0.420, 0.404 y 0.401 como referencias |
+| `lab/experimental.html` | 0.450 | Candidata activa; diagnóstico y continuidad de cadenas de circulación; referencia 0.440 conservada |
 
-El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.440 añade 317–319 al repertorio de 0.430: [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,174,224]. Los conjuntos 0.401, 0.404, 0.420 y 0.430 se conservan en reference401, reference404, reference420 y reference430. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.450 añade 320 al repertorio de 0.440: [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430 y 0.440 se conservan en reference401, reference404, reference420, reference430 y reference440. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.450 · diagnóstico y continuidad de la circulación (bloque 0.441–0.450)
+
+Modo 320, activo solo en simulación libre de la candidata. Se conservan las reglas de percepción, seguridad, golpeo y control previas. No se crea una nueva coordinación espacial de los apoyos ni una regla específica de progresión tras alcanzar el lado débil; quedan pendientes.
+- 0.441–0.443: contadores de lecturas con/sin candidato visible, con/sin pase que supera los filtros, giros solicitados, pases solicitados frente a lanzados. Son lecturas repetidas, no posesiones independientes; no atribuyen la falta de pase a una causa única.
+- 0.444–0.447: conservar objetivo lateral y origen de la secuencia durante un máximo de nueve segundos y cuatro contactos de pase, con enlaces hacia el lado objetivo, sin elegir jugadores ya utilizados; continuar si recibe un compañero aunque no sea el destinatario. Conservar metadatos cuando el balón sigue rodando. Invalidar al terminar, perder balón o interrumpir; no forzar pases ocultos ni ignorar filtros de riesgo. No altera los destinos sin balón.
+- 0.448: reconocer llegada mediante contacto real al lado contrario (avance lateral acumulado >=24 unidades internas y al menos ocho más allá del eje), no por solicitud de pase. Pendiente regla de progresión específica posterior.
+- 0.449–0.450: prueba de tres enlaces espejo usando golpeos y capturas reales con contacto inyectado; contracaso de intercepción; ocho secuencias libres de 15 segundos (dos semillas, ambos equipos, dos motores, situación trap). Resultados: 34 pases, 2 tiros, 13 pérdidas por motor. En candidata: 30 lecturas, 25 sin opción que supera filtros y 5 con opción, 21 solicitudes de escaneo, 5 pases solicitados/lanzados/recibidos; una cadena llegó al lado contrario, dos terminaron por pérdida/intercepción después de contacto y una censurada. La referencia 0.440 carece de estos nuevos contadores; no inferir que registró cero cambios de lado ni superioridad. Queda por comparar con la misma definición aplicada a ambas y comprobar la progresión posterior.
+
+Código comprobado en GitHub: blob `6358ccf85126dc754e320b9144dade0cfd2a3e83`; corrección de metadatos `b4fa06a4f09c45a3f15b9b7cd5ef1107c066ccbc`. Nueva prueba `tests/lab_recycle_450.cjs` (`4def7b363a790881c8be28e78dbb8d4efa94920b`): 42 PASS después de corrección; regresión 0.440: 168 PASS. Las otras suites se han fijado a sus presets históricos y no se han vuelto a ejecutar todas en esta entrega. Una llamada agotó tiempo tras guardar el motor; lectura posterior confirmó la escritura. Pruebas sobre HTML real con DOM mínimo simulado; no partido completo, navegador ni validación empírica.
+
+Siguiente bloque 0.451–0.460: aplicar observador de cadenas idéntico a referencias sin alterar decisiones, separar motivos de rechazo por línea, distancia, presión, incertidumbre, disponibilidad temporal y perfil; introducir propuesta local de apoyo de seguridad/interior sin desplazar equilibrio, validar progresión tras cambio de lado y contrastar más semillas/sistemas. No promover aún.
 
 ## Entrega conjunta 0.431–0.440 · continuidad y salida de presión
 

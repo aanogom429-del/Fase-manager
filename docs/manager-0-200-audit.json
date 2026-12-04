@@ -1,0 +1,388 @@
+{
+  "version": "0.200 internal candidate gate",
+  "engine": "6dfa15776376d000728a351aa8c5f3c320bf4fc1",
+  "publicEngine": "05710c526fe024a9a725a4a9195c5ca7dce6ce36",
+  "method": "Three new seeds, four arms x 60 s, 12 runs/720s. Same 5 Hz finite and observer checks as 0.199, not every tick. All new policies opt-in internal only. Total block 47 runs/2295 s. No held-out actual matches.",
+  "summary": {
+    "global": {
+      "runs": 3,
+      "seconds": 179.9999999999917,
+      "safe": true,
+      "passes": 133,
+      "shots": 3,
+      "turnovers": 19,
+      "progress": 40,
+      "thirdEntries": 7,
+      "boxEntries": 2,
+      "eligible": 563,
+      "box": 10,
+      "zones": {
+        "defensive": {
+          "frames": 98,
+          "widthPoss": 41.51177344808523,
+          "depthPoss": 27.095936943670132,
+          "widthDef": 40.1192994859071,
+          "depthDef": 31.11942116781411,
+          "nearestMate": 9.005197696280122,
+          "nearestRival": 12.304386288199847,
+          "carrierPressure": 9.615098493335886,
+          "supportAngle": 101.3229546612034,
+          "supportDistance": 12.189955431898571
+        },
+        "middle": {
+          "frames": 389,
+          "widthPoss": 44.40035263048752,
+          "depthPoss": 35.972728912589666,
+          "widthDef": 37.99604479855866,
+          "depthDef": 28.610670261935077,
+          "nearestMate": 9.558691949824862,
+          "nearestRival": 12.608060289302463,
+          "carrierPressure": 9.172669214671583,
+          "supportAngle": 77.25246059282613,
+          "supportDistance": 13.989125579954818
+        },
+        "attacking": {
+          "frames": 76,
+          "widthPoss": 46.0695569148088,
+          "depthPoss": 36.23796707467115,
+          "widthDef": 36.51795233007345,
+          "depthDef": 24.85239474803227,
+          "nearestMate": 9.047377749678711,
+          "nearestRival": 12.770139616313381,
+          "carrierPressure": 7.76224144494481,
+          "supportAngle": 69.01847016509947,
+          "supportDistance": 15.428273939888964
+        }
+      },
+      "joint": {
+        "176": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "177": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "194": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "195": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "196": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "197": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        }
+      }
+    },
+    "pressure": {
+      "runs": 3,
+      "seconds": 179.9999999999917,
+      "safe": true,
+      "passes": 147,
+      "shots": 1,
+      "turnovers": 22,
+      "progress": 52,
+      "thirdEntries": 6,
+      "boxEntries": 1,
+      "eligible": 580,
+      "box": 3,
+      "zones": {
+        "defensive": {
+          "frames": 152,
+          "widthPoss": 45.80761495891976,
+          "depthPoss": 28.878209401347142,
+          "widthDef": 37.378423183707184,
+          "depthDef": 27.977586500544447,
+          "nearestMate": 8.908569636096722,
+          "nearestRival": 10.447402329170734,
+          "carrierPressure": 8.233162554536326,
+          "supportAngle": 67.57671767864754,
+          "supportDistance": 9.172023565671553
+        },
+        "middle": {
+          "frames": 358,
+          "widthPoss": 42.41644693007789,
+          "depthPoss": 34.69202300411022,
+          "widthDef": 37.95446293794975,
+          "depthDef": 28.667373156141625,
+          "nearestMate": 9.59132087247779,
+          "nearestRival": 11.89822167545954,
+          "carrierPressure": 8.029628754125719,
+          "supportAngle": 72.92263215874326,
+          "supportDistance": 13.901980737043685
+        },
+        "attacking": {
+          "frames": 70,
+          "widthPoss": 38.852254583840086,
+          "depthPoss": 32.45685841490865,
+          "widthDef": 38.17797773966112,
+          "depthDef": 23.04467811435644,
+          "nearestMate": 8.791454544255872,
+          "nearestRival": 11.061253405170463,
+          "carrierPressure": 6.431225105971606,
+          "supportAngle": 70.74471141360756,
+          "supportDistance": 13.869793888634586
+        }
+      },
+      "joint": {
+        "176": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "177": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "194": {
+          "checks": 9647,
+          "changes": 778,
+          "rejects": 8869,
+          "errors": 0
+        },
+        "195": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "196": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "197": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        }
+      }
+    },
+    "cover": {
+      "runs": 3,
+      "seconds": 179.9999999999917,
+      "safe": true,
+      "passes": 140,
+      "shots": 3,
+      "turnovers": 19,
+      "progress": 48,
+      "thirdEntries": 10,
+      "boxEntries": 1,
+      "eligible": 561,
+      "box": 1,
+      "zones": {
+        "defensive": {
+          "frames": 145,
+          "widthPoss": 44.25462920802939,
+          "depthPoss": 31.29635702048976,
+          "widthDef": 38.40851305494053,
+          "depthDef": 29.184298124723732,
+          "nearestMate": 8.94328109648704,
+          "nearestRival": 11.479755491982312,
+          "carrierPressure": 9.313033991348433,
+          "supportAngle": 80.06551520020686,
+          "supportDistance": 12.32540562622953
+        },
+        "middle": {
+          "frames": 301,
+          "widthPoss": 45.8572371447898,
+          "depthPoss": 36.97343215143099,
+          "widthDef": 38.21264993812311,
+          "depthDef": 28.42875847562748,
+          "nearestMate": 9.904142869619333,
+          "nearestRival": 12.539373026076946,
+          "carrierPressure": 10.254833390102007,
+          "supportAngle": 69.29404460100196,
+          "supportDistance": 14.028860446680824
+        },
+        "attacking": {
+          "frames": 115,
+          "widthPoss": 46.71294479997819,
+          "depthPoss": 36.445738185956245,
+          "widthDef": 36.2347997936832,
+          "depthDef": 25.455685973054287,
+          "nearestMate": 9.120989595023753,
+          "nearestRival": 13.42497206040382,
+          "carrierPressure": 7.380711436365047,
+          "supportAngle": 63.795128719564936,
+          "supportDistance": 16.76768104495146
+        }
+      },
+      "joint": {
+        "176": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "177": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "194": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "195": {
+          "checks": 14909,
+          "changes": 174,
+          "rejects": 14735,
+          "errors": 0
+        },
+        "196": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        },
+        "197": {
+          "checks": 0,
+          "changes": 0,
+          "rejects": 0,
+          "errors": 0
+        }
+      }
+    },
+    "combined": {
+      "runs": 3,
+      "seconds": 179.9999999999917,
+      "safe": true,
+      "passes": 149,
+      "shots": 2,
+      "turnovers": 25,
+      "progress": 50,
+      "thirdEntries": 3,
+      "boxEntries": 1,
+      "eligible": 594,
+      "box": 3,
+      "zones": {
+        "defensive": {
+          "frames": 199,
+          "widthPoss": 43.769489977828066,
+          "depthPoss": 30.58391880705625,
+          "widthDef": 37.405113999974475,
+          "depthDef": 28.6658986316946,
+          "nearestMate": 8.706087873971612,
+          "nearestRival": 9.861783522169594,
+          "carrierPressure": 9.762999986489016,
+          "supportAngle": 68.83998807092948,
+          "supportDistance": 8.929092172801399
+        },
+        "middle": {
+          "frames": 346,
+          "widthPoss": 43.35672160206006,
+          "depthPoss": 35.02332789928824,
+          "widthDef": 38.590021616502995,
+          "depthDef": 29.46628752667506,
+          "nearestMate": 9.606771460882001,
+          "nearestRival": 12.53038337005441,
+          "carrierPressure": 8.17402768461688,
+          "supportAngle": 71.76260363006034,
+          "supportDistance": 14.292474595532488
+        },
+        "attacking": {
+          "frames": 49,
+          "widthPoss": 41.13486404836948,
+          "depthPoss": 29.61461870044481,
+          "widthDef": 39.79641205051083,
+          "depthDef": 26.029015209911172,
+          "nearestMate": 8.828152548024471,
+          "nearestRival": 9.883036088139862,
+          "carrierPressure": 4.522486538373835,
+          "supportAngle": 76.41280594147138,
+          "supportDistance": 14.158648059329833
+        }
+      },
+      "joint": {
+        "176": {
+          "checks": 153,
+          "changes": 0,
+          "rejects": 153,
+          "errors": 0
+        },
+        "177": {
+          "checks": 74,
+          "changes": 0,
+          "rejects": 74,
+          "errors": 0
+        },
+        "194": {
+          "checks": 9741,
+          "changes": 496,
+          "rejects": 9245,
+          "errors": 0
+        },
+        "195": {
+          "checks": 18286,
+          "changes": 566,
+          "rejects": 17720,
+          "errors": 0
+        },
+        "196": {
+          "checks": 19501,
+          "changes": 147,
+          "rejects": 19354,
+          "errors": 0
+        },
+        "197": {
+          "checks": 7157,
+          "changes": 112,
+          "rejects": 7045,
+          "errors": 0
+        }
+      }
+    }
+  },
+  "regression": {
+    "reference": "0.191",
+    "checkpoints": 18,
+    "configs": 3,
+    "recordedSamples": 93,
+    "parity": true,
+    "reset": true,
+    "formationStop": true,
+    "guideReject": true,
+    "scope": "mock DOM; exact gameplay snapshots with recorder on/off and new modes disabled"
+  },
+  "browser": [
+    {
+      "id": 46203045663,
+      "name": "Tracking RC browser smoke",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 109,
+      "jobs_url": "https://api.github.com/repos/aanogom429-del/Fase-manager/actions/runs/46203045663/jobs",
+      "logs_url": "https://api.github.com/repos/aanogom429-del/Fase-manager/actions/runs/46203045663/logs",
+      "workflow_id": 433216999
+    }
+  ],
+  "decision": "Combined initial improvement in shots and total turnovers not replicated. Pressure and marking did not robustly improve geometry and outcome. Do not promote any new intervention to public defaults or update public preview. Keep internal code and tests, default original and prior calibrated/hybrid presets unchanged. Next isolate team-specific defense/attack outcomes and causal decision/application counts, investigate pressure assignment and role/zone stratification; no external calibration from these trials."
+}

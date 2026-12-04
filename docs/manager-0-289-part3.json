@@ -1,0 +1,5494 @@
+[
+  {
+    "seed": 12906,
+    "side": 1,
+    "form": "3-5-2",
+    "scene": "flank",
+    "duration": 30,
+    "mode": "baseline",
+    "seconds": 29.999999999998938,
+    "passes": 11,
+    "shots": 2,
+    "turnovers": 2,
+    "branches": {
+      "cross": 1,
+      "positional_circulation": 6,
+      "positional_progress_carry": 14,
+      "carry": 3,
+      "shot": 1,
+      "recovery_scan": 2,
+      "recovery_pass": 2,
+      "positional_scan": 1
+    },
+    "stats": {
+      "frames": 0,
+      "strikerEligibleFrames": 0,
+      "strikerBox": 0,
+      "strikerCount": 0,
+      "boxOccupants": 0,
+      "farOccupants": 0,
+      "boxEntries": 0,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 1,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 18.424999999999596,
+          "team": 1,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 6,
+            "nearest": 4.512214243390143,
+            "pressure": 12,
+            "zone": 0
+          },
+          "error": 0.284571354372843,
+          "passPressure": 0,
+          "target": null,
+          "recipient": 2,
+          "delay": 3.5166666666664685
+        },
+        {
+          "time": 26.024999999999164,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 10.351315798217913,
+            "pressure": 2.950815273826608,
+            "zone": 3
+          },
+          "error": 0.9019879203176185,
+          "passPressure": 0.8044091769522164,
+          "target": 7,
+          "recipient": 19,
+          "delay": 0
+        }
+      ],
+      "samples": 81,
+      "security": 28,
+      "continuity": 13,
+      "both": 10,
+      "nearestSum": 1004.3024760565761,
+      "nearestN": 77,
+      "losses": {
+        "aerial_pass": 1,
+        "ground_pass": 1
+      }
+    },
+    "transition": {
+      "losses": [
+        {
+          "time": 18.424999999999596,
+          "team": 1,
+          "source": {
+            "time": 14.908333333333127,
+            "team": 1,
+            "from": 11,
+            "role": "keeper",
+            "target": null,
+            "kind": "pass",
+            "origin": [
+              94.5,
+              28.41637322970387
+            ],
+            "aim": [
+              52.5,
+              32
+            ],
+            "risk": 6.798389434735568,
+            "clearance": 1.1128740490899518,
+            "uncertainty": 0,
+            "pressure": 12,
+            "error": 0.284571354372843
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 12.310181339820403,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 25.072461641662017
+          },
+          "after2": {
+            "nearest": 10,
+            "distance": 6.778189404057104,
+            "covers": [
+              9
+            ],
+            "goalSide": 10,
+            "depth": 33.17081238992455
+          },
+          "censored": null
+        },
+        {
+          "time": 26.024999999999164,
+          "team": 0,
+          "source": {
+            "time": 26.024999999999164,
+            "team": 0,
+            "from": 4,
+            "role": "fullback",
+            "target": 7,
+            "kind": "pass",
+            "origin": [
+              59.374919953533556,
+              10.638099236629818
+            ],
+            "aim": [
+              53.15215175058265,
+              41.926527065845825
+            ],
+            "risk": 0.47727272727272085,
+            "clearance": 2.36531464967243,
+            "uncertainty": 0.11931818181818021,
+            "pressure": 2.950815273826608,
+            "error": 0.9019879203176185
+          },
+          "atLoss": {
+            "nearest": 5,
+            "distance": 1.3691357613344854,
+            "covers": [
+              6
+            ],
+            "goalSide": 7,
+            "depth": 24.025191900398013
+          },
+          "after2": {
+            "nearest": 6,
+            "distance": 4.666963335638754,
+            "covers": [
+              5,
+              7,
+              9
+            ],
+            "goalSide": 10,
+            "depth": 26.963932711269806
+          },
+          "censored": null
+        }
+      ],
+      "supportChanges": {
+        "samples": 71,
+        "lostSecurity": 3,
+        "lostContinuity": 5,
+        "gainedSecurity": 4,
+        "gainedContinuity": 1
+      },
+      "arrivalChanges": {
+        "samples": 0,
+        "lossOfOutlet": 0,
+        "addedOutlet": 0
+      },
+      "shots": {
+        "total": 2,
+        "central": 1,
+        "underPressure": 0
+      },
+      "launches": [
+        {
+          "time": 0.14166666666666666,
+          "team": 1,
+          "from": 19,
+          "role": "striker",
+          "target": 20,
+          "kind": "pass",
+          "origin": [
+            24,
+            55
+          ],
+          "aim": [
+            16,
+            34
+          ],
+          "risk": 1.3245223124520726,
+          "clearance": 6.704239694219309,
+          "uncertainty": 0.18181818181818177,
+          "pressure": 10.016765416345462,
+          "error": 0.09109559483297777
+        },
+        {
+          "time": 0.7166666666666666,
+          "team": 1,
+          "from": 20,
+          "role": "striker",
+          "target": null,
+          "kind": "shot",
+          "origin": [
+            16.01256915327367,
+            34.00300601374138
+          ],
+          "aim": [
+            -2,
+            29.451849656207255
+          ],
+          "risk": 7.272486111645918,
+          "clearance": 1.8425385673255539,
+          "uncertainty": 0.29040404040404044,
+          "pressure": 7.977011324348284,
+          "error": null
+        },
+        {
+          "time": 2.2749999999999946,
+          "team": 0,
+          "from": 0,
+          "role": "keeper",
+          "target": 10,
+          "kind": "pass",
+          "origin": [
+            5.5,
+            29.92938761553696
+          ],
+          "aim": [
+            42.7039788306827,
+            11.703159793757512
+          ],
+          "risk": 5.494847561325656,
+          "clearance": 2.2508775613429854,
+          "uncertainty": 0,
+          "pressure": 11.668295193708254,
+          "error": 0.3316485057533577
+        },
+        {
+          "time": 3.6749999999999896,
+          "team": 0,
+          "from": 10,
+          "role": "fullback",
+          "target": 6,
+          "kind": "pass",
+          "origin": [
+            42.59232606661434,
+            11.938195145357312
+          ],
+          "aim": [
+            29.590292686937545,
+            32.4634422671964
+          ],
+          "risk": 1.5467880616877507,
+          "clearance": 5.3284926549809155,
+          "uncertainty": 0,
+          "pressure": 5.3284926549809155,
+          "error": 0.24449212903400097
+        },
+        {
+          "time": 12.433333333333268,
+          "team": 0,
+          "from": 6,
+          "role": "midfielder",
+          "target": null,
+          "kind": "shot",
+          "origin": [
+            83.16778842643063,
+            41.22832029672904
+          ],
+          "aim": [
+            102,
+            26.98712771169526
+          ],
+          "risk": 10.63026837731497,
+          "clearance": 2.533967565384721,
+          "uncertainty": 0.1262626262626244,
+          "pressure": 4.144524895967451,
+          "error": null
+        },
+        {
+          "time": 14.908333333333127,
+          "team": 1,
+          "from": 11,
+          "role": "keeper",
+          "target": null,
+          "kind": "pass",
+          "origin": [
+            94.5,
+            28.41637322970387
+          ],
+          "aim": [
+            52.5,
+            32
+          ],
+          "risk": 6.798389434735568,
+          "clearance": 1.1128740490899518,
+          "uncertainty": 0,
+          "pressure": 12,
+          "error": 0.284571354372843
+        },
+        {
+          "time": 19.416666666666206,
+          "team": 0,
+          "from": 2,
+          "role": "centreBack",
+          "target": 5,
+          "kind": "pass",
+          "origin": [
+            52.30706227084206,
+            32.191330590245194
+          ],
+          "aim": [
+            47.53341943409809,
+            26.586141654357892
+          ],
+          "risk": 0.1729055258466925,
+          "clearance": 6.7139136848970695,
+          "uncertainty": 0.043226381461673125,
+          "pressure": 6.7139136848970695,
+          "error": 0.08408341348405851
+        },
+        {
+          "time": 20.691666666666134,
+          "team": 0,
+          "from": 5,
+          "role": "midfielder",
+          "target": 4,
+          "kind": "pass",
+          "origin": [
+            48.00376213304648,
+            26.498985636135075
+          ],
+          "aim": [
+            45.17101610280177,
+            8.154143648716156
+          ],
+          "risk": 0,
+          "clearance": 4.947761507659892,
+          "uncertainty": 0,
+          "pressure": 4.947761507659892,
+          "error": 0.3565240925267184
+        },
+        {
+          "time": 26.024999999999164,
+          "team": 0,
+          "from": 4,
+          "role": "fullback",
+          "target": 7,
+          "kind": "pass",
+          "origin": [
+            59.374919953533556,
+            10.638099236629818
+          ],
+          "aim": [
+            53.15215175058265,
+            41.926527065845825
+          ],
+          "risk": 0.47727272727272085,
+          "clearance": 2.36531464967243,
+          "uncertainty": 0.11931818181818021,
+          "pressure": 2.950815273826608,
+          "error": 0.9019879203176185
+        },
+        {
+          "time": 26.21666666666582,
+          "team": 1,
+          "from": 19,
+          "role": "striker",
+          "target": 17,
+          "kind": "pass",
+          "origin": [
+            58.005974231222076,
+            10.615288223279654
+          ],
+          "aim": [
+            70.66793556832121,
+            25.93171786571498
+          ],
+          "risk": 1.4545454545454546,
+          "clearance": 1.492111037251678,
+          "uncertainty": 0.36363636363636365,
+          "pressure": 2.0589565204217313,
+          "error": 0.3833412259450996
+        },
+        {
+          "time": 28.833333333332337,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            72.1507322413849,
+            26.28631480647271
+          ],
+          "aim": [
+            81.62235865398148,
+            15.31861729406149
+          ],
+          "risk": 0.10774410774410104,
+          "clearance": 3.116878558941897,
+          "uncertainty": 0.02693602693602526,
+          "pressure": 3.116878558941897,
+          "error": 0.5197411286338719
+        },
+        {
+          "time": 29.383333333332306,
+          "team": 1,
+          "from": 18,
+          "role": "midfielder",
+          "target": 15,
+          "kind": "pass",
+          "origin": [
+            72.84809102085156,
+            26.284157057246457
+          ],
+          "aim": [
+            74.38599428018617,
+            44.7248706556807
+          ],
+          "risk": 2.4704588184241345,
+          "clearance": 3.096080787287973,
+          "uncertainty": 0,
+          "pressure": 3.1280225988199786,
+          "error": 0.09101590212002991
+        },
+        {
+          "time": 29.933333333332275,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 12,
+          "kind": "pass",
+          "origin": [
+            71.37099624185004,
+            26.811033233941554
+          ],
+          "aim": [
+            85.578277122319,
+            43.318316297546325
+          ],
+          "risk": 1.4999999999999147,
+          "clearance": 0.43550544456969065,
+          "uncertainty": 0.3749999999999787,
+          "pressure": 0.43550544456969065,
+          "error": 0.6527044018449639
+        }
+      ],
+      "receipts": [
+        {
+          "launch": 0.14166666666666666,
+          "team": 1,
+          "receiver": 20,
+          "retained": true,
+          "time": 0.7166666666666666,
+          "why": "contacta de cabeza"
+        },
+        {
+          "launch": 2.2749999999999946,
+          "team": 0,
+          "receiver": 10,
+          "retained": true,
+          "time": 3.3916666666666573,
+          "why": "recibe"
+        },
+        {
+          "launch": 3.6749999999999896,
+          "team": 0,
+          "receiver": 6,
+          "retained": true,
+          "time": 4.275000000000002,
+          "why": "recibe"
+        },
+        {
+          "launch": 14.908333333333127,
+          "team": 1,
+          "receiver": 2,
+          "retained": false,
+          "time": 18.424999999999596,
+          "why": "controla"
+        },
+        {
+          "launch": 19.416666666666206,
+          "team": 0,
+          "receiver": 5,
+          "retained": true,
+          "time": 19.57499999999953,
+          "why": "recibe"
+        },
+        {
+          "launch": 20.691666666666134,
+          "team": 0,
+          "receiver": 4,
+          "retained": true,
+          "time": 22.449999999999367,
+          "why": "controla"
+        },
+        {
+          "launch": 26.024999999999164,
+          "team": 0,
+          "receiver": 19,
+          "retained": false,
+          "time": 26.024999999999164,
+          "why": "intercepta"
+        },
+        {
+          "launch": 26.21666666666582,
+          "team": 1,
+          "receiver": 17,
+          "retained": true,
+          "time": 28.424999999999027,
+          "why": "controla"
+        },
+        {
+          "launch": 28.833333333332337,
+          "team": 1,
+          "receiver": 18,
+          "retained": true,
+          "time": 28.833333333332337,
+          "why": "recibe"
+        },
+        {
+          "launch": 29.383333333332306,
+          "team": 1,
+          "receiver": 17,
+          "retained": true,
+          "time": 29.383333333332306,
+          "why": "recibe"
+        },
+        {
+          "launch": 29.933333333332275,
+          "team": 1,
+          "receiver": 18,
+          "retained": true,
+          "time": 29.933333333332275,
+          "why": "recibe"
+        }
+      ]
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "264": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "276": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "277": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "278": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "282": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "283": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "284": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "285": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "286": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12906,
+    "side": 1,
+    "form": "3-5-2",
+    "scene": "flank",
+    "duration": 30,
+    "mode": "refined",
+    "seconds": 29.999999999998938,
+    "passes": 12,
+    "shots": 1,
+    "turnovers": 4,
+    "branches": {
+      "box_low": 1,
+      "carry": 3,
+      "shot": 1,
+      "keeper": 16,
+      "recovery_scan": 6,
+      "fallback_pass": 3,
+      "recovery_pass": 2,
+      "positional_progress_carry": 15,
+      "clearance": 1,
+      "positional_circulation": 4,
+      "wait_support": 2,
+      "remembered_pass": 1
+    },
+    "stats": {
+      "frames": 19,
+      "strikerEligibleFrames": 19,
+      "strikerBox": 14,
+      "strikerCount": 19,
+      "boxOccupants": 19,
+      "farOccupants": 5,
+      "boxEntries": 3,
+      "boxReceipts": 2,
+      "boxShots": 1,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 1.883333333333329,
+          "team": 1,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 27.751616402429303,
+            "pressure": 5.4168870623156975,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 0,
+          "delay": 0.14166666666666616
+        },
+        {
+          "time": 5.325000000000054,
+          "team": 0,
+          "kind": "aerial_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 3.7363068043031724,
+            "pressure": 2.8436487591508826,
+            "zone": 0
+          },
+          "error": 0.6511019170056751,
+          "passPressure": 0.5937644629784453,
+          "target": 8,
+          "recipient": 20,
+          "delay": 0.03333333333333499
+        },
+        {
+          "time": 8.250000000000172,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 3.676763693812114,
+            "pressure": 1.26260094055914,
+            "zone": 5
+          },
+          "error": 0.4195702417690241,
+          "passPressure": 0.81962843706298,
+          "target": 18,
+          "recipient": 6,
+          "delay": 0
+        },
+        {
+          "time": 16.63333333333303,
+          "team": 0,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 7.190013252271335,
+            "pressure": 3.2069904523770423,
+            "zone": 1
+          },
+          "error": 0.4562442465672511,
+          "passPressure": 0.5418585068032797,
+          "target": null,
+          "recipient": 13,
+          "delay": 4.091666666666436
+        }
+      ],
+      "samples": 114,
+      "security": 21,
+      "continuity": 45,
+      "both": 5,
+      "nearestSum": 825.073700646413,
+      "nearestN": 114,
+      "losses": {
+        "shot_recovery": 1,
+        "aerial_pass": 2,
+        "ground_pass": 1
+      }
+    },
+    "transition": {
+      "losses": [
+        {
+          "time": 1.883333333333329,
+          "team": 1,
+          "source": {
+            "time": 1.741666666666663,
+            "team": 1,
+            "from": 20,
+            "role": "striker",
+            "target": null,
+            "kind": "shot",
+            "origin": [
+              14.879949080198784,
+              34.507852198739236
+            ],
+            "aim": [
+              -2,
+              33.69184175315709
+            ],
+            "risk": 14.549196220650693,
+            "clearance": 0.5568321988376688,
+            "uncertainty": 0.4606060606060598,
+            "pressure": 5.4168870623156975,
+            "error": null
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 8.164378062424559,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 33.38408330655197
+          },
+          "after2": {
+            "nearest": 10,
+            "distance": 0.8545533637038791,
+            "covers": [
+              9
+            ],
+            "goalSide": 10,
+            "depth": 31.34054336666799
+          },
+          "censored": null
+        },
+        {
+          "time": 5.325000000000054,
+          "team": 0,
+          "source": {
+            "time": 5.291666666666719,
+            "team": 0,
+            "from": 0,
+            "role": "keeper",
+            "target": 8,
+            "kind": "pass",
+            "origin": [
+              6.3130351842861625,
+              34.608323464236136
+            ],
+            "aim": [
+              41.64132288909382,
+              33.88875202519084
+            ],
+            "risk": 41.675993827763556,
+            "clearance": 0.7286165732777028,
+            "uncertainty": 0,
+            "pressure": 2.8436487591508826,
+            "error": 0.6511019170056751
+          },
+          "atLoss": {
+            "nearest": 3,
+            "distance": 3.2718213197798427,
+            "covers": [],
+            "goalSide": 2,
+            "depth": 33.492356895311765
+          },
+          "after2": {
+            "nearest": 7,
+            "distance": 6.6219432194714845,
+            "covers": [
+              3
+            ],
+            "goalSide": 3,
+            "depth": 34.09893732835102
+          },
+          "censored": null
+        },
+        {
+          "time": 8.250000000000172,
+          "team": 1,
+          "source": {
+            "time": 8.250000000000172,
+            "team": 1,
+            "from": 19,
+            "role": "striker",
+            "target": 18,
+            "kind": "pass",
+            "origin": [
+              10.395225604772252,
+              36.89150180702072
+            ],
+            "aim": [
+              17.0623187692775,
+              19.787157338686516
+            ],
+            "risk": 0.9217171717171726,
+            "clearance": 0.11900565856528608,
+            "uncertainty": 0.23042929292929315,
+            "pressure": 1.26260094055914,
+            "error": 0.4195702417690241
+          },
+          "atLoss": {
+            "nearest": 9,
+            "distance": 1.1978031986565434,
+            "covers": [
+              6,
+              7
+            ],
+            "goalSide": 8,
+            "depth": 23.262590112304885
+          },
+          "after2": {
+            "nearest": 6,
+            "distance": 10.731557701402842,
+            "covers": [
+              5
+            ],
+            "goalSide": 8,
+            "depth": 24.832855312387572
+          },
+          "censored": null
+        },
+        {
+          "time": 16.63333333333303,
+          "team": 0,
+          "source": {
+            "time": 12.541666666666595,
+            "team": 0,
+            "from": 10,
+            "role": "fullback",
+            "target": null,
+            "kind": "pass",
+            "origin": [
+              25.489884915093324,
+              48.501528458963314
+            ],
+            "aim": [
+              71.16062767643704,
+              34.588002217295745
+            ],
+            "risk": 4.88461789697325,
+            "clearance": 3.1865591067812513,
+            "uncertainty": 0.08279220779220298,
+            "pressure": 3.2069904523770423,
+            "error": 0.4562442465672511
+          },
+          "atLoss": {
+            "nearest": 9,
+            "distance": 14.97385612736079,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 39.10372406793377
+          },
+          "after2": {
+            "nearest": 9,
+            "distance": 7.4248259437881305,
+            "covers": [
+              11
+            ],
+            "goalSide": 10,
+            "depth": 47.25499051561412
+          },
+          "censored": null
+        }
+      ],
+      "supportChanges": {
+        "samples": 101,
+        "lostSecurity": 6,
+        "lostContinuity": 4,
+        "gainedSecurity": 5,
+        "gainedContinuity": 2
+      },
+      "arrivalChanges": {
+        "samples": 1,
+        "lossOfOutlet": 0,
+        "addedOutlet": 0
+      },
+      "shots": {
+        "total": 1,
+        "central": 1,
+        "underPressure": 0
+      },
+      "launches": [
+        {
+          "time": 0.14166666666666666,
+          "team": 1,
+          "from": 19,
+          "role": "striker",
+          "target": 20,
+          "kind": "pass",
+          "origin": [
+            24,
+            55
+          ],
+          "aim": [
+            15.984941176470588,
+            34.01129411764706
+          ],
+          "risk": 1.3311453914501452,
+          "clearance": 6.7116795658104325,
+          "uncertainty": 0.18181818181818177,
+          "pressure": 10.016765416345462,
+          "error": 0.0910826021800706
+        },
+        {
+          "time": 1.741666666666663,
+          "team": 1,
+          "from": 20,
+          "role": "striker",
+          "target": null,
+          "kind": "shot",
+          "origin": [
+            14.879949080198784,
+            34.507852198739236
+          ],
+          "aim": [
+            -2,
+            33.69184175315709
+          ],
+          "risk": 14.549196220650693,
+          "clearance": 0.5568321988376688,
+          "uncertainty": 0.4606060606060598,
+          "pressure": 5.4168870623156975,
+          "error": null
+        },
+        {
+          "time": 5.291666666666719,
+          "team": 0,
+          "from": 0,
+          "role": "keeper",
+          "target": 8,
+          "kind": "pass",
+          "origin": [
+            6.3130351842861625,
+            34.608323464236136
+          ],
+          "aim": [
+            41.64132288909382,
+            33.88875202519084
+          ],
+          "risk": 41.675993827763556,
+          "clearance": 0.7286165732777028,
+          "uncertainty": 0,
+          "pressure": 2.8436487591508826,
+          "error": 0.6511019170056751
+        },
+        {
+          "time": 7.191666666666814,
+          "team": 1,
+          "from": 20,
+          "role": "striker",
+          "target": 16,
+          "kind": "pass",
+          "origin": [
+            9.6784862407206,
+            35.38153849212848
+          ],
+          "aim": [
+            18.262348208533645,
+            44.51192077706394
+          ],
+          "risk": 2.025132719879174,
+          "clearance": 2.992892305426264,
+          "uncertainty": 0.057070707070709825,
+          "pressure": 3.6540989096267267,
+          "error": 0.37551040327334617
+        },
+        {
+          "time": 8.250000000000172,
+          "team": 1,
+          "from": 19,
+          "role": "striker",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            10.395225604772252,
+            36.89150180702072
+          ],
+          "aim": [
+            17.0623187692775,
+            19.787157338686516
+          ],
+          "risk": 0.9217171717171726,
+          "clearance": 0.11900565856528608,
+          "uncertainty": 0.23042929292929315,
+          "pressure": 1.26260094055914,
+          "error": 0.4195702417690241
+        },
+        {
+          "time": 8.458333333333494,
+          "team": 0,
+          "from": 6,
+          "role": "midfielder",
+          "target": 10,
+          "kind": "pass",
+          "origin": [
+            10.914080259191921,
+            35.78672740422559
+          ],
+          "aim": [
+            9.457082263002254,
+            51.14977599164168
+          ],
+          "risk": 2.001683501683509,
+          "clearance": 0.5086433542896145,
+          "uncertainty": 0.5004208754208772,
+          "pressure": 0.7877266189052342,
+          "error": 0.5076637962317296
+        },
+        {
+          "time": 12.541666666666595,
+          "team": 0,
+          "from": 10,
+          "role": "fullback",
+          "target": null,
+          "kind": "pass",
+          "origin": [
+            25.489884915093324,
+            48.501528458963314
+          ],
+          "aim": [
+            71.16062767643704,
+            34.588002217295745
+          ],
+          "risk": 4.88461789697325,
+          "clearance": 3.1865591067812513,
+          "uncertainty": 0.08279220779220298,
+          "pressure": 3.2069904523770423,
+          "error": 0.4562442465672511
+        },
+        {
+          "time": 17.641666666666307,
+          "team": 1,
+          "from": 13,
+          "role": "centreBack",
+          "target": 12,
+          "kind": "pass",
+          "origin": [
+            71.35233764777601,
+            34.995334379077704
+          ],
+          "aim": [
+            74.82138305861451,
+            40.89001440956194
+          ],
+          "risk": 0,
+          "clearance": 9,
+          "uncertainty": 0,
+          "pressure": 9.040223058982685,
+          "error": 0.038866479018897566
+        },
+        {
+          "time": 18.81666666666624,
+          "team": 1,
+          "from": 12,
+          "role": "centreBack",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            74.48042231822141,
+            41.7959601528947
+          ],
+          "aim": [
+            72.68607593541519,
+            15.44871468944562
+          ],
+          "risk": 4.383754338860435,
+          "clearance": 3.8954302454609167,
+          "uncertainty": 0,
+          "pressure": 6.063072139720561,
+          "error": 0.3253059652815021
+        },
+        {
+          "time": 20.691666666666134,
+          "team": 1,
+          "from": 13,
+          "role": "centreBack",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            70.56194608355197,
+            34.46633152952359
+          ],
+          "aim": [
+            71.9351311338653,
+            20.999374839859932
+          ],
+          "risk": 0.08021390374331094,
+          "clearance": 7.7163257197325725,
+          "uncertainty": 0.020053475935827736,
+          "pressure": 8.238040954562507,
+          "error": 0.12929142633271115
+        },
+        {
+          "time": 21.124999999999442,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            71.46797836253604,
+            32.058754010696255
+          ],
+          "aim": [
+            70.94830569161589,
+            21.01154119056007
+          ],
+          "risk": 1.4400039035165113,
+          "clearance": 6.006720252418779,
+          "uncertainty": 0.0063131313131310485,
+          "pressure": 6.235589622710281,
+          "error": 0.22537318763689837
+        },
+        {
+          "time": 23.59166666666597,
+          "team": 1,
+          "from": 18,
+          "role": "midfielder",
+          "target": 21,
+          "kind": "pass",
+          "origin": [
+            65.48291569426804,
+            19.644934284342526
+          ],
+          "aim": [
+            73.53957600852563,
+            7.999609110051515
+          ],
+          "risk": 0.619318181818147,
+          "clearance": 4.942846968895918,
+          "uncertainty": 0.15482954545453675,
+          "pressure": 4.942846968895918,
+          "error": 0.07600755415713072
+        },
+        {
+          "time": 25.683333333332516,
+          "team": 1,
+          "from": 21,
+          "role": "fullback",
+          "target": 12,
+          "kind": "pass",
+          "origin": [
+            65.29214044246366,
+            9.060305691879515
+          ],
+          "aim": [
+            80.89766076490167,
+            47.68777219698863
+          ],
+          "risk": 1.2727732237048677,
+          "clearance": 1.8210128569610666,
+          "uncertainty": 0,
+          "pressure": 2.530858112938135,
+          "error": 0.4012689632143454
+        }
+      ],
+      "receipts": [
+        {
+          "launch": 0.14166666666666666,
+          "team": 1,
+          "receiver": 20,
+          "retained": true,
+          "time": 0.7,
+          "why": "recibe"
+        },
+        {
+          "launch": 1.741666666666663,
+          "team": 1,
+          "receiver": 0,
+          "retained": false,
+          "time": 1.883333333333329,
+          "why": "detiene el remate"
+        },
+        {
+          "launch": 5.291666666666719,
+          "team": 0,
+          "receiver": 20,
+          "retained": false,
+          "time": 5.325000000000054,
+          "why": "intercepta"
+        },
+        {
+          "launch": 7.191666666666814,
+          "team": 1,
+          "receiver": 19,
+          "retained": true,
+          "time": 7.208333333333481,
+          "why": "recibe"
+        },
+        {
+          "launch": 8.250000000000172,
+          "team": 1,
+          "receiver": 6,
+          "retained": false,
+          "time": 8.250000000000172,
+          "why": "intercepta"
+        },
+        {
+          "launch": 8.458333333333494,
+          "team": 0,
+          "receiver": 10,
+          "retained": true,
+          "time": 8.850000000000138,
+          "why": "recibe"
+        },
+        {
+          "launch": 12.541666666666595,
+          "team": 0,
+          "receiver": 13,
+          "retained": false,
+          "time": 16.63333333333303,
+          "why": "controla"
+        },
+        {
+          "launch": 17.641666666666307,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 17.7916666666663,
+          "why": "recibe"
+        },
+        {
+          "launch": 18.81666666666624,
+          "team": 1,
+          "receiver": 13,
+          "retained": true,
+          "time": 18.9583333333329,
+          "why": "recibe"
+        },
+        {
+          "launch": 20.691666666666134,
+          "team": 1,
+          "receiver": 17,
+          "retained": true,
+          "time": 20.7083333333328,
+          "why": "recibe"
+        },
+        {
+          "launch": 21.124999999999442,
+          "team": 1,
+          "receiver": 18,
+          "retained": true,
+          "time": 21.391666666666094,
+          "why": "recibe"
+        },
+        {
+          "launch": 23.59166666666597,
+          "team": 1,
+          "receiver": 21,
+          "retained": true,
+          "time": 23.908333333332617,
+          "why": "recibe"
+        },
+        {
+          "launch": 25.683333333332516,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 26.791666666665787,
+          "why": "recibe"
+        }
+      ]
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 9,
+        "changes": 1,
+        "rejects": 8,
+        "errors": 0
+      },
+      "264": {
+        "checks": 8,
+        "changes": 0,
+        "rejects": 8,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 679,
+        "changes": 191,
+        "rejects": 488,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 488,
+        "changes": 488,
+        "rejects": 0,
+        "errors": 0
+      },
+      "276": {
+        "checks": 488,
+        "changes": 141,
+        "rejects": 347,
+        "errors": 0
+      },
+      "277": {
+        "checks": 5,
+        "changes": 0,
+        "rejects": 5,
+        "errors": 0
+      },
+      "278": {
+        "checks": 141,
+        "changes": 141,
+        "rejects": 0,
+        "errors": 0
+      },
+      "282": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "283": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "284": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "285": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "286": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12906,
+    "side": 1,
+    "form": "3-5-2",
+    "scene": "flank",
+    "duration": 30,
+    "mode": "next",
+    "seconds": 29.999999999998938,
+    "passes": 12,
+    "shots": 1,
+    "turnovers": 4,
+    "branches": {
+      "box_low": 1,
+      "carry": 3,
+      "shot": 1,
+      "keeper": 16,
+      "recovery_scan": 6,
+      "fallback_pass": 3,
+      "recovery_pass": 2,
+      "positional_progress_carry": 15,
+      "clearance": 1,
+      "positional_circulation": 4,
+      "wait_support": 2,
+      "remembered_pass": 1
+    },
+    "stats": {
+      "frames": 19,
+      "strikerEligibleFrames": 19,
+      "strikerBox": 14,
+      "strikerCount": 19,
+      "boxOccupants": 19,
+      "farOccupants": 5,
+      "boxEntries": 3,
+      "boxReceipts": 2,
+      "boxShots": 1,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 1.883333333333329,
+          "team": 1,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 27.751616402429303,
+            "pressure": 5.4168870623156975,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 0,
+          "delay": 0.14166666666666616
+        },
+        {
+          "time": 5.325000000000054,
+          "team": 0,
+          "kind": "aerial_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 3.7363068043031724,
+            "pressure": 2.8436487591508826,
+            "zone": 0
+          },
+          "error": 0.6511019170056751,
+          "passPressure": 0.5937644629784453,
+          "target": 8,
+          "recipient": 20,
+          "delay": 0.03333333333333499
+        },
+        {
+          "time": 8.250000000000172,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 3.676763693812114,
+            "pressure": 1.26260094055914,
+            "zone": 5
+          },
+          "error": 0.4195702417690241,
+          "passPressure": 0.81962843706298,
+          "target": 18,
+          "recipient": 6,
+          "delay": 0
+        },
+        {
+          "time": 16.63333333333303,
+          "team": 0,
+          "kind": "aerial_pass",
+          "why": "controla",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 7.190013252271335,
+            "pressure": 3.2069904523770423,
+            "zone": 1
+          },
+          "error": 0.4562442465672511,
+          "passPressure": 0.5418585068032797,
+          "target": null,
+          "recipient": 13,
+          "delay": 4.091666666666436
+        }
+      ],
+      "samples": 114,
+      "security": 21,
+      "continuity": 45,
+      "both": 5,
+      "nearestSum": 825.073700646413,
+      "nearestN": 114,
+      "losses": {
+        "shot_recovery": 1,
+        "aerial_pass": 2,
+        "ground_pass": 1
+      }
+    },
+    "transition": {
+      "losses": [
+        {
+          "time": 1.883333333333329,
+          "team": 1,
+          "source": {
+            "time": 1.741666666666663,
+            "team": 1,
+            "from": 20,
+            "role": "striker",
+            "target": null,
+            "kind": "shot",
+            "origin": [
+              14.879949080198784,
+              34.507852198739236
+            ],
+            "aim": [
+              -2,
+              33.69184175315709
+            ],
+            "risk": 14.549196220650693,
+            "clearance": 0.5568321988376688,
+            "uncertainty": 0.4606060606060598,
+            "pressure": 5.4168870623156975,
+            "error": null
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 8.164378062424559,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 33.38408330655197
+          },
+          "after2": {
+            "nearest": 10,
+            "distance": 0.8545533637038791,
+            "covers": [
+              9
+            ],
+            "goalSide": 10,
+            "depth": 31.34054336666799
+          },
+          "censored": null
+        },
+        {
+          "time": 5.325000000000054,
+          "team": 0,
+          "source": {
+            "time": 5.291666666666719,
+            "team": 0,
+            "from": 0,
+            "role": "keeper",
+            "target": 8,
+            "kind": "pass",
+            "origin": [
+              6.3130351842861625,
+              34.608323464236136
+            ],
+            "aim": [
+              41.64132288909382,
+              33.88875202519084
+            ],
+            "risk": 41.675993827763556,
+            "clearance": 0.7286165732777028,
+            "uncertainty": 0,
+            "pressure": 2.8436487591508826,
+            "error": 0.6511019170056751
+          },
+          "atLoss": {
+            "nearest": 3,
+            "distance": 3.2718213197798427,
+            "covers": [],
+            "goalSide": 2,
+            "depth": 33.492356895311765
+          },
+          "after2": {
+            "nearest": 7,
+            "distance": 6.6219432194714845,
+            "covers": [
+              3
+            ],
+            "goalSide": 3,
+            "depth": 34.09893732835102
+          },
+          "censored": null
+        },
+        {
+          "time": 8.250000000000172,
+          "team": 1,
+          "source": {
+            "time": 8.250000000000172,
+            "team": 1,
+            "from": 19,
+            "role": "striker",
+            "target": 18,
+            "kind": "pass",
+            "origin": [
+              10.395225604772252,
+              36.89150180702072
+            ],
+            "aim": [
+              17.0623187692775,
+              19.787157338686516
+            ],
+            "risk": 0.9217171717171726,
+            "clearance": 0.11900565856528608,
+            "uncertainty": 0.23042929292929315,
+            "pressure": 1.26260094055914,
+            "error": 0.4195702417690241
+          },
+          "atLoss": {
+            "nearest": 9,
+            "distance": 1.1978031986565434,
+            "covers": [
+              6,
+              7
+            ],
+            "goalSide": 8,
+            "depth": 23.262590112304885
+          },
+          "after2": {
+            "nearest": 6,
+            "distance": 10.731557701402842,
+            "covers": [
+              5
+            ],
+            "goalSide": 8,
+            "depth": 24.832855312387572
+          },
+          "censored": null
+        },
+        {
+          "time": 16.63333333333303,
+          "team": 0,
+          "source": {
+            "time": 12.541666666666595,
+            "team": 0,
+            "from": 10,
+            "role": "fullback",
+            "target": null,
+            "kind": "pass",
+            "origin": [
+              25.489884915093324,
+              48.501528458963314
+            ],
+            "aim": [
+              71.16062767643704,
+              34.588002217295745
+            ],
+            "risk": 4.88461789697325,
+            "clearance": 3.1865591067812513,
+            "uncertainty": 0.08279220779220298,
+            "pressure": 3.2069904523770423,
+            "error": 0.4562442465672511
+          },
+          "atLoss": {
+            "nearest": 9,
+            "distance": 14.97385612736079,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 39.10372406793377
+          },
+          "after2": {
+            "nearest": 9,
+            "distance": 7.4248259437881305,
+            "covers": [
+              11
+            ],
+            "goalSide": 10,
+            "depth": 47.25499051561412
+          },
+          "censored": null
+        }
+      ],
+      "supportChanges": {
+        "samples": 101,
+        "lostSecurity": 6,
+        "lostContinuity": 4,
+        "gainedSecurity": 5,
+        "gainedContinuity": 2
+      },
+      "arrivalChanges": {
+        "samples": 1,
+        "lossOfOutlet": 0,
+        "addedOutlet": 0
+      },
+      "shots": {
+        "total": 1,
+        "central": 1,
+        "underPressure": 0
+      },
+      "launches": [
+        {
+          "time": 0.14166666666666666,
+          "team": 1,
+          "from": 19,
+          "role": "striker",
+          "target": 20,
+          "kind": "pass",
+          "origin": [
+            24,
+            55
+          ],
+          "aim": [
+            15.984941176470588,
+            34.01129411764706
+          ],
+          "risk": 1.3311453914501452,
+          "clearance": 6.7116795658104325,
+          "uncertainty": 0.18181818181818177,
+          "pressure": 10.016765416345462,
+          "error": 0.0910826021800706
+        },
+        {
+          "time": 1.741666666666663,
+          "team": 1,
+          "from": 20,
+          "role": "striker",
+          "target": null,
+          "kind": "shot",
+          "origin": [
+            14.879949080198784,
+            34.507852198739236
+          ],
+          "aim": [
+            -2,
+            33.69184175315709
+          ],
+          "risk": 14.549196220650693,
+          "clearance": 0.5568321988376688,
+          "uncertainty": 0.4606060606060598,
+          "pressure": 5.4168870623156975,
+          "error": null
+        },
+        {
+          "time": 5.291666666666719,
+          "team": 0,
+          "from": 0,
+          "role": "keeper",
+          "target": 8,
+          "kind": "pass",
+          "origin": [
+            6.3130351842861625,
+            34.608323464236136
+          ],
+          "aim": [
+            41.64132288909382,
+            33.88875202519084
+          ],
+          "risk": 41.675993827763556,
+          "clearance": 0.7286165732777028,
+          "uncertainty": 0,
+          "pressure": 2.8436487591508826,
+          "error": 0.6511019170056751
+        },
+        {
+          "time": 7.191666666666814,
+          "team": 1,
+          "from": 20,
+          "role": "striker",
+          "target": 16,
+          "kind": "pass",
+          "origin": [
+            9.6784862407206,
+            35.38153849212848
+          ],
+          "aim": [
+            18.262348208533645,
+            44.51192077706394
+          ],
+          "risk": 2.025132719879174,
+          "clearance": 2.992892305426264,
+          "uncertainty": 0.057070707070709825,
+          "pressure": 3.6540989096267267,
+          "error": 0.37551040327334617
+        },
+        {
+          "time": 8.250000000000172,
+          "team": 1,
+          "from": 19,
+          "role": "striker",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            10.395225604772252,
+            36.89150180702072
+          ],
+          "aim": [
+            17.0623187692775,
+            19.787157338686516
+          ],
+          "risk": 0.9217171717171726,
+          "clearance": 0.11900565856528608,
+          "uncertainty": 0.23042929292929315,
+          "pressure": 1.26260094055914,
+          "error": 0.4195702417690241
+        },
+        {
+          "time": 8.458333333333494,
+          "team": 0,
+          "from": 6,
+          "role": "midfielder",
+          "target": 10,
+          "kind": "pass",
+          "origin": [
+            10.914080259191921,
+            35.78672740422559
+          ],
+          "aim": [
+            9.457082263002254,
+            51.14977599164168
+          ],
+          "risk": 2.001683501683509,
+          "clearance": 0.5086433542896145,
+          "uncertainty": 0.5004208754208772,
+          "pressure": 0.7877266189052342,
+          "error": 0.5076637962317296
+        },
+        {
+          "time": 12.541666666666595,
+          "team": 0,
+          "from": 10,
+          "role": "fullback",
+          "target": null,
+          "kind": "pass",
+          "origin": [
+            25.489884915093324,
+            48.501528458963314
+          ],
+          "aim": [
+            71.16062767643704,
+            34.588002217295745
+          ],
+          "risk": 4.88461789697325,
+          "clearance": 3.1865591067812513,
+          "uncertainty": 0.08279220779220298,
+          "pressure": 3.2069904523770423,
+          "error": 0.4562442465672511
+        },
+        {
+          "time": 17.641666666666307,
+          "team": 1,
+          "from": 13,
+          "role": "centreBack",
+          "target": 12,
+          "kind": "pass",
+          "origin": [
+            71.35233764777601,
+            34.995334379077704
+          ],
+          "aim": [
+            74.82138305861451,
+            40.89001440956194
+          ],
+          "risk": 0,
+          "clearance": 9,
+          "uncertainty": 0,
+          "pressure": 9.040223058982685,
+          "error": 0.038866479018897566
+        },
+        {
+          "time": 18.81666666666624,
+          "team": 1,
+          "from": 12,
+          "role": "centreBack",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            74.48042231822141,
+            41.7959601528947
+          ],
+          "aim": [
+            72.68607593541519,
+            15.44871468944562
+          ],
+          "risk": 4.383754338860435,
+          "clearance": 3.8954302454609167,
+          "uncertainty": 0,
+          "pressure": 6.063072139720561,
+          "error": 0.3253059652815021
+        },
+        {
+          "time": 20.691666666666134,
+          "team": 1,
+          "from": 13,
+          "role": "centreBack",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            70.56194608355197,
+            34.46633152952359
+          ],
+          "aim": [
+            71.9351311338653,
+            20.999374839859932
+          ],
+          "risk": 0.08021390374331094,
+          "clearance": 7.7163257197325725,
+          "uncertainty": 0.020053475935827736,
+          "pressure": 8.238040954562507,
+          "error": 0.12929142633271115
+        },
+        {
+          "time": 21.124999999999442,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            71.46797836253604,
+            32.058754010696255
+          ],
+          "aim": [
+            70.94830569161589,
+            21.01154119056007
+          ],
+          "risk": 1.4400039035165113,
+          "clearance": 6.006720252418779,
+          "uncertainty": 0.0063131313131310485,
+          "pressure": 6.235589622710281,
+          "error": 0.22537318763689837
+        },
+        {
+          "time": 23.59166666666597,
+          "team": 1,
+          "from": 18,
+          "role": "midfielder",
+          "target": 21,
+          "kind": "pass",
+          "origin": [
+            65.48291569426804,
+            19.644934284342526
+          ],
+          "aim": [
+            73.53957600852563,
+            7.999609110051515
+          ],
+          "risk": 0.619318181818147,
+          "clearance": 4.942846968895918,
+          "uncertainty": 0.15482954545453675,
+          "pressure": 4.942846968895918,
+          "error": 0.07600755415713072
+        },
+        {
+          "time": 25.683333333332516,
+          "team": 1,
+          "from": 21,
+          "role": "fullback",
+          "target": 12,
+          "kind": "pass",
+          "origin": [
+            65.29214044246366,
+            9.060305691879515
+          ],
+          "aim": [
+            80.89766076490167,
+            47.68777219698863
+          ],
+          "risk": 1.2727732237048677,
+          "clearance": 1.8210128569610666,
+          "uncertainty": 0,
+          "pressure": 2.530858112938135,
+          "error": 0.4012689632143454
+        }
+      ],
+      "receipts": [
+        {
+          "launch": 0.14166666666666666,
+          "team": 1,
+          "receiver": 20,
+          "retained": true,
+          "time": 0.7,
+          "why": "recibe"
+        },
+        {
+          "launch": 1.741666666666663,
+          "team": 1,
+          "receiver": 0,
+          "retained": false,
+          "time": 1.883333333333329,
+          "why": "detiene el remate"
+        },
+        {
+          "launch": 5.291666666666719,
+          "team": 0,
+          "receiver": 20,
+          "retained": false,
+          "time": 5.325000000000054,
+          "why": "intercepta"
+        },
+        {
+          "launch": 7.191666666666814,
+          "team": 1,
+          "receiver": 19,
+          "retained": true,
+          "time": 7.208333333333481,
+          "why": "recibe"
+        },
+        {
+          "launch": 8.250000000000172,
+          "team": 1,
+          "receiver": 6,
+          "retained": false,
+          "time": 8.250000000000172,
+          "why": "intercepta"
+        },
+        {
+          "launch": 8.458333333333494,
+          "team": 0,
+          "receiver": 10,
+          "retained": true,
+          "time": 8.850000000000138,
+          "why": "recibe"
+        },
+        {
+          "launch": 12.541666666666595,
+          "team": 0,
+          "receiver": 13,
+          "retained": false,
+          "time": 16.63333333333303,
+          "why": "controla"
+        },
+        {
+          "launch": 17.641666666666307,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 17.7916666666663,
+          "why": "recibe"
+        },
+        {
+          "launch": 18.81666666666624,
+          "team": 1,
+          "receiver": 13,
+          "retained": true,
+          "time": 18.9583333333329,
+          "why": "recibe"
+        },
+        {
+          "launch": 20.691666666666134,
+          "team": 1,
+          "receiver": 17,
+          "retained": true,
+          "time": 20.7083333333328,
+          "why": "recibe"
+        },
+        {
+          "launch": 21.124999999999442,
+          "team": 1,
+          "receiver": 18,
+          "retained": true,
+          "time": 21.391666666666094,
+          "why": "recibe"
+        },
+        {
+          "launch": 23.59166666666597,
+          "team": 1,
+          "receiver": 21,
+          "retained": true,
+          "time": 23.908333333332617,
+          "why": "recibe"
+        },
+        {
+          "launch": 25.683333333332516,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 26.791666666665787,
+          "why": "recibe"
+        }
+      ]
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 9,
+        "changes": 1,
+        "rejects": 8,
+        "errors": 0
+      },
+      "264": {
+        "checks": 8,
+        "changes": 0,
+        "rejects": 8,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 679,
+        "changes": 191,
+        "rejects": 488,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 488,
+        "changes": 488,
+        "rejects": 0,
+        "errors": 0
+      },
+      "276": {
+        "checks": 488,
+        "changes": 141,
+        "rejects": 347,
+        "errors": 0
+      },
+      "277": {
+        "checks": 5,
+        "changes": 0,
+        "rejects": 5,
+        "errors": 0
+      },
+      "278": {
+        "checks": 141,
+        "changes": 141,
+        "rejects": 0,
+        "errors": 0
+      },
+      "282": {
+        "checks": 1,
+        "changes": 1,
+        "rejects": 0,
+        "errors": 0
+      },
+      "283": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "284": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "285": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "286": {
+        "checks": 5,
+        "changes": 0,
+        "rejects": 5,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12907,
+    "side": 0,
+    "form": "4-3-3",
+    "scene": "flank",
+    "duration": 30,
+    "mode": "baseline",
+    "seconds": 29.999999999998938,
+    "passes": 18,
+    "shots": 1,
+    "turnovers": 8,
+    "branches": {
+      "cross": 1,
+      "keeper": 4,
+      "useful_forward": 1,
+      "positional_progress_carry": 18,
+      "useful_conserve": 3,
+      "carry": 5,
+      "positional_circulation": 3,
+      "recovery_pass": 7,
+      "recovery_scan": 2,
+      "positional_scan": 1,
+      "scan": 1,
+      "fallback_pass": 2,
+      "wait_support": 1
+    },
+    "stats": {
+      "frames": 8,
+      "strikerEligibleFrames": 2,
+      "strikerBox": 0,
+      "strikerCount": 2,
+      "boxOccupants": 0,
+      "farOccupants": 0,
+      "boxEntries": 0,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 1,
+      "airCentres": 1,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 0.9333333333333325,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 22.115218291308313,
+            "pressure": 7.971113961977043,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.2166666666666659
+        },
+        {
+          "time": 5.558333333333399,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 1,
+            "continuity": 1,
+            "nearest": 10.972472912163232,
+            "pressure": 1.3765451161179458,
+            "zone": 1
+          },
+          "error": 0.3759990754259944,
+          "passPressure": 0.8030284457173995,
+          "target": 14,
+          "recipient": 7,
+          "delay": 0
+        },
+        {
+          "time": 6.266666666666768,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 2,
+            "continuity": 0,
+            "nearest": 1.533876655403062,
+            "pressure": 0.02012510344276086,
+            "zone": 4
+          },
+          "error": 0.5276320644209318,
+          "passPressure": 0.9441253589878676,
+          "target": 10,
+          "recipient": 17,
+          "delay": 0
+        },
+        {
+          "time": 6.991666666666804,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 3,
+            "continuity": 0,
+            "nearest": 7.096386237641682,
+            "pressure": 0.5784749351691709,
+            "zone": 1
+          },
+          "error": 0.33810475140928864,
+          "passPressure": 0.9154554039181941,
+          "target": 14,
+          "recipient": 9,
+          "delay": 0
+        },
+        {
+          "time": 7.6333333333335025,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 2,
+            "continuity": 0,
+            "nearest": 4.779043702934561,
+            "pressure": 1.274651965447557,
+            "zone": 4
+          },
+          "error": 0.6060040088230915,
+          "passPressure": 0.8151670192215784,
+          "target": 3,
+          "recipient": 17,
+          "delay": 0
+        },
+        {
+          "time": 20.849999999999458,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 16.32593354385634,
+            "pressure": 2.662959002717478,
+            "zone": 3
+          },
+          "error": 0.2549046569770171,
+          "passPressure": 0.618852373489165,
+          "target": 16,
+          "recipient": 7,
+          "delay": 0.04999999999999716
+        },
+        {
+          "time": 23.224999999999323,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "controla",
+          "context": {
+            "security": 2,
+            "continuity": 0,
+            "nearest": 5.579824959215933,
+            "pressure": 3.079222425756214,
+            "zone": 2
+          },
+          "error": 0.34884982226083927,
+          "passPressure": 0.560798697418488,
+          "target": 9,
+          "recipient": 13,
+          "delay": 1.8333333333332291
+        },
+        {
+          "time": 26.933333333332445,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 6,
+            "continuity": 0,
+            "nearest": 7.378555248480135,
+            "pressure": 1.0520876064999294,
+            "zone": 3
+          },
+          "error": 0.48716686398424136,
+          "passPressure": 0.8478805327265726,
+          "target": 14,
+          "recipient": 7,
+          "delay": 0
+        }
+      ],
+      "samples": 122,
+      "security": 47,
+      "continuity": 26,
+      "both": 3,
+      "nearestSum": 1134.799911663801,
+      "nearestN": 117,
+      "losses": {
+        "shot_recovery": 1,
+        "ground_pass": 7
+      }
+    },
+    "transition": {
+      "losses": [
+        {
+          "time": 0.9333333333333325,
+          "team": 0,
+          "source": {
+            "time": 0.7166666666666666,
+            "team": 0,
+            "from": 9,
+            "role": "striker",
+            "target": null,
+            "kind": "shot",
+            "origin": [
+              84,
+              30
+            ],
+            "aim": [
+              102,
+              29.142020509857684
+            ],
+            "risk": 8.8787706004594,
+            "clearance": 1.6392695744236676,
+            "uncertainty": 0.4313131313131313,
+            "pressure": 7.971113961977043,
+            "error": null
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 11.48656258280159,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 36.4383712131915
+          },
+          "after2": {
+            "nearest": 8,
+            "distance": 5.153118777683759,
+            "covers": [],
+            "goalSide": 7,
+            "depth": 29.736628031514535
+          },
+          "censored": null
+        },
+        {
+          "time": 5.558333333333399,
+          "team": 1,
+          "source": {
+            "time": 5.558333333333399,
+            "team": 1,
+            "from": 17,
+            "role": "midfielder",
+            "target": 14,
+            "kind": "pass",
+            "origin": [
+              79.64009943844793,
+              34.390102395436905
+            ],
+            "aim": [
+              91.00080174272088,
+              24.041581658159846
+            ],
+            "risk": 9.509274425783913,
+            "clearance": 0.5853526731590756,
+            "uncertainty": 0.04040404040404233,
+            "pressure": 1.3765451161179458,
+            "error": 0.3759990754259944
+          },
+          "atLoss": {
+            "nearest": 7,
+            "distance": 1.3788008799782032,
+            "covers": [
+              2,
+              6,
+              8
+            ],
+            "goalSide": 7,
+            "depth": 28.681231267379637
+          },
+          "after2": null,
+          "censored": "new turnover"
+        },
+        {
+          "time": 6.266666666666768,
+          "team": 0,
+          "source": {
+            "time": 6.266666666666768,
+            "team": 0,
+            "from": 9,
+            "role": "striker",
+            "target": 10,
+            "kind": "pass",
+            "origin": [
+              78.20675982933157,
+              33.5516401713578
+            ],
+            "aim": [
+              76.51822041439853,
+              46.70049414289639
+            ],
+            "risk": 1.0282828282828431,
+            "clearance": 0,
+            "uncertainty": 0.2570707070707108,
+            "pressure": 0.02012510344276086,
+            "error": 0.5276320644209318
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 0.3914796130977796,
+            "covers": [
+              6
+            ],
+            "goalSide": 10,
+            "depth": 23.030258384242842
+          },
+          "after2": null,
+          "censored": "new turnover"
+        },
+        {
+          "time": 6.991666666666804,
+          "team": 1,
+          "source": {
+            "time": 6.991666666666804,
+            "team": 1,
+            "from": 17,
+            "role": "midfielder",
+            "target": 14,
+            "kind": "pass",
+            "origin": [
+              78.59813517394183,
+              33.53807836258279
+            ],
+            "aim": [
+              92.45603255604257,
+              25.112615772408784
+            ],
+            "risk": 0.13804713804714464,
+            "clearance": 0.5784749351691709,
+            "uncertainty": 0.03451178451178616,
+            "pressure": 0.5784749351691709,
+            "error": 0.33810475140928864
+          },
+          "atLoss": {
+            "nearest": 7,
+            "distance": 0.5918121725726408,
+            "covers": [
+              6
+            ],
+            "goalSide": 7,
+            "depth": 28.294932147886882
+          },
+          "after2": null,
+          "censored": "new turnover"
+        },
+        {
+          "time": 7.6333333333335025,
+          "team": 0,
+          "source": {
+            "time": 7.6333333333335025,
+            "team": 0,
+            "from": 9,
+            "role": "striker",
+            "target": 3,
+            "kind": "pass",
+            "origin": [
+              78.10042995101381,
+              33.21787349273331
+            ],
+            "aim": [
+              60.2628790797746,
+              38.78288410958635
+            ],
+            "risk": 0.4949494949495201,
+            "clearance": 1.274651965447557,
+            "uncertainty": 0.12373737373738003,
+            "pressure": 1.274651965447557,
+            "error": 0.6060040088230915
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 1.293830865448951,
+            "covers": [
+              6,
+              8
+            ],
+            "goalSide": 10,
+            "depth": 22.235970363536666
+          },
+          "after2": {
+            "nearest": 10,
+            "distance": 17.355365282679095,
+            "covers": [
+              6
+            ],
+            "goalSide": 10,
+            "depth": 21.41931800574821
+          },
+          "censored": null
+        },
+        {
+          "time": 20.849999999999458,
+          "team": 1,
+          "source": {
+            "time": 20.79999999999946,
+            "team": 1,
+            "from": 13,
+            "role": "centreBack",
+            "target": 16,
+            "kind": "pass",
+            "origin": [
+              48.32363801859763,
+              48.1824450324726
+            ],
+            "aim": [
+              83.44716547182492,
+              29.903229817380435
+            ],
+            "risk": 0.1550802139037346,
+            "clearance": 1.5289090766965447,
+            "uncertainty": 0.03877005347593365,
+            "pressure": 2.662959002717478,
+            "error": 0.2549046569770171
+          },
+          "atLoss": {
+            "nearest": 3,
+            "distance": 2.8089322079192285,
+            "covers": [],
+            "goalSide": 9,
+            "depth": 32.92873696264913
+          },
+          "after2": {
+            "nearest": 3,
+            "distance": 3.8250599768614766,
+            "covers": [
+              2
+            ],
+            "goalSide": 10,
+            "depth": 27.479997745703017
+          },
+          "censored": null
+        },
+        {
+          "time": 23.224999999999323,
+          "team": 0,
+          "source": {
+            "time": 21.391666666666094,
+            "team": 0,
+            "from": 7,
+            "role": "midfielder",
+            "target": 9,
+            "kind": "pass",
+            "origin": [
+              49.55346532529872,
+              45.743116999161366
+            ],
+            "aim": [
+              45.0852029261906,
+              41.54224885441495
+            ],
+            "risk": 2.3598484848484746,
+            "clearance": 3.079222425756214,
+            "uncertainty": 0.5899621212121187,
+            "pressure": 3.079222425756214,
+            "error": 0.34884982226083927
+          },
+          "atLoss": {
+            "nearest": 8,
+            "distance": 3.3519765150539493,
+            "covers": [
+              4,
+              10,
+              11
+            ],
+            "goalSide": 9,
+            "depth": 15.91341233083488
+          },
+          "after2": {
+            "nearest": 6,
+            "distance": 8.265986785416,
+            "covers": [
+              2,
+              3,
+              7
+            ],
+            "goalSide": 10,
+            "depth": 18.384155471584066
+          },
+          "censored": null
+        },
+        {
+          "time": 26.933333333332445,
+          "team": 1,
+          "source": {
+            "time": 26.933333333332445,
+            "team": 1,
+            "from": 20,
+            "role": "striker",
+            "target": 14,
+            "kind": "pass",
+            "origin": [
+              44.070143656628574,
+              24.40033748144202
+            ],
+            "aim": [
+              61.98629037418082,
+              23.673141933885958
+            ],
+            "risk": 0.24848484848483432,
+            "clearance": 1.0520876064999294,
+            "uncertainty": 0.06212121212120858,
+            "pressure": 1.0520876064999294,
+            "error": 0.48716686398424136
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 1.0648362709139922,
+            "covers": [
+              7,
+              11
+            ],
+            "goalSide": 10,
+            "depth": 24.39317642691637
+          },
+          "after2": {
+            "nearest": 10,
+            "distance": 7.079018293621059,
+            "covers": [
+              11
+            ],
+            "goalSide": 10,
+            "depth": 20.41634202760377
+          },
+          "censored": null
+        }
+      ],
+      "supportChanges": {
+        "samples": 104,
+        "lostSecurity": 5,
+        "lostContinuity": 4,
+        "gainedSecurity": 6,
+        "gainedContinuity": 1
+      },
+      "arrivalChanges": {
+        "samples": 0,
+        "lossOfOutlet": 0,
+        "addedOutlet": 0
+      },
+      "shots": {
+        "total": 1,
+        "central": 1,
+        "underPressure": 0
+      },
+      "launches": [
+        {
+          "time": 0.14166666666666666,
+          "team": 0,
+          "from": 8,
+          "role": "winger",
+          "target": 9,
+          "kind": "pass",
+          "origin": [
+            76,
+            9
+          ],
+          "aim": [
+            84,
+            30
+          ],
+          "risk": 1.3235429621320587,
+          "clearance": 6.704994421511367,
+          "uncertainty": 0.18181818181818177,
+          "pressure": 10.016765416345462,
+          "error": 0.06238215514719085
+        },
+        {
+          "time": 0.7166666666666666,
+          "team": 0,
+          "from": 9,
+          "role": "striker",
+          "target": null,
+          "kind": "shot",
+          "origin": [
+            84,
+            30
+          ],
+          "aim": [
+            102,
+            29.142020509857684
+          ],
+          "risk": 8.8787706004594,
+          "clearance": 1.6392695744236676,
+          "uncertainty": 0.4313131313131313,
+          "pressure": 7.971113961977043,
+          "error": null
+        },
+        {
+          "time": 1.7583333333333295,
+          "team": 1,
+          "from": 11,
+          "role": "keeper",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            95.09412287947944,
+            29.740308326543193
+          ],
+          "aim": [
+            77.1213519364593,
+            44.427480304183156
+          ],
+          "risk": 0.7357221823839171,
+          "clearance": 6.454860138213841,
+          "uncertainty": 0,
+          "pressure": 9.508337311516305,
+          "error": 0.19569909264816493
+        },
+        {
+          "time": 2.2249999999999948,
+          "team": 1,
+          "from": 14,
+          "role": "centreBack",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            91.17786432080356,
+            33.22477148086843
+          ],
+          "aim": [
+            78.28251511811872,
+            43.91233308279828
+          ],
+          "risk": 0,
+          "clearance": 5.630720919974874,
+          "uncertainty": 0,
+          "pressure": 5.635076410943966,
+          "error": 0.24653460271168504
+        },
+        {
+          "time": 3.491666666666657,
+          "team": 1,
+          "from": 18,
+          "role": "midfielder",
+          "target": 16,
+          "kind": "pass",
+          "origin": [
+            81.20862187967597,
+            41.512283506482945
+          ],
+          "aim": [
+            83.28224282745379,
+            22.963482091060285
+          ],
+          "risk": 0.10037878787878762,
+          "clearance": 3.3632070871425466,
+          "uncertainty": 0.025094696969696906,
+          "pressure": 3.3632070871425466,
+          "error": 0.13860623465743957
+        },
+        {
+          "time": 5.558333333333399,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            79.64009943844793,
+            34.390102395436905
+          ],
+          "aim": [
+            91.00080174272088,
+            24.041581658159846
+          ],
+          "risk": 9.509274425783913,
+          "clearance": 0.5853526731590756,
+          "uncertainty": 0.04040404040404233,
+          "pressure": 1.3765451161179458,
+          "error": 0.3759990754259944
+        },
+        {
+          "time": 5.991666666666754,
+          "team": 0,
+          "from": 7,
+          "role": "midfielder",
+          "target": 5,
+          "kind": "pass",
+          "origin": [
+            78.38152532079616,
+            34.95320368029223
+          ],
+          "aim": [
+            72.24774862159008,
+            27.209720575802105
+          ],
+          "risk": 0.20454545454546436,
+          "clearance": 1.0046564108069418,
+          "uncertainty": 0.05113636363636609,
+          "pressure": 1.2131229260352219,
+          "error": 0.26413697286903776
+        },
+        {
+          "time": 6.266666666666768,
+          "team": 0,
+          "from": 9,
+          "role": "striker",
+          "target": 10,
+          "kind": "pass",
+          "origin": [
+            78.20675982933157,
+            33.5516401713578
+          ],
+          "aim": [
+            76.51822041439853,
+            46.70049414289639
+          ],
+          "risk": 1.0282828282828431,
+          "clearance": 0,
+          "uncertainty": 0.2570707070707108,
+          "pressure": 0.02012510344276086,
+          "error": 0.5276320644209318
+        },
+        {
+          "time": 6.991666666666804,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            78.59813517394183,
+            33.53807836258279
+          ],
+          "aim": [
+            92.45603255604257,
+            25.112615772408784
+          ],
+          "risk": 0.13804713804714464,
+          "clearance": 0.5784749351691709,
+          "uncertainty": 0.03451178451178616,
+          "pressure": 0.5784749351691709,
+          "error": 0.33810475140928864
+        },
+        {
+          "time": 7.6333333333335025,
+          "team": 0,
+          "from": 9,
+          "role": "striker",
+          "target": 3,
+          "kind": "pass",
+          "origin": [
+            78.10042995101381,
+            33.21787349273331
+          ],
+          "aim": [
+            60.2628790797746,
+            38.78288410958635
+          ],
+          "risk": 0.4949494949495201,
+          "clearance": 1.274651965447557,
+          "uncertainty": 0.12373737373738003,
+          "pressure": 1.274651965447557,
+          "error": 0.6060040088230915
+        },
+        {
+          "time": 8.050000000000184,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 15,
+          "kind": "pass",
+          "origin": [
+            79.36994880020596,
+            33.467513633604554
+          ],
+          "aim": [
+            89.8385453745113,
+            15.208413429296327
+          ],
+          "risk": 0.011784511784510787,
+          "clearance": 1.341260673025528,
+          "uncertainty": 0.002946127946127697,
+          "pressure": 1.341260673025528,
+          "error": 0.362590657907599
+        },
+        {
+          "time": 11.166666666666673,
+          "team": 1,
+          "from": 15,
+          "role": "fullback",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            82.07114410206013,
+            14.242911597144875
+          ],
+          "aim": [
+            95.43985918926488,
+            24.003112958014317
+          ],
+          "risk": 4.9987659127334805,
+          "clearance": 3.4348605094683498,
+          "uncertainty": 0.0023674242424239766,
+          "pressure": 4.78274992455357,
+          "error": 0.40518201805671267
+        },
+        {
+          "time": 12.516666666666596,
+          "team": 1,
+          "from": 14,
+          "role": "centreBack",
+          "target": 13,
+          "kind": "pass",
+          "origin": [
+            91.34204709163757,
+            23.38578421769551
+          ],
+          "aim": [
+            91.06137821991321,
+            39.95990931450277
+          ],
+          "risk": 0,
+          "clearance": 7.896612400286988,
+          "uncertainty": 0,
+          "pressure": 7.896612400286988,
+          "error": 0.12347022089289367
+        },
+        {
+          "time": 20.79999999999946,
+          "team": 1,
+          "from": 13,
+          "role": "centreBack",
+          "target": 16,
+          "kind": "pass",
+          "origin": [
+            48.32363801859763,
+            48.1824450324726
+          ],
+          "aim": [
+            83.44716547182492,
+            29.903229817380435
+          ],
+          "risk": 0.1550802139037346,
+          "clearance": 1.5289090766965447,
+          "uncertainty": 0.03877005347593365,
+          "pressure": 2.662959002717478,
+          "error": 0.2549046569770171
+        },
+        {
+          "time": 21.391666666666094,
+          "team": 0,
+          "from": 7,
+          "role": "midfielder",
+          "target": 9,
+          "kind": "pass",
+          "origin": [
+            49.55346532529872,
+            45.743116999161366
+          ],
+          "aim": [
+            45.0852029261906,
+            41.54224885441495
+          ],
+          "risk": 2.3598484848484746,
+          "clearance": 3.079222425756214,
+          "uncertainty": 0.5899621212121187,
+          "pressure": 3.079222425756214,
+          "error": 0.34884982226083927
+        },
+        {
+          "time": 23.77499999999929,
+          "team": 1,
+          "from": 13,
+          "role": "centreBack",
+          "target": 17,
+          "kind": "pass",
+          "origin": [
+            45.642026296104035,
+            40.59064297690599
+          ],
+          "aim": [
+            47.70649526183847,
+            31.181221997276804
+          ],
+          "risk": 0.0409982174688035,
+          "clearance": 3.672651352212049,
+          "uncertainty": 0.010249554367200875,
+          "pressure": 3.672651352212049,
+          "error": 0.15624234406099793
+        },
+        {
+          "time": 25.066666666665885,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 20,
+          "kind": "pass",
+          "origin": [
+            46.80861526808559,
+            30.91169519627863
+          ],
+          "aim": [
+            46.395478264406826,
+            21.592732705828936
+          ],
+          "risk": 0,
+          "clearance": 5.606631706555847,
+          "uncertainty": 0,
+          "pressure": 5.89744289927225,
+          "error": 0.12110471219830521
+        },
+        {
+          "time": 26.933333333332445,
+          "team": 1,
+          "from": 20,
+          "role": "striker",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            44.070143656628574,
+            24.40033748144202
+          ],
+          "aim": [
+            61.98629037418082,
+            23.673141933885958
+          ],
+          "risk": 0.24848484848483432,
+          "clearance": 1.0520876064999294,
+          "uncertainty": 0.06212121212120858,
+          "pressure": 1.0520876064999294,
+          "error": 0.48716686398424136
+        },
+        {
+          "time": 27.26666666666576,
+          "team": 0,
+          "from": 7,
+          "role": "midfielder",
+          "target": 8,
+          "kind": "pass",
+          "origin": [
+            43.03061377184915,
+            24.631105552250112
+          ],
+          "aim": [
+            37.70570514765995,
+            13.52461285649163
+          ],
+          "risk": 0.7272727272727271,
+          "clearance": 1.1276900810432486,
+          "uncertainty": 0.18181818181818177,
+          "pressure": 1.1276900810432486,
+          "error": 0.60489515807801
+        }
+      ],
+      "receipts": [
+        {
+          "launch": 0.14166666666666666,
+          "team": 0,
+          "receiver": 9,
+          "retained": true,
+          "time": 0.7166666666666666,
+          "why": "contacta de cabeza"
+        },
+        {
+          "launch": 0.7166666666666666,
+          "team": 0,
+          "receiver": 11,
+          "retained": false,
+          "time": 0.9333333333333325,
+          "why": "detiene el remate"
+        },
+        {
+          "launch": 1.7583333333333295,
+          "team": 1,
+          "receiver": 14,
+          "retained": true,
+          "time": 1.8666666666666625,
+          "why": "recibe"
+        },
+        {
+          "launch": 2.2249999999999948,
+          "team": 1,
+          "receiver": 18,
+          "retained": true,
+          "time": 2.59166666666666,
+          "why": "recibe"
+        },
+        {
+          "launch": 3.491666666666657,
+          "team": 1,
+          "receiver": 17,
+          "retained": true,
+          "time": 3.6416666666666564,
+          "why": "recibe"
+        },
+        {
+          "launch": 5.558333333333399,
+          "team": 1,
+          "receiver": 7,
+          "retained": false,
+          "time": 5.558333333333399,
+          "why": "intercepta"
+        },
+        {
+          "launch": 5.991666666666754,
+          "team": 0,
+          "receiver": 9,
+          "retained": true,
+          "time": 5.991666666666754,
+          "why": "recibe"
+        },
+        {
+          "launch": 6.266666666666768,
+          "team": 0,
+          "receiver": 17,
+          "retained": false,
+          "time": 6.266666666666768,
+          "why": "intercepta"
+        },
+        {
+          "launch": 6.991666666666804,
+          "team": 1,
+          "receiver": 9,
+          "retained": false,
+          "time": 6.991666666666804,
+          "why": "intercepta"
+        },
+        {
+          "launch": 7.6333333333335025,
+          "team": 0,
+          "receiver": 17,
+          "retained": false,
+          "time": 7.6333333333335025,
+          "why": "intercepta"
+        },
+        {
+          "launch": 8.050000000000184,
+          "team": 1,
+          "receiver": 15,
+          "retained": true,
+          "time": 8.625000000000151,
+          "why": "recibe"
+        },
+        {
+          "launch": 11.166666666666673,
+          "team": 1,
+          "receiver": 14,
+          "retained": true,
+          "time": 11.533333333333319,
+          "why": "recibe"
+        },
+        {
+          "launch": 12.516666666666596,
+          "team": 1,
+          "receiver": 13,
+          "retained": true,
+          "time": 12.916666666666574,
+          "why": "recibe"
+        },
+        {
+          "launch": 20.79999999999946,
+          "team": 1,
+          "receiver": 7,
+          "retained": false,
+          "time": 20.849999999999458,
+          "why": "intercepta"
+        },
+        {
+          "launch": 21.391666666666094,
+          "team": 0,
+          "receiver": 13,
+          "retained": false,
+          "time": 23.224999999999323,
+          "why": "controla"
+        },
+        {
+          "launch": 23.77499999999929,
+          "team": 1,
+          "receiver": 17,
+          "retained": true,
+          "time": 23.991666666665946,
+          "why": "recibe"
+        },
+        {
+          "launch": 25.066666666665885,
+          "team": 1,
+          "receiver": 20,
+          "retained": true,
+          "time": 25.249999999999208,
+          "why": "recibe"
+        },
+        {
+          "launch": 26.933333333332445,
+          "team": 1,
+          "receiver": 7,
+          "retained": false,
+          "time": 26.933333333332445,
+          "why": "intercepta"
+        },
+        {
+          "launch": 27.26666666666576,
+          "team": 0,
+          "receiver": 8,
+          "retained": true,
+          "time": 27.549999999999077,
+          "why": "recibe"
+        }
+      ]
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "264": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "274": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "275": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "276": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "277": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "278": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "282": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "283": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "284": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "285": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "286": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12907,
+    "side": 0,
+    "form": "4-3-3",
+    "scene": "flank",
+    "duration": 30,
+    "mode": "refined",
+    "seconds": 29.999999999998938,
+    "passes": 20,
+    "shots": 1,
+    "turnovers": 4,
+    "branches": {
+      "box_low": 1,
+      "shot": 1,
+      "keeper": 4,
+      "positional_circulation": 7,
+      "scan": 2,
+      "organizing_pass": 1,
+      "positional_progress_carry": 16,
+      "positional_scan": 1,
+      "fallback_pass": 5,
+      "recovery_pass": 3,
+      "recovery_scan": 1,
+      "useful_conserve": 1,
+      "useful_forward": 1
+    },
+    "stats": {
+      "frames": 2,
+      "strikerEligibleFrames": 1,
+      "strikerBox": 0,
+      "strikerCount": 1,
+      "boxOccupants": 0,
+      "farOccupants": 0,
+      "boxEntries": 1,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 1.1499999999999984,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 21.14141226127079,
+            "pressure": 7.410316108140532,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.1999999999999993
+        },
+        {
+          "time": 12.87499999999991,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 7.158869511338881,
+            "pressure": 2.304720690351667,
+            "zone": 1
+          },
+          "error": 0.44692455513123086,
+          "passPressure": 0.9000563494921998,
+          "target": 20,
+          "recipient": 5,
+          "delay": 0
+        },
+        {
+          "time": 19.674999999999525,
+          "team": 0,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 10.694848959785675,
+            "pressure": 1.2938223537083082,
+            "zone": 3
+          },
+          "error": 0.7242064414828946,
+          "passPressure": 0.8207439813260506,
+          "target": 2,
+          "recipient": 14,
+          "delay": 0
+        },
+        {
+          "time": 22.63333333333269,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 1,
+            "nearest": 11.792895212775111,
+            "pressure": 4.195684326692322,
+            "zone": 2
+          },
+          "error": 0.2867346023864489,
+          "passPressure": 0.39905760426972514,
+          "target": 16,
+          "recipient": 4,
+          "delay": 0.07499999999999574
+        }
+      ],
+      "samples": 105,
+      "security": 40,
+      "continuity": 49,
+      "both": 9,
+      "nearestSum": 832.3875300414516,
+      "nearestN": 105,
+      "losses": {
+        "shot_recovery": 1,
+        "ground_pass": 3
+      }
+    },
+    "transition": {
+      "losses": [
+        {
+          "time": 1.1499999999999984,
+          "team": 0,
+          "source": {
+            "time": 0.9499999999999991,
+            "team": 0,
+            "from": 9,
+            "role": "striker",
+            "target": null,
+            "kind": "shot",
+            "origin": [
+              83.9431143294947,
+              29.507030409975915
+            ],
+            "aim": [
+              102,
+              29.58734378919062
+            ],
+            "risk": 9.389618235683798,
+            "clearance": 0.9167819304634172,
+            "uncertainty": 0.269191919191919,
+            "pressure": 7.410316108140532,
+            "error": null
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 11.134500511435453,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 35.52490724794132
+          },
+          "after2": {
+            "nearest": 6,
+            "distance": 5.699944033444389,
+            "covers": [],
+            "goalSide": 7,
+            "depth": 28.63118704991789
+          },
+          "censored": null
+        },
+        {
+          "time": 12.87499999999991,
+          "team": 1,
+          "source": {
+            "time": 12.87499999999991,
+            "team": 1,
+            "from": 14,
+            "role": "centreBack",
+            "target": 20,
+            "kind": "pass",
+            "origin": [
+              68.50841067669192,
+              24.690336551172717
+            ],
+            "aim": [
+              68.20403074219391,
+              18.316700012623023
+            ],
+            "risk": 7.444623104846257,
+            "clearance": 2.206144503143944,
+            "uncertainty": 0.12608225108224902,
+            "pressure": 2.304720690351667,
+            "error": 0.44692455513123086
+          },
+          "atLoss": {
+            "nearest": 4,
+            "distance": 0.6996055535546015,
+            "covers": [
+              7
+            ],
+            "goalSide": 8,
+            "depth": 19.965410098234287
+          },
+          "after2": {
+            "nearest": 4,
+            "distance": 15.452601895046541,
+            "covers": [
+              7
+            ],
+            "goalSide": 10,
+            "depth": 17.932856407671025
+          },
+          "censored": null
+        },
+        {
+          "time": 19.674999999999525,
+          "team": 0,
+          "source": {
+            "time": 19.674999999999525,
+            "team": 0,
+            "from": 4,
+            "role": "fullback",
+            "target": 2,
+            "kind": "pass",
+            "origin": [
+              51.737476586666546,
+              54.91558316199823
+            ],
+            "aim": [
+              40.016403069961704,
+              23.92111498277841
+            ],
+            "risk": 0,
+            "clearance": 0.06017339125172252,
+            "uncertainty": 0,
+            "pressure": 1.2938223537083082,
+            "error": 0.7242064414828946
+          },
+          "atLoss": {
+            "nearest": 5,
+            "distance": 1.2547921307176453,
+            "covers": [],
+            "goalSide": 3,
+            "depth": 33.68864149440976
+          },
+          "after2": {
+            "nearest": 5,
+            "distance": 6.8830348608712315,
+            "covers": [],
+            "goalSide": 8,
+            "depth": 32.19430539354293
+          },
+          "censored": null
+        },
+        {
+          "time": 22.63333333333269,
+          "team": 1,
+          "source": {
+            "time": 22.558333333332694,
+            "team": 1,
+            "from": 12,
+            "role": "fullback",
+            "target": 16,
+            "kind": "pass",
+            "origin": [
+              60.10694785838785,
+              57.74844146927763
+            ],
+            "aim": [
+              68.35486601288571,
+              50.92597570128417
+            ],
+            "risk": 9.23517487363847,
+            "clearance": 0.007371856176242037,
+            "uncertainty": 0,
+            "pressure": 4.195684326692322,
+            "error": 0.2867346023864489
+          },
+          "atLoss": {
+            "nearest": 2,
+            "distance": 4.6243037415759565,
+            "covers": [],
+            "goalSide": 5,
+            "depth": 26.774684798490306
+          },
+          "after2": {
+            "nearest": 2,
+            "distance": 5.508882462702677,
+            "covers": [],
+            "goalSide": 7,
+            "depth": 25.751498183525783
+          },
+          "censored": null
+        }
+      ],
+      "supportChanges": {
+        "samples": 84,
+        "lostSecurity": 7,
+        "lostContinuity": 6,
+        "gainedSecurity": 15,
+        "gainedContinuity": 1
+      },
+      "arrivalChanges": {
+        "samples": 0,
+        "lossOfOutlet": 0,
+        "addedOutlet": 0
+      },
+      "shots": {
+        "total": 1,
+        "central": 1,
+        "underPressure": 0
+      },
+      "launches": [
+        {
+          "time": 0.14166666666666666,
+          "team": 0,
+          "from": 8,
+          "role": "winger",
+          "target": 9,
+          "kind": "pass",
+          "origin": [
+            76,
+            9
+          ],
+          "aim": [
+            84.01505882352942,
+            29.98870588235294
+          ],
+          "risk": 1.3301656636341865,
+          "clearance": 6.712434592464602,
+          "uncertainty": 0.18181818181818177,
+          "pressure": 10.016765416345462,
+          "error": 0.06237325779391859
+        },
+        {
+          "time": 0.9499999999999991,
+          "team": 0,
+          "from": 9,
+          "role": "striker",
+          "target": null,
+          "kind": "shot",
+          "origin": [
+            83.9431143294947,
+            29.507030409975915
+          ],
+          "aim": [
+            102,
+            29.58734378919062
+          ],
+          "risk": 9.389618235683798,
+          "clearance": 0.9167819304634172,
+          "uncertainty": 0.269191919191919,
+          "pressure": 7.410316108140532,
+          "error": null
+        },
+        {
+          "time": 2.116666666666662,
+          "team": 1,
+          "from": 11,
+          "role": "keeper",
+          "target": 12,
+          "kind": "pass",
+          "origin": [
+            94.39847946941251,
+            29.25808995787652
+          ],
+          "aim": [
+            85.06183964276514,
+            13.078022804088187
+          ],
+          "risk": 0,
+          "clearance": 7.073249693113822,
+          "uncertainty": 0,
+          "pressure": 8.665437040850778,
+          "error": 0.17180364059002914
+        },
+        {
+          "time": 2.724999999999993,
+          "team": 1,
+          "from": 12,
+          "role": "fullback",
+          "target": 17,
+          "kind": "pass",
+          "origin": [
+            85.70203735780933,
+            17.3170763116178
+          ],
+          "aim": [
+            77.95746957230406,
+            31.301646501766168
+          ],
+          "risk": 2.9051452087124776,
+          "clearance": 4.974577072334903,
+          "uncertainty": 0,
+          "pressure": 5.399379275294486,
+          "error": 0.20091031593375602
+        },
+        {
+          "time": 3.6749999999999896,
+          "team": 1,
+          "from": 16,
+          "role": "midfielder",
+          "target": 15,
+          "kind": "pass",
+          "origin": [
+            81.38938486498887,
+            24.632445062474208
+          ],
+          "aim": [
+            86.88022794464234,
+            35.59633218952954
+          ],
+          "risk": 1.33577873291764,
+          "clearance": 4.303484470324029,
+          "uncertainty": 0.2489898989898982,
+          "pressure": 4.303484470324029,
+          "error": 0.3416418659995937
+        },
+        {
+          "time": 5.691666666666739,
+          "team": 1,
+          "from": 15,
+          "role": "fullback",
+          "target": 13,
+          "kind": "pass",
+          "origin": [
+            82.88797930611223,
+            34.82287134254879
+          ],
+          "aim": [
+            90.94606526867447,
+            39.80532413884495
+          ],
+          "risk": 0.4772727272727506,
+          "clearance": 2.8629585775401276,
+          "uncertainty": 0.11931818181818765,
+          "pressure": 2.8629585775401276,
+          "error": 0.5994135885663197
+        },
+        {
+          "time": 6.7750000000001265,
+          "team": 1,
+          "from": 12,
+          "role": "fullback",
+          "target": 13,
+          "kind": "pass",
+          "origin": [
+            86.1545261849928,
+            38.95962918498458
+          ],
+          "aim": [
+            92.02028884830007,
+            39.962478294239304
+          ],
+          "risk": 0.25407925407926646,
+          "clearance": 2.269340773621601,
+          "uncertainty": 0.06351981351981661,
+          "pressure": 2.269340773621601,
+          "error": 0.4336907643552725
+        },
+        {
+          "time": 7.291666666666819,
+          "team": 1,
+          "from": 13,
+          "role": "centreBack",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            92.74679348725127,
+            39.965890689430026
+          ],
+          "aim": [
+            91.29630324344383,
+            24.04493742814668
+          ],
+          "risk": 0,
+          "clearance": 7.345944540883349,
+          "uncertainty": 0,
+          "pressure": 7.508164319845063,
+          "error": 0.06600944614216546
+        },
+        {
+          "time": 9.833333333333416,
+          "team": 1,
+          "from": 14,
+          "role": "centreBack",
+          "target": 20,
+          "kind": "pass",
+          "origin": [
+            84.02957002046811,
+            23.623668082192584
+          ],
+          "aim": [
+            68.7288490756943,
+            24.908594166114522
+          ],
+          "risk": 0.1852513134505158,
+          "clearance": 4.049639244719212,
+          "uncertainty": 0,
+          "pressure": 4.162049366942492,
+          "error": 0.3406551773709848
+        },
+        {
+          "time": 12.87499999999991,
+          "team": 1,
+          "from": 14,
+          "role": "centreBack",
+          "target": 20,
+          "kind": "pass",
+          "origin": [
+            68.50841067669192,
+            24.690336551172717
+          ],
+          "aim": [
+            68.20403074219391,
+            18.316700012623023
+          ],
+          "risk": 7.444623104846257,
+          "clearance": 2.206144503143944,
+          "uncertainty": 0.12608225108224902,
+          "pressure": 2.304720690351667,
+          "error": 0.44692455513123086
+        },
+        {
+          "time": 13.158333333333227,
+          "team": 0,
+          "from": 5,
+          "role": "midfielder",
+          "target": 3,
+          "kind": "pass",
+          "origin": [
+            69.19460891158633,
+            24.55402839663953
+          ],
+          "aim": [
+            52.70185929426104,
+            34.45570621058574
+          ],
+          "risk": 1.4303030303029902,
+          "clearance": 0.2691177933487267,
+          "uncertainty": 0.35757575757574755,
+          "pressure": 0.6649560544478612,
+          "error": 0.7490215265911235
+        },
+        {
+          "time": 16.116666666666394,
+          "team": 0,
+          "from": 3,
+          "role": "centreBack",
+          "target": 4,
+          "kind": "pass",
+          "origin": [
+            59.28009000294719,
+            36.463824711926996
+          ],
+          "aim": [
+            44.32735911635318,
+            55.58756227538673
+          ],
+          "risk": 0.15151515151514428,
+          "clearance": 4.835817526806651,
+          "uncertainty": 0.03787878787878607,
+          "pressure": 4.835817526806651,
+          "error": 0.08469249746295719
+        },
+        {
+          "time": 17.524999999999647,
+          "team": 0,
+          "from": 10,
+          "role": "winger",
+          "target": 4,
+          "kind": "pass",
+          "origin": [
+            56.49509781596517,
+            44.99272573734997
+          ],
+          "aim": [
+            46.870099490148405,
+            56.48098935604672
+          ],
+          "risk": 0.1645021645021547,
+          "clearance": 4.304281788841901,
+          "uncertainty": 0.04112554112553868,
+          "pressure": 4.304281788841901,
+          "error": 0.4789718931084182
+        },
+        {
+          "time": 19.674999999999525,
+          "team": 0,
+          "from": 4,
+          "role": "fullback",
+          "target": 2,
+          "kind": "pass",
+          "origin": [
+            51.737476586666546,
+            54.91558316199823
+          ],
+          "aim": [
+            40.016403069961704,
+            23.92111498277841
+          ],
+          "risk": 0,
+          "clearance": 0.06017339125172252,
+          "uncertainty": 0,
+          "pressure": 1.2938223537083082,
+          "error": 0.7242064414828946
+        },
+        {
+          "time": 19.874999999999513,
+          "team": 1,
+          "from": 14,
+          "role": "centreBack",
+          "target": 12,
+          "kind": "pass",
+          "origin": [
+            51.32417467053468,
+            53.73081110905612
+          ],
+          "aim": [
+            72.40910087552928,
+            55.315890603985665
+          ],
+          "risk": 2.222943722943679,
+          "clearance": 1.1022131637554853,
+          "uncertainty": 0.5557359307359198,
+          "pressure": 1.5275990157759027,
+          "error": 0.3592518254685216
+        },
+        {
+          "time": 22.558333333332694,
+          "team": 1,
+          "from": 12,
+          "role": "fullback",
+          "target": 16,
+          "kind": "pass",
+          "origin": [
+            60.10694785838785,
+            57.74844146927763
+          ],
+          "aim": [
+            68.35486601288571,
+            50.92597570128417
+          ],
+          "risk": 9.23517487363847,
+          "clearance": 0.007371856176242037,
+          "uncertainty": 0,
+          "pressure": 4.195684326692322,
+          "error": 0.2867346023864489
+        },
+        {
+          "time": 23.383333333332647,
+          "team": 0,
+          "from": 4,
+          "role": "fullback",
+          "target": 10,
+          "kind": "pass",
+          "origin": [
+            63.59888107046766,
+            55.23562051208348
+          ],
+          "aim": [
+            56.88246076403578,
+            51.47405476271096
+          ],
+          "risk": 1.9636405607083043,
+          "clearance": 5.6431225612861065,
+          "uncertainty": 0.05445075757575457,
+          "pressure": 6.529439507363868,
+          "error": 0.09609619856846291
+        },
+        {
+          "time": 25.349999999999202,
+          "team": 0,
+          "from": 10,
+          "role": "winger",
+          "target": 9,
+          "kind": "pass",
+          "origin": [
+            61.27318890160197,
+            51.611764240003545
+          ],
+          "aim": [
+            56.48211856929196,
+            43.585140732437836
+          ],
+          "risk": 0.42207792207791917,
+          "clearance": 3.361402596496186,
+          "uncertainty": 0.10551948051947979,
+          "pressure": 3.361402596496186,
+          "error": 0.4472669215558796
+        },
+        {
+          "time": 25.92499999999917,
+          "team": 0,
+          "from": 6,
+          "role": "midfielder",
+          "target": 4,
+          "kind": "pass",
+          "origin": [
+            56.2197559635822,
+            41.778834726640405
+          ],
+          "aim": [
+            52.75436518367678,
+            55.05982079182673
+          ],
+          "risk": 0.9589487557184625,
+          "clearance": 3.004061945977732,
+          "uncertainty": 0.07659932659932212,
+          "pressure": 3.004061945977732,
+          "error": 0.5779336741230696
+        },
+        {
+          "time": 27.03333333333244,
+          "team": 0,
+          "from": 9,
+          "role": "striker",
+          "target": 4,
+          "kind": "pass",
+          "origin": [
+            55.3808850142813,
+            45.02865696058106
+          ],
+          "aim": [
+            47.333026033774836,
+            55.0146447987984
+          ],
+          "risk": 0.06262626262625881,
+          "clearance": 6.08124173935449,
+          "uncertainty": 0.015656565656564703,
+          "pressure": 6.08124173935449,
+          "error": 0.1697865498767571
+        },
+        {
+          "time": 27.683333333332403,
+          "team": 0,
+          "from": 4,
+          "role": "fullback",
+          "target": 6,
+          "kind": "pass",
+          "origin": [
+            45.82238792919264,
+            54.93815670690496
+          ],
+          "aim": [
+            53.30551605398459,
+            37.493113405875725
+          ],
+          "risk": 0,
+          "clearance": 8.257322993863328,
+          "uncertainty": 0,
+          "pressure": 12,
+          "error": 0.22077873436427545
+        }
+      ],
+      "receipts": [
+        {
+          "launch": 0.14166666666666666,
+          "team": 0,
+          "receiver": 9,
+          "retained": true,
+          "time": 0.7,
+          "why": "recibe"
+        },
+        {
+          "launch": 0.9499999999999991,
+          "team": 0,
+          "receiver": 11,
+          "retained": false,
+          "time": 1.1499999999999984,
+          "why": "detiene el remate"
+        },
+        {
+          "launch": 2.116666666666662,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 2.508333333333327,
+          "why": "recibe"
+        },
+        {
+          "launch": 2.724999999999993,
+          "team": 1,
+          "receiver": 16,
+          "retained": true,
+          "time": 2.8999999999999924,
+          "why": "recibe"
+        },
+        {
+          "launch": 3.6749999999999896,
+          "team": 1,
+          "receiver": 15,
+          "retained": true,
+          "time": 3.9166666666666554,
+          "why": "recibe"
+        },
+        {
+          "launch": 5.691666666666739,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 5.7833333333334105,
+          "why": "recibe"
+        },
+        {
+          "launch": 6.7750000000001265,
+          "team": 1,
+          "receiver": 13,
+          "retained": true,
+          "time": 6.900000000000133,
+          "why": "recibe"
+        },
+        {
+          "launch": 7.291666666666819,
+          "team": 1,
+          "receiver": 14,
+          "retained": true,
+          "time": 7.675000000000171,
+          "why": "recibe"
+        },
+        {
+          "launch": 9.833333333333416,
+          "team": 1,
+          "receiver": 14,
+          "retained": true,
+          "time": 12.016666666666625,
+          "why": "controla"
+        },
+        {
+          "launch": 12.87499999999991,
+          "team": 1,
+          "receiver": 5,
+          "retained": false,
+          "time": 12.87499999999991,
+          "why": "intercepta"
+        },
+        {
+          "launch": 13.158333333333227,
+          "team": 0,
+          "receiver": 3,
+          "retained": true,
+          "time": 13.69166666666653,
+          "why": "recibe"
+        },
+        {
+          "launch": 16.116666666666394,
+          "team": 0,
+          "receiver": 10,
+          "retained": true,
+          "time": 16.333333333333048,
+          "why": "recibe"
+        },
+        {
+          "launch": 17.524999999999647,
+          "team": 0,
+          "receiver": 4,
+          "retained": true,
+          "time": 17.841666666666296,
+          "why": "recibe"
+        },
+        {
+          "launch": 19.674999999999525,
+          "team": 0,
+          "receiver": 14,
+          "retained": false,
+          "time": 19.674999999999525,
+          "why": "intercepta"
+        },
+        {
+          "launch": 19.874999999999513,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 20.35833333333282,
+          "why": "recibe"
+        },
+        {
+          "launch": 22.558333333332694,
+          "team": 1,
+          "receiver": 4,
+          "retained": false,
+          "time": 22.63333333333269,
+          "why": "intercepta"
+        },
+        {
+          "launch": 23.383333333332647,
+          "team": 0,
+          "receiver": 10,
+          "retained": true,
+          "time": 23.54166666666597,
+          "why": "recibe"
+        },
+        {
+          "launch": 25.349999999999202,
+          "team": 0,
+          "receiver": 6,
+          "retained": true,
+          "time": 25.599999999999188,
+          "why": "recibe"
+        },
+        {
+          "launch": 25.92499999999917,
+          "team": 0,
+          "receiver": 9,
+          "retained": true,
+          "time": 25.949999999999168,
+          "why": "recibe"
+        },
+        {
+          "launch": 27.03333333333244,
+          "team": 0,
+          "receiver": 4,
+          "retained": true,
+          "time": 27.374999999999087,
+          "why": "recibe"
+        },
+        {
+          "launch": 27.683333333332403,
+          "team": 0,
+          "receiver": 9,
+          "retained": true,
+          "time": 29.958333333332273,
+          "why": "controla"
+        }
+      ]
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 11,
+        "changes": 1,
+        "rejects": 10,
+        "errors": 0
+      },
+      "264": {
+        "checks": 10,
+        "changes": 0,
+        "rejects": 10,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 468,
+        "changes": 203,
+        "rejects": 265,
+        "errors": 0
+      },
+      "274": {
+        "checks": 88,
+        "changes": 29,
+        "rejects": 59,
+        "errors": 0
+      },
+      "275": {
+        "checks": 206,
+        "changes": 206,
+        "rejects": 0,
+        "errors": 0
+      },
+      "276": {
+        "checks": 206,
+        "changes": 206,
+        "rejects": 0,
+        "errors": 0
+      },
+      "277": {
+        "checks": 1,
+        "changes": 0,
+        "rejects": 1,
+        "errors": 0
+      },
+      "278": {
+        "checks": 206,
+        "changes": 206,
+        "rejects": 0,
+        "errors": 0
+      },
+      "282": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "283": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "284": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "285": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "286": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12907,
+    "side": 0,
+    "form": "4-3-3",
+    "scene": "flank",
+    "duration": 30,
+    "mode": "next",
+    "seconds": 29.999999999998938,
+    "passes": 17,
+    "shots": 2,
+    "turnovers": 3,
+    "branches": {
+      "box_low": 1,
+      "shot": 2,
+      "keeper": 11,
+      "positional_circulation": 6,
+      "scan": 2,
+      "organizing_pass": 3,
+      "positional_progress_carry": 16,
+      "recovery_scan": 5,
+      "carry": 1,
+      "fallback_pass": 2,
+      "recovery_pass": 1,
+      "useful_conserve": 1
+    },
+    "stats": {
+      "frames": 11,
+      "strikerEligibleFrames": 10,
+      "strikerBox": 0,
+      "strikerCount": 10,
+      "boxOccupants": 0,
+      "farOccupants": 0,
+      "boxEntries": 1,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 0,
+      "centres": 1,
+      "airCentres": 0,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "loss": {
+      "events": [
+        {
+          "time": 1.1499999999999984,
+          "team": 0,
+          "kind": "shot_recovery",
+          "why": "detiene el remate",
+          "context": {
+            "security": 1,
+            "continuity": 0,
+            "nearest": 21.14150359273032,
+            "pressure": 7.410316108140532,
+            "zone": 5
+          },
+          "error": null,
+          "passPressure": null,
+          "target": null,
+          "recipient": 11,
+          "delay": 0.1999999999999993
+        },
+        {
+          "time": 11.933333333333296,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 8.1558269995458,
+            "pressure": 3.9312601216858014,
+            "zone": 1
+          },
+          "error": 0.41129986635440013,
+          "passPressure": 0.5247803868399368,
+          "target": 15,
+          "recipient": 8,
+          "delay": 0.07499999999999574
+        },
+        {
+          "time": 23.85833333333262,
+          "team": 1,
+          "kind": "ground_pass",
+          "why": "intercepta",
+          "context": {
+            "security": 0,
+            "continuity": 0,
+            "nearest": 26.90651292675611,
+            "pressure": 2.56911871298002,
+            "zone": 3
+          },
+          "error": 0.4856637257890468,
+          "passPressure": 0.6379577940395436,
+          "target": 20,
+          "recipient": 10,
+          "delay": 0.01666666666666572
+        }
+      ],
+      "samples": 110,
+      "security": 35,
+      "continuity": 43,
+      "both": 10,
+      "nearestSum": 1261.4830776689334,
+      "nearestN": 109,
+      "losses": {
+        "shot_recovery": 1,
+        "ground_pass": 2
+      }
+    },
+    "transition": {
+      "losses": [
+        {
+          "time": 1.1499999999999984,
+          "team": 0,
+          "source": {
+            "time": 0.9499999999999991,
+            "team": 0,
+            "from": 9,
+            "role": "striker",
+            "target": null,
+            "kind": "shot",
+            "origin": [
+              83.9431143294947,
+              29.507030409975915
+            ],
+            "aim": [
+              102,
+              29.58734378919062
+            ],
+            "risk": 9.389618235683798,
+            "clearance": 0.9167819304634172,
+            "uncertainty": 0.269191919191919,
+            "pressure": 7.410316108140532,
+            "error": null
+          },
+          "atLoss": {
+            "nearest": 10,
+            "distance": 11.134500511435453,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 35.52490724794132
+          },
+          "after2": {
+            "nearest": 9,
+            "distance": 6.128908773438524,
+            "covers": [
+              6
+            ],
+            "goalSide": 7,
+            "depth": 28.63118743052477
+          },
+          "censored": null
+        },
+        {
+          "time": 11.933333333333296,
+          "team": 1,
+          "source": {
+            "time": 11.8583333333333,
+            "team": 1,
+            "from": 14,
+            "role": "centreBack",
+            "target": 15,
+            "kind": "pass",
+            "origin": [
+              78.81719928740547,
+              25.43516237077715
+            ],
+            "aim": [
+              85.9951292237903,
+              9.047469818884625
+            ],
+            "risk": 7.266445479865587,
+            "clearance": 2.053325260796448,
+            "uncertainty": 0.06006493506493171,
+            "pressure": 3.9312601216858014,
+            "error": 0.41129986635440013
+          },
+          "atLoss": {
+            "nearest": 4,
+            "distance": 3.9854906471697973,
+            "covers": [],
+            "goalSide": 5,
+            "depth": 23.17398771871123
+          },
+          "after2": {
+            "nearest": 6,
+            "distance": 4.547699949658082,
+            "covers": [
+              5
+            ],
+            "goalSide": 5,
+            "depth": 16.70249725747871
+          },
+          "censored": null
+        },
+        {
+          "time": 23.85833333333262,
+          "team": 1,
+          "source": {
+            "time": 23.841666666665954,
+            "team": 1,
+            "from": 19,
+            "role": "winger",
+            "target": 20,
+            "kind": "pass",
+            "origin": [
+              34.36664093455855,
+              54.10594349684781
+            ],
+            "aim": [
+              33.4456176106965,
+              28.44920352902649
+            ],
+            "risk": 21.172775264827635,
+            "clearance": 0.000535208358884751,
+            "uncertainty": 0,
+            "pressure": 2.56911871298002,
+            "error": 0.4856637257890468
+          },
+          "atLoss": {
+            "nearest": 9,
+            "distance": 2.4675609358700203,
+            "covers": [],
+            "goalSide": 10,
+            "depth": 23.801474528345913
+          },
+          "after2": {
+            "nearest": 9,
+            "distance": 7.721049664674161,
+            "covers": [
+              2
+            ],
+            "goalSide": 10,
+            "depth": 21.40755830743335
+          },
+          "censored": null
+        }
+      ],
+      "supportChanges": {
+        "samples": 93,
+        "lostSecurity": 5,
+        "lostContinuity": 5,
+        "gainedSecurity": 5,
+        "gainedContinuity": 1
+      },
+      "arrivalChanges": {
+        "samples": 0,
+        "lossOfOutlet": 0,
+        "addedOutlet": 0
+      },
+      "shots": {
+        "total": 2,
+        "central": 1,
+        "underPressure": 1
+      },
+      "launches": [
+        {
+          "time": 0.14166666666666666,
+          "team": 0,
+          "from": 8,
+          "role": "winger",
+          "target": 9,
+          "kind": "pass",
+          "origin": [
+            76,
+            9
+          ],
+          "aim": [
+            84.01505882352942,
+            29.98870588235294
+          ],
+          "risk": 1.3301656636341865,
+          "clearance": 6.712434592464602,
+          "uncertainty": 0.18181818181818177,
+          "pressure": 10.016765416345462,
+          "error": 0.06237325779391859
+        },
+        {
+          "time": 0.9499999999999991,
+          "team": 0,
+          "from": 9,
+          "role": "striker",
+          "target": null,
+          "kind": "shot",
+          "origin": [
+            83.9431143294947,
+            29.507030409975915
+          ],
+          "aim": [
+            102,
+            29.58734378919062
+          ],
+          "risk": 9.389618235683798,
+          "clearance": 0.9167819304634172,
+          "uncertainty": 0.269191919191919,
+          "pressure": 7.410316108140532,
+          "error": null
+        },
+        {
+          "time": 2.116666666666662,
+          "team": 1,
+          "from": 11,
+          "role": "keeper",
+          "target": 12,
+          "kind": "pass",
+          "origin": [
+            94.39847946941251,
+            29.25808995787652
+          ],
+          "aim": [
+            85.06183964276514,
+            13.078022804088187
+          ],
+          "risk": 0,
+          "clearance": 7.073249693113822,
+          "uncertainty": 0,
+          "pressure": 8.665437040850778,
+          "error": 0.17180364059002914
+        },
+        {
+          "time": 2.724999999999993,
+          "team": 1,
+          "from": 12,
+          "role": "fullback",
+          "target": 17,
+          "kind": "pass",
+          "origin": [
+            85.70203735780933,
+            17.3170763116178
+          ],
+          "aim": [
+            77.95746957230406,
+            31.301646501766168
+          ],
+          "risk": 2.882512389768885,
+          "clearance": 4.990188871749191,
+          "uncertainty": 0,
+          "pressure": 5.415248945585712,
+          "error": 0.20004668929739428
+        },
+        {
+          "time": 3.6749999999999896,
+          "team": 1,
+          "from": 16,
+          "role": "midfielder",
+          "target": 15,
+          "kind": "pass",
+          "origin": [
+            81.38938486498887,
+            24.632445062474208
+          ],
+          "aim": [
+            86.88022794464234,
+            35.59633218952954
+          ],
+          "risk": 1.3317377399633514,
+          "clearance": 4.2804290264082825,
+          "uncertainty": 0.24797979797979697,
+          "pressure": 4.2804290264082825,
+          "error": 0.32186101917701243
+        },
+        {
+          "time": 4.7583333333333595,
+          "team": 1,
+          "from": 15,
+          "role": "fullback",
+          "target": 17,
+          "kind": "pass",
+          "origin": [
+            85.94283744222271,
+            33.735212997965505
+          ],
+          "aim": [
+            76.90708324114865,
+            32.14176429179205
+          ],
+          "risk": 1.2889764648655977,
+          "clearance": 4.813260024534401,
+          "uncertainty": 0,
+          "pressure": 6.514398428395474,
+          "error": 0.19302796764583735
+        },
+        {
+          "time": 5.033333333333373,
+          "team": 1,
+          "from": 12,
+          "role": "fullback",
+          "target": 13,
+          "kind": "pass",
+          "origin": [
+            86.224536244138,
+            31.69239892195749
+          ],
+          "aim": [
+            90.7358870451864,
+            39.04442614091172
+          ],
+          "risk": 0.9277389277389378,
+          "clearance": 4.08453004488806,
+          "uncertainty": 0.23193473193473446,
+          "pressure": 4.08453004488806,
+          "error": 0.36346728448733734
+        },
+        {
+          "time": 6.691666666666789,
+          "team": 1,
+          "from": 13,
+          "role": "centreBack",
+          "target": 11,
+          "kind": "pass",
+          "origin": [
+            89.44243174957744,
+            39.540017041078116
+          ],
+          "aim": [
+            95.99965794762103,
+            33.59889747320438
+          ],
+          "risk": 0.008912655971479833,
+          "clearance": 1.923669633669468,
+          "uncertainty": 0.002228163992869958,
+          "pressure": 1.9307206623618896,
+          "error": 0.2114777150087667
+        },
+        {
+          "time": 8.441666666666828,
+          "team": 1,
+          "from": 11,
+          "role": "keeper",
+          "target": 14,
+          "kind": "pass",
+          "origin": [
+            95.91256207900746,
+            33.67232662397659
+          ],
+          "aim": [
+            91.03709752835522,
+            24.004972363811348
+          ],
+          "risk": 0,
+          "clearance": 7.370100382465457,
+          "uncertainty": 0,
+          "pressure": 7.370100382465457,
+          "error": 0.053790918216747065
+        },
+        {
+          "time": 11.8583333333333,
+          "team": 1,
+          "from": 14,
+          "role": "centreBack",
+          "target": 15,
+          "kind": "pass",
+          "origin": [
+            78.81719928740547,
+            25.43516237077715
+          ],
+          "aim": [
+            85.9951292237903,
+            9.047469818884625
+          ],
+          "risk": 7.266445479865587,
+          "clearance": 2.053325260796448,
+          "uncertainty": 0.06006493506493171,
+          "pressure": 3.9312601216858014,
+          "error": 0.41129986635440013
+        },
+        {
+          "time": 13.858333333333187,
+          "team": 0,
+          "from": 8,
+          "role": "winger",
+          "target": null,
+          "kind": "shot",
+          "origin": [
+            81.52601089353112,
+            22.78082851911188
+          ],
+          "aim": [
+            102,
+            32.255616126071864
+          ],
+          "risk": 7.209339265124742,
+          "clearance": 3.0339791096197306,
+          "uncertainty": 0.07007575757575346,
+          "pressure": 3.0339791096197306,
+          "error": null
+        },
+        {
+          "time": 15.991666666666399,
+          "team": 1,
+          "from": 20,
+          "role": "striker",
+          "target": 17,
+          "kind": "pass",
+          "origin": [
+            50,
+            32
+          ],
+          "aim": [
+            62,
+            32
+          ],
+          "risk": 0.26666666666665195,
+          "clearance": 8.600000000000023,
+          "uncertainty": 0.06666666666666299,
+          "pressure": 9.11666666666708,
+          "error": 0.10815918315388941
+        },
+        {
+          "time": 17.97499999999962,
+          "team": 1,
+          "from": 17,
+          "role": "midfielder",
+          "target": 18,
+          "kind": "pass",
+          "origin": [
+            58.31058070145421,
+            31.39586707682955
+          ],
+          "aim": [
+            58.146852701892186,
+            21.372608706947066
+          ],
+          "risk": 0,
+          "clearance": 9,
+          "uncertainty": 0,
+          "pressure": 10.208527329325324,
+          "error": 0.08206934944693202
+        },
+        {
+          "time": 21.158333333332774,
+          "team": 1,
+          "from": 18,
+          "role": "midfielder",
+          "target": 19,
+          "kind": "pass",
+          "origin": [
+            48.99300147606478,
+            20.974254679317976
+          ],
+          "aim": [
+            37.548800632492224,
+            55.43526552064097
+          ],
+          "risk": 10.423307371986148,
+          "clearance": 2.539583083272048,
+          "uncertainty": 0.07528409090908672,
+          "pressure": 3.5101927416909766,
+          "error": 0.16342046507550984
+        },
+        {
+          "time": 23.841666666665954,
+          "team": 1,
+          "from": 19,
+          "role": "winger",
+          "target": 20,
+          "kind": "pass",
+          "origin": [
+            34.36664093455855,
+            54.10594349684781
+          ],
+          "aim": [
+            33.4456176106965,
+            28.44920352902649
+          ],
+          "risk": 21.172775264827635,
+          "clearance": 0.000535208358884751,
+          "uncertainty": 0,
+          "pressure": 2.56911871298002,
+          "error": 0.4856637257890468
+        },
+        {
+          "time": 24.49999999999925,
+          "team": 0,
+          "from": 10,
+          "role": "winger",
+          "target": 3,
+          "kind": "pass",
+          "origin": [
+            34.15775466119426,
+            51.64735693398602
+          ],
+          "aim": [
+            26.61433521381041,
+            46.78078328660657
+          ],
+          "risk": 2.6168831168831126,
+          "clearance": 3.0398448487961947,
+          "uncertainty": 0.6542207792207781,
+          "pressure": 3.0398750143689925,
+          "error": 0.49028691023655646
+        },
+        {
+          "time": 25.758333333332512,
+          "team": 0,
+          "from": 3,
+          "role": "centreBack",
+          "target": 7,
+          "kind": "pass",
+          "origin": [
+            28.088009559704062,
+            47.41693137663046
+          ],
+          "aim": [
+            26.935784251860046,
+            40.58720323091812
+          ],
+          "risk": 0,
+          "clearance": 4.458779535517764,
+          "uncertainty": 0,
+          "pressure": 4.458779535517764,
+          "error": 0.06307910512193984
+        },
+        {
+          "time": 27.67499999999907,
+          "team": 0,
+          "from": 6,
+          "role": "midfielder",
+          "target": 1,
+          "kind": "pass",
+          "origin": [
+            26.586439056790486,
+            40.32373640900586
+          ],
+          "aim": [
+            13.589621525729068,
+            14.596604200873335
+          ],
+          "risk": 0.0016835016835017313,
+          "clearance": 2.8911239327087785,
+          "uncertainty": 0.00042087542087543284,
+          "pressure": 2.8911239327087785,
+          "error": 0.6306323953736304
+        },
+        {
+          "time": 29.816666666665615,
+          "team": 0,
+          "from": 5,
+          "role": "midfielder",
+          "target": 1,
+          "kind": "pass",
+          "origin": [
+            22.57063244513177,
+            26.56425768167574
+          ],
+          "aim": [
+            14.01502011734711,
+            9.617472310364677
+          ],
+          "risk": 0,
+          "clearance": 5.496182310486566,
+          "uncertainty": 0,
+          "pressure": 5.496182310486566,
+          "error": 0.3333112928106332
+        }
+      ],
+      "receipts": [
+        {
+          "launch": 0.14166666666666666,
+          "team": 0,
+          "receiver": 9,
+          "retained": true,
+          "time": 0.7,
+          "why": "recibe"
+        },
+        {
+          "launch": 0.9499999999999991,
+          "team": 0,
+          "receiver": 11,
+          "retained": false,
+          "time": 1.1499999999999984,
+          "why": "detiene el remate"
+        },
+        {
+          "launch": 2.116666666666662,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 2.508333333333327,
+          "why": "recibe"
+        },
+        {
+          "launch": 2.724999999999993,
+          "team": 1,
+          "receiver": 16,
+          "retained": true,
+          "time": 2.8999999999999924,
+          "why": "recibe"
+        },
+        {
+          "launch": 3.6749999999999896,
+          "team": 1,
+          "receiver": 15,
+          "retained": true,
+          "time": 3.9166666666666554,
+          "why": "recibe"
+        },
+        {
+          "launch": 4.7583333333333595,
+          "team": 1,
+          "receiver": 12,
+          "retained": true,
+          "time": 4.7583333333333595,
+          "why": "recibe"
+        },
+        {
+          "launch": 5.033333333333373,
+          "team": 1,
+          "receiver": 13,
+          "retained": true,
+          "time": 5.225000000000049,
+          "why": "recibe"
+        },
+        {
+          "launch": 6.691666666666789,
+          "team": 1,
+          "receiver": 11,
+          "retained": true,
+          "time": 6.8750000000001315,
+          "why": "recibe"
+        },
+        {
+          "launch": 8.441666666666828,
+          "team": 1,
+          "receiver": 14,
+          "retained": true,
+          "time": 8.683333333333481,
+          "why": "recibe"
+        },
+        {
+          "launch": 11.8583333333333,
+          "team": 1,
+          "receiver": 8,
+          "retained": false,
+          "time": 11.933333333333296,
+          "why": "intercepta"
+        },
+        {
+          "launch": 15.991666666666399,
+          "team": 1,
+          "receiver": 17,
+          "retained": true,
+          "time": 16.274999999999718,
+          "why": "recibe"
+        },
+        {
+          "launch": 17.97499999999962,
+          "team": 1,
+          "receiver": 18,
+          "retained": true,
+          "time": 18.191666666666276,
+          "why": "recibe"
+        },
+        {
+          "launch": 21.158333333332774,
+          "team": 1,
+          "receiver": 19,
+          "retained": true,
+          "time": 22.074999999999388,
+          "why": "recibe"
+        },
+        {
+          "launch": 23.841666666665954,
+          "team": 1,
+          "receiver": 10,
+          "retained": false,
+          "time": 23.85833333333262,
+          "why": "intercepta"
+        },
+        {
+          "launch": 24.49999999999925,
+          "team": 0,
+          "receiver": 3,
+          "retained": true,
+          "time": 24.67499999999924,
+          "why": "recibe"
+        },
+        {
+          "launch": 25.758333333332512,
+          "team": 0,
+          "receiver": 6,
+          "retained": true,
+          "time": 27.108333333332435,
+          "why": "controla"
+        },
+        {
+          "launch": 27.67499999999907,
+          "team": 0,
+          "receiver": 5,
+          "retained": true,
+          "time": 28.05833333333238,
+          "why": "recibe"
+        }
+      ]
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 10,
+        "changes": 1,
+        "rejects": 9,
+        "errors": 0
+      },
+      "264": {
+        "checks": 9,
+        "changes": 0,
+        "rejects": 9,
+        "errors": 0
+      },
+      "265": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "266": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "267": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "268": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "273": {
+        "checks": 1082,
+        "changes": 329,
+        "rejects": 753,
+        "errors": 0
+      },
+      "274": {
+        "checks": 293,
+        "changes": 251,
+        "rejects": 42,
+        "errors": 0
+      },
+      "275": {
+        "checks": 711,
+        "changes": 711,
+        "rejects": 0,
+        "errors": 0
+      },
+      "276": {
+        "checks": 460,
+        "changes": 460,
+        "rejects": 0,
+        "errors": 0
+      },
+      "277": {
+        "checks": 1,
+        "changes": 0,
+        "rejects": 1,
+        "errors": 0
+      },
+      "278": {
+        "checks": 460,
+        "changes": 460,
+        "rejects": 0,
+        "errors": 0
+      },
+      "282": {
+        "checks": 1,
+        "changes": 1,
+        "rejects": 0,
+        "errors": 0
+      },
+      "283": {
+        "checks": 323,
+        "changes": 72,
+        "rejects": 251,
+        "errors": 0
+      },
+      "284": {
+        "checks": 2,
+        "changes": 2,
+        "rejects": 0,
+        "errors": 0
+      },
+      "285": {
+        "checks": 251,
+        "changes": 0,
+        "rejects": 251,
+        "errors": 0
+      },
+      "286": {
+        "checks": 1,
+        "changes": 0,
+        "rejects": 1,
+        "errors": 0
+      }
+    },
+    "restored": true
+  }
+]

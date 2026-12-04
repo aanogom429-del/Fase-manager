@@ -1,0 +1,4256 @@
+[
+  {
+    "case": "finish",
+    "side": 0,
+    "seed": 4901,
+    "modes": [],
+    "seconds": 3,
+    "initialBall": [
+      85,
+      32,
+      0
+    ],
+    "finite": true,
+    "violations": 0,
+    "lab": {
+      "decisions": 10,
+      "branches": {
+        "shot": 1,
+        "keeper": 3,
+        "wait_support": 5,
+        "remembered_pass": 1
+      },
+      "launches": 2,
+      "passForward": 1,
+      "passBack": 1,
+      "passLateral": 0,
+      "shots": 1,
+      "receipts": 2,
+      "intended": 2,
+      "progressReceipts": 1,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 1,
+      "shotBlocked": 0,
+      "shotOutside": 1,
+      "shotDeclined": 0,
+      "samples": 13,
+      "thirdSamples": 0,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 5,
+      "waitEpisodes": 1,
+      "waitSeconds": 0.7916666666666641,
+      "decisionAgeSum": 5.374999999999985,
+      "decisionAges": 10,
+      "chains": 0,
+      "forwardChains": 0,
+      "wallChains": 1,
+      "shots": 1,
+      "shotGoals": 0,
+      "shotSaved": 1,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 15.75,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "final": {
+      "elapsed": 2.999999999999992,
+      "live": true,
+      "owner": 1,
+      "carrier": 11,
+      "ball": [
+        94.66576681852773,
+        25.759480300689383,
+        0
+      ],
+      "players": [
+        {
+          "id": 0,
+          "t": 0,
+          "x": 5.989622956095627,
+          "y": 25.38741362938013,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 1,
+          "t": 0,
+          "x": 68.21509382488554,
+          "y": 10.389745957079802,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "x": 64.0433638832301,
+          "y": 22.92246996562452,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "x": 62.30404307016872,
+          "y": 34.745431912901786,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "x": 64.096972201653,
+          "y": 48.01924026163123,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "x": 77.09525582939692,
+          "y": 26.126861671263452,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "x": 80.68431445453146,
+          "y": 28.71612533725012,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "x": 75.67089353645557,
+          "y": 43.77313323390672,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "x": 88.6825784145725,
+          "y": 19.52145312947273,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "x": 90.24363247720743,
+          "y": 31.127158093713543,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "x": 84.69733506783602,
+          "y": 42.88267477205644,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 11,
+          "t": 1,
+          "x": 94.66576681852773,
+          "y": 25.759480300689383,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "x": 93.68814742468199,
+          "y": 15.79023748770261,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 13,
+          "t": 1,
+          "x": 90.96186587883683,
+          "y": 22.229920210113246,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 14,
+          "t": 1,
+          "x": 92.967233686716,
+          "y": 33.53820385729476,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 15,
+          "t": 1,
+          "x": 93.2108398982393,
+          "y": 42.73489384618658,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 16,
+          "t": 1,
+          "x": 72.05178599159217,
+          "y": 7.474914565931577,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 17,
+          "t": 1,
+          "x": 81.06388921123194,
+          "y": 35.20776143918309,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 18,
+          "t": 1,
+          "x": 74.03451505358787,
+          "y": 42.47091456736848,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 19,
+          "t": 1,
+          "x": 62.341090376441414,
+          "y": 25.74885903619088,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 20,
+          "t": 1,
+          "x": 65.13467229561658,
+          "y": 32.934075671170234,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 21,
+          "t": 1,
+          "x": 65.63068430516965,
+          "y": 39.93257637958912,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        }
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "passes": 2,
+      "shots": 1,
+      "turnovers": 1
+    },
+    "shadow": {
+      "ticks": 360,
+      "samples": 14,
+      "validWindows": 3,
+      "anchors": 1,
+      "evaluated": 0,
+      "discarded": 1,
+      "players": 0,
+      "sumRidge": 0,
+      "sumVelocity": 0,
+      "sumStatic": 0,
+      "outside": 0,
+      "errors": 0,
+      "maeRidge": null,
+      "maeVelocity": null,
+      "maeStatic": null
+    },
+    "space": {
+      "frames": 7,
+      "cells": 336,
+      "disagree": 105,
+      "evaluated": 42,
+      "dynamicCorrect": 29,
+      "nearestCorrect": 34,
+      "dynamicDecisive": 32,
+      "nearestDecisive": 38,
+      "dynamicCoveredCorrect": 29,
+      "nearestCoveredCorrect": 34,
+      "censored": 3,
+      "errors": 0,
+      "zones": [
+        [
+          55,
+          0,
+          1,
+          0
+        ],
+        [
+          47,
+          5,
+          4,
+          0
+        ],
+        [
+          23,
+          20,
+          13,
+          0
+        ],
+        [
+          25,
+          23,
+          8,
+          0
+        ],
+        [
+          22,
+          22,
+          12,
+          0
+        ],
+        [
+          7,
+          40,
+          9,
+          0
+        ]
+      ]
+    },
+    "restored": true
+  },
+  {
+    "case": "finish",
+    "side": 0,
+    "seed": 4901,
+    "modes": [
+      168
+    ],
+    "seconds": 3,
+    "initialBall": [
+      85,
+      32,
+      0
+    ],
+    "finite": true,
+    "violations": 0,
+    "lab": {
+      "decisions": 10,
+      "branches": {
+        "shot": 1,
+        "keeper": 3,
+        "wait_support": 5,
+        "remembered_pass": 1
+      },
+      "launches": 2,
+      "passForward": 1,
+      "passBack": 1,
+      "passLateral": 0,
+      "shots": 1,
+      "receipts": 2,
+      "intended": 2,
+      "progressReceipts": 1,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 1,
+      "shotBlocked": 0,
+      "shotOutside": 1,
+      "shotDeclined": 0,
+      "samples": 13,
+      "thirdSamples": 0,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 5,
+      "waitEpisodes": 1,
+      "waitSeconds": 0.7916666666666641,
+      "decisionAgeSum": 5.374999999999985,
+      "decisionAges": 10,
+      "chains": 0,
+      "forwardChains": 0,
+      "wallChains": 1,
+      "shots": 1,
+      "shotGoals": 0,
+      "shotSaved": 1,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 15.75,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "final": {
+      "elapsed": 2.999999999999992,
+      "live": true,
+      "owner": 1,
+      "carrier": 11,
+      "ball": [
+        94.66576681852773,
+        25.759480300689383,
+        0
+      ],
+      "players": [
+        {
+          "id": 0,
+          "t": 0,
+          "x": 5.989622956095627,
+          "y": 25.38741362938013,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 1,
+          "t": 0,
+          "x": 68.21509382488554,
+          "y": 10.389745957079802,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "x": 64.0433638832301,
+          "y": 22.92246996562452,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "x": 62.30404307016872,
+          "y": 34.745431912901786,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "x": 64.096972201653,
+          "y": 48.01924026163123,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "x": 77.09525582939692,
+          "y": 26.126861671263452,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "x": 80.68431445453146,
+          "y": 28.71612533725012,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "x": 75.67089353645557,
+          "y": 43.77313323390672,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "x": 88.6825784145725,
+          "y": 19.52145312947273,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "x": 90.24363247720743,
+          "y": 31.127158093713543,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "x": 84.69733506783602,
+          "y": 42.88267477205644,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 11,
+          "t": 1,
+          "x": 94.66576681852773,
+          "y": 25.759480300689383,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "x": 93.68814742468199,
+          "y": 15.79023748770261,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 13,
+          "t": 1,
+          "x": 90.96186587883683,
+          "y": 22.229920210113246,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 14,
+          "t": 1,
+          "x": 92.967233686716,
+          "y": 33.53820385729476,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 15,
+          "t": 1,
+          "x": 93.2108398982393,
+          "y": 42.73489384618658,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 16,
+          "t": 1,
+          "x": 72.05178599159217,
+          "y": 7.474914565931577,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 17,
+          "t": 1,
+          "x": 81.06388921123194,
+          "y": 35.20776143918309,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 18,
+          "t": 1,
+          "x": 74.03451505358787,
+          "y": 42.47091456736848,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 19,
+          "t": 1,
+          "x": 62.341090376441414,
+          "y": 25.74885903619088,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 20,
+          "t": 1,
+          "x": 65.13467229561658,
+          "y": 32.934075671170234,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 21,
+          "t": 1,
+          "x": 65.63068430516965,
+          "y": 39.93257637958912,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        }
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "passes": 2,
+      "shots": 1,
+      "turnovers": 1
+    },
+    "shadow": {
+      "ticks": 360,
+      "samples": 14,
+      "validWindows": 3,
+      "anchors": 1,
+      "evaluated": 0,
+      "discarded": 1,
+      "players": 0,
+      "sumRidge": 0,
+      "sumVelocity": 0,
+      "sumStatic": 0,
+      "outside": 0,
+      "errors": 0,
+      "maeRidge": null,
+      "maeVelocity": null,
+      "maeStatic": null
+    },
+    "space": {
+      "frames": 7,
+      "cells": 336,
+      "disagree": 105,
+      "evaluated": 42,
+      "dynamicCorrect": 29,
+      "nearestCorrect": 34,
+      "dynamicDecisive": 32,
+      "nearestDecisive": 38,
+      "dynamicCoveredCorrect": 29,
+      "nearestCoveredCorrect": 34,
+      "censored": 3,
+      "errors": 0,
+      "zones": [
+        [
+          55,
+          0,
+          1,
+          0
+        ],
+        [
+          47,
+          5,
+          4,
+          0
+        ],
+        [
+          23,
+          20,
+          13,
+          0
+        ],
+        [
+          25,
+          23,
+          8,
+          0
+        ],
+        [
+          22,
+          22,
+          12,
+          0
+        ],
+        [
+          7,
+          40,
+          9,
+          0
+        ]
+      ]
+    },
+    "restored": true
+  },
+  {
+    "case": "finish",
+    "side": 1,
+    "seed": 4903,
+    "modes": [],
+    "seconds": 3,
+    "initialBall": [
+      15,
+      32,
+      0
+    ],
+    "finite": true,
+    "violations": 0,
+    "lab": {
+      "decisions": 9,
+      "branches": {
+        "shot": 1,
+        "keeper": 3,
+        "wait_support": 4,
+        "useful_forward": 1
+      },
+      "launches": 2,
+      "passForward": 2,
+      "passBack": 0,
+      "passLateral": 0,
+      "shots": 1,
+      "receipts": 1,
+      "intended": 1,
+      "progressReceipts": 1,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 1,
+      "shotBlocked": 0,
+      "shotOutside": 1,
+      "shotDeclined": 0,
+      "samples": 8,
+      "thirdSamples": 0,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 4,
+      "waitEpisodes": 1,
+      "waitSeconds": 0.6333333333333313,
+      "decisionAgeSum": 4.299999999999988,
+      "decisionAges": 9,
+      "chains": 0,
+      "forwardChains": 0,
+      "wallChains": 0,
+      "shots": 1,
+      "shotGoals": 0,
+      "shotSaved": 1,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 15.75,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "final": {
+      "elapsed": 2.999999999999992,
+      "live": false,
+      "owner": null,
+      "carrier": null,
+      "ball": [
+        37.828305904825804,
+        44.049802219037176,
+        0
+      ],
+      "players": [
+        {
+          "id": 0,
+          "t": 0,
+          "x": 5.319053994244163,
+          "y": 38.33090904213922,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 1,
+          "t": 0,
+          "x": 7.054851710665804,
+          "y": 48.34138291584495,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "x": 9.013787597082638,
+          "y": 42.70137547537805,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "x": 7.716468797157744,
+          "y": 33.55522990925976,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "x": 6.255436074669193,
+          "y": 21.57785689081615,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "x": 27.877404390081754,
+          "y": 57.871644191067496,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "x": 19.63691550464297,
+          "y": 29.922624551799426,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "x": 24.645871840129757,
+          "y": 21.572311440873005,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "x": 38.98790411022771,
+          "y": 39.987211713916494,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "x": 32.430908473028765,
+          "y": 33.05005470444269,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "x": 36.94505818595618,
+          "y": 25.237985029247557,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 11,
+          "t": 1,
+          "x": 94.01002555634,
+          "y": 38.71069045298093,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "x": 32.017220700362095,
+          "y": 52.93053741621176,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 13,
+          "t": 1,
+          "x": 36.70649221577851,
+          "y": 40.55437869535459,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 14,
+          "t": 1,
+          "x": 38.70688078301801,
+          "y": 30.521623255637156,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 15,
+          "t": 1,
+          "x": 36.17325792730161,
+          "y": 16.459767059718466,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 16,
+          "t": 1,
+          "x": 21.56476218233151,
+          "y": 53.353008188585015,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 17,
+          "t": 1,
+          "x": 20.76209017939803,
+          "y": 37.02370618406737,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 18,
+          "t": 1,
+          "x": 26.4552800120805,
+          "y": 26.2565262592756,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 19,
+          "t": 1,
+          "x": 11.932664817242333,
+          "y": 42.725813435335034,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 20,
+          "t": 1,
+          "x": 9.858557054504846,
+          "y": 31.75442475909802,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 21,
+          "t": 1,
+          "x": 19.072617164526072,
+          "y": 20.135524249876823,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        }
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "passes": 2,
+      "shots": 1,
+      "turnovers": 1
+    },
+    "shadow": {
+      "ticks": 360,
+      "samples": 10,
+      "validWindows": 0,
+      "anchors": 0,
+      "evaluated": 0,
+      "discarded": 0,
+      "players": 0,
+      "sumRidge": 0,
+      "sumVelocity": 0,
+      "sumStatic": 0,
+      "outside": 0,
+      "errors": 0,
+      "maeRidge": null,
+      "maeVelocity": null,
+      "maeStatic": null
+    },
+    "space": {
+      "frames": 5,
+      "cells": 240,
+      "disagree": 69,
+      "evaluated": 0,
+      "dynamicCorrect": 0,
+      "nearestCorrect": 0,
+      "dynamicDecisive": 0,
+      "nearestDecisive": 0,
+      "dynamicCoveredCorrect": 0,
+      "nearestCoveredCorrect": 0,
+      "censored": 3,
+      "errors": 0,
+      "zones": [
+        [
+          28,
+          5,
+          7,
+          0
+        ],
+        [
+          17,
+          11,
+          12,
+          0
+        ],
+        [
+          18,
+          20,
+          2,
+          0
+        ],
+        [
+          13,
+          17,
+          10,
+          0
+        ],
+        [
+          2,
+          32,
+          6,
+          0
+        ],
+        [
+          0,
+          40,
+          0,
+          0
+        ]
+      ]
+    },
+    "restored": true
+  },
+  {
+    "case": "finish",
+    "side": 1,
+    "seed": 4903,
+    "modes": [
+      168
+    ],
+    "seconds": 3,
+    "initialBall": [
+      15,
+      32,
+      0
+    ],
+    "finite": true,
+    "violations": 0,
+    "lab": {
+      "decisions": 9,
+      "branches": {
+        "shot": 1,
+        "keeper": 3,
+        "wait_support": 4,
+        "useful_forward": 1
+      },
+      "launches": 2,
+      "passForward": 2,
+      "passBack": 0,
+      "passLateral": 0,
+      "shots": 1,
+      "receipts": 1,
+      "intended": 1,
+      "progressReceipts": 1,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 1,
+      "shotBlocked": 0,
+      "shotOutside": 1,
+      "shotDeclined": 0,
+      "samples": 8,
+      "thirdSamples": 0,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 4,
+      "waitEpisodes": 1,
+      "waitSeconds": 0.6333333333333313,
+      "decisionAgeSum": 4.299999999999988,
+      "decisionAges": 9,
+      "chains": 0,
+      "forwardChains": 0,
+      "wallChains": 0,
+      "shots": 1,
+      "shotGoals": 0,
+      "shotSaved": 1,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 15.75,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "final": {
+      "elapsed": 2.999999999999992,
+      "live": false,
+      "owner": null,
+      "carrier": null,
+      "ball": [
+        37.828305904825804,
+        44.049802219037176,
+        0
+      ],
+      "players": [
+        {
+          "id": 0,
+          "t": 0,
+          "x": 5.319053994244163,
+          "y": 38.33090904213922,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 1,
+          "t": 0,
+          "x": 7.054851710665804,
+          "y": 48.34138291584495,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "x": 9.013787597082638,
+          "y": 42.70137547537805,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "x": 7.716468797157744,
+          "y": 33.55522990925976,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "x": 6.255436074669193,
+          "y": 21.57785689081615,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "x": 27.877404390081754,
+          "y": 57.871644191067496,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "x": 19.63691550464297,
+          "y": 29.922624551799426,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "x": 24.645871840129757,
+          "y": 21.572311440873005,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "x": 38.98790411022771,
+          "y": 39.987211713916494,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "x": 32.430908473028765,
+          "y": 33.05005470444269,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "x": 36.94505818595618,
+          "y": 25.237985029247557,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 11,
+          "t": 1,
+          "x": 94.01002555634,
+          "y": 38.71069045298093,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "x": 32.017220700362095,
+          "y": 52.93053741621176,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 13,
+          "t": 1,
+          "x": 36.70649221577851,
+          "y": 40.55437869535459,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 14,
+          "t": 1,
+          "x": 38.70688078301801,
+          "y": 30.521623255637156,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 15,
+          "t": 1,
+          "x": 36.17325792730161,
+          "y": 16.459767059718466,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 16,
+          "t": 1,
+          "x": 21.56476218233151,
+          "y": 53.353008188585015,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 17,
+          "t": 1,
+          "x": 20.76209017939803,
+          "y": 37.02370618406737,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 18,
+          "t": 1,
+          "x": 26.4552800120805,
+          "y": 26.2565262592756,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 19,
+          "t": 1,
+          "x": 11.932664817242333,
+          "y": 42.725813435335034,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 20,
+          "t": 1,
+          "x": 9.858557054504846,
+          "y": 31.75442475909802,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 21,
+          "t": 1,
+          "x": 19.072617164526072,
+          "y": 20.135524249876823,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        }
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "passes": 2,
+      "shots": 1,
+      "turnovers": 1
+    },
+    "shadow": {
+      "ticks": 360,
+      "samples": 10,
+      "validWindows": 0,
+      "anchors": 0,
+      "evaluated": 0,
+      "discarded": 0,
+      "players": 0,
+      "sumRidge": 0,
+      "sumVelocity": 0,
+      "sumStatic": 0,
+      "outside": 0,
+      "errors": 0,
+      "maeRidge": null,
+      "maeVelocity": null,
+      "maeStatic": null
+    },
+    "space": {
+      "frames": 5,
+      "cells": 240,
+      "disagree": 69,
+      "evaluated": 0,
+      "dynamicCorrect": 0,
+      "nearestCorrect": 0,
+      "dynamicDecisive": 0,
+      "nearestDecisive": 0,
+      "dynamicCoveredCorrect": 0,
+      "nearestCoveredCorrect": 0,
+      "censored": 3,
+      "errors": 0,
+      "zones": [
+        [
+          28,
+          5,
+          7,
+          0
+        ],
+        [
+          17,
+          11,
+          12,
+          0
+        ],
+        [
+          18,
+          20,
+          2,
+          0
+        ],
+        [
+          13,
+          17,
+          10,
+          0
+        ],
+        [
+          2,
+          32,
+          6,
+          0
+        ],
+        [
+          0,
+          40,
+          0,
+          0
+        ]
+      ]
+    },
+    "restored": true
+  },
+  {
+    "case": "finish",
+    "side": 0,
+    "seed": 4909,
+    "modes": [],
+    "seconds": 3,
+    "initialBall": [
+      85,
+      32,
+      0
+    ],
+    "finite": true,
+    "violations": 0,
+    "lab": {
+      "decisions": 2,
+      "branches": {
+        "useful_conserve": 1,
+        "cross": 1
+      },
+      "launches": 2,
+      "passForward": 1,
+      "passBack": 0,
+      "passLateral": 1,
+      "shots": 1,
+      "receipts": 2,
+      "intended": 2,
+      "progressReceipts": 1,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 1,
+      "shotBlocked": 0,
+      "shotOutside": 1,
+      "shotDeclined": 1,
+      "samples": 3,
+      "thirdSamples": 3,
+      "boxSamples": 1,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 0,
+      "waitEpisodes": 0,
+      "waitSeconds": 0,
+      "decisionAgeSum": 0.1999999999999993,
+      "decisionAges": 2,
+      "chains": 0,
+      "forwardChains": 0,
+      "wallChains": 0,
+      "shots": 1,
+      "shotGoals": 0,
+      "shotSaved": 0,
+      "shotBlocked": 0,
+      "shotOut": 1,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 15.393761741161688,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "final": {
+      "elapsed": 2.999999999999992,
+      "live": false,
+      "owner": null,
+      "carrier": null,
+      "ball": [
+        94.5,
+        34.782260301620276,
+        0
+      ],
+      "players": [
+        {
+          "id": 0,
+          "t": 0,
+          "x": 6.155751371414031,
+          "y": 36.391598858065265,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 1,
+          "t": 0,
+          "x": 60.08937452247755,
+          "y": 5.538952785487482,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "x": 55.51293534729315,
+          "y": 24.776653993158547,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "x": 54.387292122896916,
+          "y": 42.83675501497023,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "x": 59.66713534715447,
+          "y": 56.83749497272558,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "x": 71.66686368890457,
+          "y": 18.974670774489123,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "x": 71.28161019094198,
+          "y": 31.661812336501008,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "x": 72.58630566745623,
+          "y": 48.34435702348661,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "x": 83.44703184217072,
+          "y": 13.954052001586938,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "x": 83.4860219892627,
+          "y": 32.15275854220722,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "x": 82.19458780822926,
+          "y": 53.48713353653951,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 11,
+          "t": 1,
+          "x": 94.5,
+          "y": 34.782260301620276,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "x": 91.82190784509444,
+          "y": 14.91542412275946,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 13,
+          "t": 1,
+          "x": 92.0297547776229,
+          "y": 25.788184103144424,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 14,
+          "t": 1,
+          "x": 90.15947987250422,
+          "y": 43.03410686094259,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 15,
+          "t": 1,
+          "x": 89.84771944816053,
+          "y": 51.01712612128494,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 16,
+          "t": 1,
+          "x": 76.68091425823197,
+          "y": 16.436258938524034,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 17,
+          "t": 1,
+          "x": 78.38069257834934,
+          "y": 29.368766511117887,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 18,
+          "t": 1,
+          "x": 79.31931426114666,
+          "y": 40.691851246581734,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 19,
+          "t": 1,
+          "x": 62.02165415472203,
+          "y": 16.81793984269805,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 20,
+          "t": 1,
+          "x": 63.87795613346194,
+          "y": 31.171408168823405,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 21,
+          "t": 1,
+          "x": 61.922549218847735,
+          "y": 47.070051548075185,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        }
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "passes": 2,
+      "shots": 1,
+      "turnovers": 0
+    },
+    "shadow": {
+      "ticks": 360,
+      "samples": 4,
+      "validWindows": 0,
+      "anchors": 0,
+      "evaluated": 0,
+      "discarded": 0,
+      "players": 0,
+      "sumRidge": 0,
+      "sumVelocity": 0,
+      "sumStatic": 0,
+      "outside": 0,
+      "errors": 0,
+      "maeRidge": null,
+      "maeVelocity": null,
+      "maeStatic": null
+    },
+    "space": {
+      "frames": 2,
+      "cells": 96,
+      "disagree": 12,
+      "evaluated": 0,
+      "dynamicCorrect": 0,
+      "nearestCorrect": 0,
+      "dynamicDecisive": 0,
+      "nearestDecisive": 0,
+      "dynamicCoveredCorrect": 0,
+      "nearestCoveredCorrect": 0,
+      "censored": 2,
+      "errors": 0,
+      "zones": [
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          0,
+          1,
+          0
+        ],
+        [
+          14,
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          7,
+          4,
+          0
+        ],
+        [
+          3,
+          8,
+          5,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0
+        ]
+      ]
+    },
+    "restored": true
+  },
+  {
+    "case": "finish",
+    "side": 0,
+    "seed": 4909,
+    "modes": [
+      168
+    ],
+    "seconds": 3,
+    "initialBall": [
+      85,
+      32,
+      0
+    ],
+    "finite": true,
+    "violations": 0,
+    "lab": {
+      "decisions": 10,
+      "branches": {
+        "shot": 1,
+        "keeper": 3,
+        "wait_support": 5,
+        "remembered_pass": 1
+      },
+      "launches": 2,
+      "passForward": 1,
+      "passBack": 1,
+      "passLateral": 0,
+      "shots": 1,
+      "receipts": 1,
+      "intended": 1,
+      "progressReceipts": 1,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 1,
+      "shotBlocked": 0,
+      "shotOutside": 1,
+      "shotDeclined": 1,
+      "samples": 12,
+      "thirdSamples": 0,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 5,
+      "waitEpisodes": 1,
+      "waitSeconds": 0.7916666666666641,
+      "decisionAgeSum": 5.424999999999985,
+      "decisionAges": 10,
+      "chains": 0,
+      "forwardChains": 0,
+      "wallChains": 0,
+      "shots": 1,
+      "shotGoals": 0,
+      "shotSaved": 1,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 15.75,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 1,
+        "changes": 1,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "final": {
+      "elapsed": 2.999999999999992,
+      "live": false,
+      "owner": null,
+      "carrier": null,
+      "ball": [
+        91.08259528781409,
+        22.587999008851913,
+        0
+      ],
+      "players": [
+        {
+          "id": 0,
+          "t": 0,
+          "x": 5.9899079495415934,
+          "y": 25.474555716784263,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 1,
+          "t": 0,
+          "x": 68.30239723121014,
+          "y": 10.66851471892655,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "x": 64.03598882731617,
+          "y": 22.94031398219409,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "x": 62.30746351069848,
+          "y": 34.76900486656029,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "x": 64.12401612128916,
+          "y": 48.17878011755531,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "x": 77.08874805915944,
+          "y": 26.149845364233574,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "x": 80.68343096953812,
+          "y": 28.74693301660338,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "x": 75.68224744719724,
+          "y": 43.768869403782844,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "x": 88.65387969204617,
+          "y": 19.52720484902485,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "x": 90.30750534605052,
+          "y": 31.42221182923898,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "x": 84.69085765789139,
+          "y": 42.890132941440456,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 11,
+          "t": 1,
+          "x": 94.73188343768426,
+          "y": 25.85889342376125,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "x": 93.70100861290055,
+          "y": 15.844407662237339,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 13,
+          "t": 1,
+          "x": 90.92468203004042,
+          "y": 22.342779010760914,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 14,
+          "t": 1,
+          "x": 92.93389556448714,
+          "y": 33.54970910405148,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 15,
+          "t": 1,
+          "x": 93.23292227793196,
+          "y": 42.85458601810369,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 16,
+          "t": 1,
+          "x": 71.94663654627291,
+          "y": 7.870552376948947,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 17,
+          "t": 1,
+          "x": 81.07493407776136,
+          "y": 35.237008317188966,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 18,
+          "t": 1,
+          "x": 74.02312033789362,
+          "y": 42.46795793444081,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 19,
+          "t": 1,
+          "x": 62.33689087277921,
+          "y": 25.744159311538873,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 20,
+          "t": 1,
+          "x": 65.15165137138516,
+          "y": 32.92753256485041,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 21,
+          "t": 1,
+          "x": 65.23356129859522,
+          "y": 39.5049837718629,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        }
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "passes": 2,
+      "shots": 1,
+      "turnovers": 1
+    },
+    "shadow": {
+      "ticks": 360,
+      "samples": 14,
+      "validWindows": 4,
+      "anchors": 1,
+      "evaluated": 0,
+      "discarded": 1,
+      "players": 0,
+      "sumRidge": 0,
+      "sumVelocity": 0,
+      "sumStatic": 0,
+      "outside": 0,
+      "errors": 0,
+      "maeRidge": null,
+      "maeVelocity": null,
+      "maeStatic": null
+    },
+    "space": {
+      "frames": 7,
+      "cells": 336,
+      "disagree": 112,
+      "evaluated": 42,
+      "dynamicCorrect": 29,
+      "nearestCorrect": 34,
+      "dynamicDecisive": 34,
+      "nearestDecisive": 38,
+      "dynamicCoveredCorrect": 29,
+      "nearestCoveredCorrect": 34,
+      "censored": 3,
+      "errors": 0,
+      "zones": [
+        [
+          55,
+          0,
+          1,
+          0
+        ],
+        [
+          46,
+          5,
+          5,
+          0
+        ],
+        [
+          23,
+          22,
+          11,
+          0
+        ],
+        [
+          24,
+          24,
+          8,
+          0
+        ],
+        [
+          20,
+          21,
+          15,
+          0
+        ],
+        [
+          6,
+          38,
+          12,
+          0
+        ]
+      ]
+    },
+    "restored": true
+  },
+  {
+    "case": "finish",
+    "side": 1,
+    "seed": 4919,
+    "modes": [],
+    "seconds": 3,
+    "initialBall": [
+      15,
+      32,
+      0
+    ],
+    "finite": true,
+    "violations": 0,
+    "lab": {
+      "decisions": 8,
+      "branches": {
+        "shot": 1,
+        "keeper": 4,
+        "wait_support": 2,
+        "remembered_pass": 1
+      },
+      "launches": 2,
+      "passForward": 1,
+      "passBack": 1,
+      "passLateral": 0,
+      "shots": 1,
+      "receipts": 2,
+      "intended": 2,
+      "progressReceipts": 1,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 1,
+      "shotBlocked": 0,
+      "shotOutside": 1,
+      "shotDeclined": 0,
+      "samples": 13,
+      "thirdSamples": 0,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 2,
+      "waitEpisodes": 1,
+      "waitSeconds": 0.31666666666666576,
+      "decisionAgeSum": 3.6083333333333254,
+      "decisionAges": 8,
+      "chains": 0,
+      "forwardChains": 0,
+      "wallChains": 1,
+      "shots": 1,
+      "shotGoals": 0,
+      "shotSaved": 1,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 15.75,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "final": {
+      "elapsed": 2.999999999999992,
+      "live": true,
+      "owner": 0,
+      "carrier": 0,
+      "ball": [
+        5.053092819355208,
+        36.695156873022306,
+        0
+      ],
+      "players": [
+        {
+          "id": 0,
+          "t": 0,
+          "x": 5.053092819355208,
+          "y": 36.695156873022306,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 1,
+          "t": 0,
+          "x": 7.9111034141774725,
+          "y": 47.66427449973736,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "x": 9.355373444271935,
+          "y": 40.31007093339499,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "x": 8.872517325998615,
+          "y": 32.81113853495661,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "x": 6.490387526598184,
+          "y": 20.72065818923007,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "x": 25.707471037975115,
+          "y": 57.052215282286035,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "x": 21.47791857778998,
+          "y": 39.939600823878905,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "x": 25.90441926271427,
+          "y": 22.955813882095313,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "x": 38.2612429289256,
+          "y": 38.064967267817615,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "x": 34.53093247222073,
+          "y": 32.93033061169179,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "x": 37.76254045639978,
+          "y": 26.11872849369253,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 11,
+          "t": 1,
+          "x": 94.01423071657045,
+          "y": 37.181347860938224,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "x": 34.88662017699188,
+          "y": 51.328153935273306,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 13,
+          "t": 1,
+          "x": 36.660473222165734,
+          "y": 40.14423226324964,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 14,
+          "t": 1,
+          "x": 38.11209000646138,
+          "y": 29.635009750405587,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 15,
+          "t": 1,
+          "x": 35.758020798576965,
+          "y": 15.836314646857561,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 16,
+          "t": 1,
+          "x": 23.869184785964816,
+          "y": 54.91308920105639,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 17,
+          "t": 1,
+          "x": 20.41283533843699,
+          "y": 38.34929418642198,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 18,
+          "t": 1,
+          "x": 25.30676719756854,
+          "y": 25.535137154245582,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 19,
+          "t": 1,
+          "x": 11.234124065565263,
+          "y": 42.56947895704101,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 20,
+          "t": 1,
+          "x": 8.179205929611134,
+          "y": 31.06981256736982,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 21,
+          "t": 1,
+          "x": 15.859334584894196,
+          "y": 22.056635726117733,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        }
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "passes": 2,
+      "shots": 1,
+      "turnovers": 1
+    },
+    "shadow": {
+      "ticks": 360,
+      "samples": 15,
+      "validWindows": 3,
+      "anchors": 2,
+      "evaluated": 0,
+      "discarded": 2,
+      "players": 0,
+      "sumRidge": 0,
+      "sumVelocity": 0,
+      "sumStatic": 0,
+      "outside": 0,
+      "errors": 0,
+      "maeRidge": null,
+      "maeVelocity": null,
+      "maeStatic": null
+    },
+    "space": {
+      "frames": 8,
+      "cells": 384,
+      "disagree": 135,
+      "evaluated": 80,
+      "dynamicCorrect": 69,
+      "nearestCorrect": 74,
+      "dynamicDecisive": 73,
+      "nearestDecisive": 75,
+      "dynamicCoveredCorrect": 69,
+      "nearestCoveredCorrect": 74,
+      "censored": 3,
+      "errors": 0,
+      "zones": [
+        [
+          38,
+          11,
+          15,
+          0
+        ],
+        [
+          18,
+          28,
+          18,
+          0
+        ],
+        [
+          26,
+          33,
+          5,
+          0
+        ],
+        [
+          33,
+          19,
+          12,
+          0
+        ],
+        [
+          8,
+          47,
+          9,
+          0
+        ],
+        [
+          0,
+          64,
+          0,
+          0
+        ]
+      ]
+    },
+    "restored": true
+  },
+  {
+    "case": "finish",
+    "side": 1,
+    "seed": 4919,
+    "modes": [
+      168
+    ],
+    "seconds": 3,
+    "initialBall": [
+      15,
+      32,
+      0
+    ],
+    "finite": true,
+    "violations": 0,
+    "lab": {
+      "decisions": 8,
+      "branches": {
+        "shot": 1,
+        "keeper": 4,
+        "wait_support": 2,
+        "remembered_pass": 1
+      },
+      "launches": 2,
+      "passForward": 1,
+      "passBack": 1,
+      "passLateral": 0,
+      "shots": 1,
+      "receipts": 2,
+      "intended": 2,
+      "progressReceipts": 1,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 1,
+      "shotBlocked": 0,
+      "shotOutside": 1,
+      "shotDeclined": 0,
+      "samples": 13,
+      "thirdSamples": 0,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 2,
+      "waitEpisodes": 1,
+      "waitSeconds": 0.31666666666666576,
+      "decisionAgeSum": 3.6083333333333254,
+      "decisionAges": 8,
+      "chains": 0,
+      "forwardChains": 0,
+      "wallChains": 1,
+      "shots": 1,
+      "shotGoals": 0,
+      "shotSaved": 1,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 15.75,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "final": {
+      "elapsed": 2.999999999999992,
+      "live": true,
+      "owner": 0,
+      "carrier": 0,
+      "ball": [
+        5.053092819355208,
+        36.695156873022306,
+        0
+      ],
+      "players": [
+        {
+          "id": 0,
+          "t": 0,
+          "x": 5.053092819355208,
+          "y": 36.695156873022306,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 1,
+          "t": 0,
+          "x": 7.9111034141774725,
+          "y": 47.66427449973736,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "x": 9.355373444271935,
+          "y": 40.31007093339499,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "x": 8.872517325998615,
+          "y": 32.81113853495661,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "x": 6.490387526598184,
+          "y": 20.72065818923007,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "x": 25.707471037975115,
+          "y": 57.052215282286035,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "x": 21.47791857778998,
+          "y": 39.939600823878905,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "x": 25.90441926271427,
+          "y": 22.955813882095313,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "x": 38.2612429289256,
+          "y": 38.064967267817615,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "x": 34.53093247222073,
+          "y": 32.93033061169179,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "x": 37.76254045639978,
+          "y": 26.11872849369253,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 11,
+          "t": 1,
+          "x": 94.01423071657045,
+          "y": 37.181347860938224,
+          "speed": 6,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "x": 34.88662017699188,
+          "y": 51.328153935273306,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 13,
+          "t": 1,
+          "x": 36.660473222165734,
+          "y": 40.14423226324964,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 14,
+          "t": 1,
+          "x": 38.11209000646138,
+          "y": 29.635009750405587,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 15,
+          "t": 1,
+          "x": 35.758020798576965,
+          "y": 15.836314646857561,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 16,
+          "t": 1,
+          "x": 23.869184785964816,
+          "y": 54.91308920105639,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 17,
+          "t": 1,
+          "x": 20.41283533843699,
+          "y": 38.34929418642198,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 18,
+          "t": 1,
+          "x": 25.30676719756854,
+          "y": 25.535137154245582,
+          "speed": 7.5,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 19,
+          "t": 1,
+          "x": 11.234124065565263,
+          "y": 42.56947895704101,
+          "speed": 7.95,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 20,
+          "t": 1,
+          "x": 8.179205929611134,
+          "y": 31.06981256736982,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        },
+        {
+          "id": 21,
+          "t": 1,
+          "x": 15.859334584894196,
+          "y": 22.056635726117733,
+          "speed": 8,
+          "acc": 3.764705882352941,
+          "brake": 4.705882352941177
+        }
+      ],
+      "score": [
+        0,
+        0
+      ],
+      "passes": 2,
+      "shots": 1,
+      "turnovers": 1
+    },
+    "shadow": {
+      "ticks": 360,
+      "samples": 15,
+      "validWindows": 3,
+      "anchors": 2,
+      "evaluated": 0,
+      "discarded": 2,
+      "players": 0,
+      "sumRidge": 0,
+      "sumVelocity": 0,
+      "sumStatic": 0,
+      "outside": 0,
+      "errors": 0,
+      "maeRidge": null,
+      "maeVelocity": null,
+      "maeStatic": null
+    },
+    "space": {
+      "frames": 8,
+      "cells": 384,
+      "disagree": 135,
+      "evaluated": 80,
+      "dynamicCorrect": 69,
+      "nearestCorrect": 74,
+      "dynamicDecisive": 73,
+      "nearestDecisive": 75,
+      "dynamicCoveredCorrect": 69,
+      "nearestCoveredCorrect": 74,
+      "censored": 3,
+      "errors": 0,
+      "zones": [
+        [
+          38,
+          11,
+          15,
+          0
+        ],
+        [
+          18,
+          28,
+          18,
+          0
+        ],
+        [
+          26,
+          33,
+          5,
+          0
+        ],
+        [
+          33,
+          19,
+          12,
+          0
+        ],
+        [
+          8,
+          47,
+          9,
+          0
+        ],
+        [
+          0,
+          64,
+          0,
+          0
+        ]
+      ]
+    },
+    "restored": true
+  }
+]

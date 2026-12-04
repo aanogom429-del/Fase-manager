@@ -1,4 +1,4 @@
-# Hoja de ruta vigente · consolidación y motor 0.420
+# Hoja de ruta vigente · consolidación y motor 0.430
 
 Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización: `893709c76694619bb84b507a994ae57421a83c42`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
@@ -9,9 +9,22 @@ Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.420 | Candidata activa; mismos modos físicos que 0.410, auditoría pasiva; 0.404 y 0.401 como referencias |
+| `lab/experimental.html` | 0.430 | Candidata activa; episodios exportables y elegibilidad en balón parado; 0.420, 0.404 y 0.401 como referencias |
 
-El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.420 (mismo repertorio que 0.410) es [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,174,224]. Los conjuntos 0.401 y 0.404 se conservan en reference401 y reference404. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.430 añade 316 al repertorio de 0.420: [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,174,224]. Los conjuntos 0.401, 0.404 y 0.420 se conservan en reference401, reference404 y reference420. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega conjunta 0.421–0.430 · secuencias técnicas y elegibilidad
+
+- 0.421: botón de exportación JSON independiente dentro de Fase Tracking; esquema fase-manager-technical-audit-v1; contexto, resumen, hasta 2000 episodios finalizados, episodio pendiente y contador de descartes. Descarga del navegador pendiente de prueba visual.
+- 0.422–0.424: clasificación de recepción por origen y presión retrospectiva (menos de 3, 3 a menos de 6, 6 o más unidades), velocidad de contacto y del jugador, error angular, duración y resultado del control. Indicador de parada: velocidad inicial >=2 y final <0.5 al completar control; no establece que fuera innecesaria ni demuestra control orientado exitoso.
+- 0.425–0.427: episodio desde recepción hasta siguiente pase y su contacto, tiro, pérdida, dos segundos sin golpeo o censura. Avance y distancia del poseedor se miden hasta golpeo, no durante su movimiento sin balón posterior. Resultado del pase: conservación, avance, cambio de lado (>=24 unidades y cruce del eje lateral), salida de presión aproximada (receptor inicial con rival a <3 y siguiente receptor sin rival a <5). Son descriptores, no prueba de intención, progresión táctica ni ruptura de línea. Cambios de contexto e interrupciones cierran el episodio; pendientes explícitos.
+- 0.428: comparación de referencia420 frente a consolidado, 3 semillas (73, 13001, 25003), 3 situaciones (trap, progression, flank), 10 segundos por corrida, azul en posesión inicial. 18 corridas, 180 segundos simulados. Las 9 parejas coinciden en recuentos: por motor, 45 pases, 2 tiros, 23 pérdidas, 30 episodios cerrados, 19 paradas tras recepción en movimiento, 1 pase siguiente con avance >=5 unidades, 3 salidas de presión según el descriptor y 0 cambios de lado. No mejora observable en esta muestra.
+- 0.429: corrección acotada del contacto con balón que ya dejó de rodar. El camino de captura de balón parado ignoraba cooldown y otorgaba radio de 2.2 también al contrario; ahora filtra elegibilidad, mantiene radios 2.2/1.65 como en rodadura, y selecciona contacto elegible más cercano. Activable por modo 316, incluido en candidata. Contracasos espejo comprueban rival elegible frente a jugador en cooldown, radio y expulsado. No se modifica la asignación del recuperador ni se altera física de pase.
+- 0.430: consolidar candidata con referencia 0.420 seleccionable; no promover otras entradas.
+
+Código: `e2d298264bedaf1bad18c6c96811ae1ed6a3a382` y corrección de medición `57925d99cc81aa99766c5b9c38832712b70a40e4`. Nueva prueba `tests/lab_sequences_430.cjs` (`a5e27721c12eea98ed7e4a69dfd754c9e191e497`): 118 comprobaciones PASS. Regresiones previas 462+91+109+57 PASS (presets históricos fijados en `d398b264530096105fe7fba9a3dbe0b0d6e88119` y `c34fecb1276d5893f87910d5b5bafc7182a3d7c3`). Total 837. Un primer intento de prueba falló por etiqueta de versión desactualizada antes de guardar el cambio; corregido y repetido. DOM mínimo simulado; no partido completo, Safari, descarga real, validación empírica ni prueba de neutralidad total de la instrumentación. No afirmar que las 19 paradas sean errores: necesitan contexto y contracasos. La nueva regla pasó pruebas de selección, sin efecto demostrado en las corridas.
+
+Próximo bloque propuesto 0.431–0.440: aislar paradas de recepción con corredor visible y presión baja frente a paradas necesarias; probar contracasos y ambos equipos; evaluar ajustes acotados de continuidad sin anular control, salida de seguridad ni orden del entrenador; contrastar más secuencias de salida de presión y cambio de lado. No activar correcciones sin evidencia de la condición y conservar referencia.
 
 ## Entrega conjunta 0.411–0.420 · auditoría físico-técnica
 
@@ -70,7 +83,7 @@ Commit del código: `9fe3ecd1e07c475a151e789aa54497fb4d453bf5`. Prueba reproduci
 | Hito | Alcance / prioridad | Estado |
 |---|---|---|
 | 0.300 | Consolidación de rutas, modos y física 0.294 | Parcial; varias entradas y presets |
-| 0.400–0.499 | Coherencia físico-técnica, pase, rodadura, recepción, perfil, conducción, primer toque | 0.420 ejecutada con auditoría y validación acotadas; siguiente: exportación, segmentación y contraste multisemilla de secuencias |
+| 0.400–0.499 | Coherencia físico-técnica, pase, rodadura, recepción, perfil, conducción, primer toque | 0.430 ejecutada con exportación y contraste multisemilla acotado; siguiente: diagnóstico de paradas y continuidad contextual |
 | 0.500–0.599 | Táctica individual y percepción/decisión en espacios de fase | Pendiente de consolidación; integrar MP1/MP3/MP4 y A2/A3/A5 |
 | 0.600–0.699 | Táctica colectiva, complementariedad, presión/cobertura, transiciones | Pendiente de consolidación; MP2/MP5–MP9 |
 | 0.700–0.799 | Validación integrada con tracking reservado, inspector y escenarios reales | Pendiente; MP10/MP11 y A7 |

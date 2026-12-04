@@ -35,7 +35,7 @@ for(const side of [0,1])for(const preset of ["reference450","consolidated"]){
 }
 const results=[];
 const formations=["4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"];
-for(const [i,formation] of formations.entries())for(const side of [0,1])for(const preset of ["reference450","consolidated"]){
+for(const [i,formation] of formations.entries())for(const side of [0,1])for(const preset of ["reference450","consolidated","support460"]){
  for(const id of ["system-blue","system-red"]){nodes[id].value=formation;nodes[id].onchange();}
  e.jlStartScenario("trap",side,e.ftLabPresets[preset],13001+i);
  for(let j=0;j<960;j++)e.update(1/120);

@@ -15,7 +15,7 @@ function env(){
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const {e,logs,nodes}=env();
-check(e.fmPhysicalLabel()==="0.470","start");
+check(e.fmPhysicalLabel()==="0.480","start");
 for(const side of [0,1]){
  const ball={x:50,y:32},p={id:1,t:side,x:50.5,y:32,cool:.1},q={id:2,t:1-side,x:51.5,y:32,cool:0};
  check(e.fmStationaryRecoverer(ball,[p,q],side)===q,"cooldown does not block eligible rival");

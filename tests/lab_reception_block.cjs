@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs}=env();check(e.fmPhysicalLabel()==='0.404','candidate start');check(!logs.length,'startup errors');
+const {e,logs}=env();e.jlStartScenario('trap',0,e.ftLabPresets.reference404,13001);check(e.fmPhysicalLabel()==='0.404','reference start');check(!logs.length,'startup errors');
 for(const length of [2,8,20,45])for(const power of [.8,1,1.2]){
  const g=e.pos293Profile(length,power);
  for(const dir of [-1,1]){
@@ -38,7 +38,7 @@ for(const dir of [-1,1]){
  check(step.speed===0&&Math.abs(step.distance-64/12)<1e-8,'physical stopping distance');
 }
 const summary=[];
-for(const preset of ['reference401','consolidated'])for(const side of [0,1])for(const scene of ['trap','progression','flank']){
+for(const preset of ['reference401','reference404'])for(const side of [0,1])for(const scene of ['trap','progression','flank']){
  e.jlStartScenario(scene,side,e.ftLabPresets[preset],13001);
  for(let i=0;i<360;i++)e.update(1/120);
  const a=e.get();

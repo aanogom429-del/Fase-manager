@@ -1,4 +1,4 @@
-# Hoja de ruta vigente · consolidación y motor 0.460
+# Hoja de ruta vigente · consolidación y motor 0.470
 
 Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización: `893709c76694619bb84b507a994ae57421a83c42`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
@@ -9,9 +9,36 @@ Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.460 | Candidata activa; observador comparable y progresión; ensayo de apoyos separado |
+| `lab/experimental.html` | 0.470 | Candidata activa con física y política de 0.460, observador de apoyos y ensayo de pareja separado |
 
-El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.460 añade 322 al repertorio de 0.450; 321 solo en support460 (ensayo voluntario): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.470 conserva exactamente los modos de 0.460; 321 solo en support460 y 323 solo en pair470 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.470 · estabilidad y coordinación de apoyos (bloque 0.461–0.470)
+
+- 0.461: observador común de apoyos en libre, exportado en supportCoordination. Muestreo nominal de 0.2 s, contabiliza los dos apoyos asignados (no todos los receptores), ambos disponibles mediante jlVisiblePass, triángulos con distancias 6–22, separación >=7 y ángulo 36–144 grados, y escalones de seguridad y continuidad (profundidades <=-3 y >=3). Cambios de asignación o salto de destino >4 entre muestras del mismo poseedor; puede haber huecos entre muestras. Son descriptores, no causas demostradas ni medidas empíricas.
+- 0.462–0.467: modo 323 optativo, selecciona dos interiores ya asignados a apoyo. Uno retrasado y otro adelantado, en dirección de circulación, con líneas visibles y mejora conjunta de riesgo sobre destinos base. Mantiene plan hasta 0.65 s si sigue válido; revisa restricciones en cada evaluación, invalida cuando desaparecen condiciones, no altera posición instantánea ni orientación corporal. Respeta equilibrio, amplitud, fuera de juego, bloqueo y órdenes. No modifica apoyos existentes si el poseedor ya tiene salida. Se comprueba selección, roles, reutilización e invalidación en casos espejo con observaciones controladas.
+- 0.468: proteger roles anchos y prioridades de equilibrio en ajuste; no prueba de preservación global de anchura real.
+- 0.469–0.470: 30 secuencias de 8 segundos, cinco sistemas, ambos equipos, mismas semillas y escena trap que 0.460. Tres configuraciones. Resultados:
+
+| Indicador | Consolidado 0.470 (modos 0.460) | support460 | pair470 |
+|---|---:|---:|---:|
+| Pases | 51 | 57 | 51 |
+| Tiros | 1 | 0 | 1 |
+| Pérdidas | 17 | 24 | 17 |
+| Muestras de apoyos | 212 | 234 | 212 |
+| Dos apoyos disponibles | 27 | 25 | 27 |
+| Triángulos disponibles | 10 | 7 | 10 |
+| Seguridad y continuidad simultáneas | 0 | 0 | 0 |
+| Cambios de asignación | 17 | 20 | 17 |
+| Saltos de destino >4 | 57 | 72 | 57 |
+| Cambios de lado completos | 2 | 0 | 2 |
+| Planes de pareja 323 en libre | 0 | 0 | 0 |
+
+El ensayo 321 muestra más cambios y saltos de destino, menos disponibilidad relativa y más pérdidas; no prueba que la inestabilidad cause todas las pérdidas. El modo 323 no se activó espontáneamente en esta muestra, por lo que la igualdad de resultados no avala su eficacia. Se conserva aislado en pair470, con las mismas reglas principales de 0.460 en consolidado. No promover la entrada pública.
+
+Código: `8bcd86ec131f7021b960d7a4f81841151cec3fc3`. Prueba `tests/lab_pair_470.cjs` (`5e7c059cb46a406b56d6f4fd8254110a9513640a`): 110 PASS, incluye contracasos geométricos y selección real de pareja con memoria controlada en ambas direcciones. Primer escenario positivo de prueba no cumplía todas las condiciones; se sustituyó por un caso reproducible. Regresión 0.460: 112 PASS (`d4d59b7f38b86bfd7cfe07aeb3444a309f1e3f2e`). Otras suites: etiquetas de inicio actualizadas, no repetidas aquí. DOM mínimo, no Safari ni partidos completos. Distancias en unidades internas. No acreditar mejora de juego en 0.470 principal.
+
+Siguiente bloque 0.471–0.480: detectar motivos concretos de no activación de 323 (roles, percepción, reserva, geometría, mejora requerida), ensayar reajuste de un apoyo manteniendo al otro si ya es útil, preparar escenas de presión lateral con apoyo interior y ancho, validar contactos reales y retención, ampliar semillas/duración y decidir promoción solo con resultados comparables.
 
 ## Entrega 0.460 · diagnóstico comparable, apoyo local y progresión (bloque 0.451–0.460)
 

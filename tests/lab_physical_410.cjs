@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs}=env();check(e.fmPhysicalLabel()==='0.420','start label');check(!logs.length,'startup errors');
+const {e,logs}=env();check(e.fmPhysicalLabel()==='0.430','start label');check(!logs.length,'startup errors');
 for(const dir of [-1,1]){
  const angle=dir===1?0:Math.PI,p={x:50,y:32,t:dir===1?0:1,role:'midfielder',bodyAngle:angle,controlAngle:angle,vx:dir*5,vy:0,braking:30};
  const open={rivals:[{x:50,y:49,radius:1}],uncertainty:.1},blocked={rivals:[{x:50+dir*3,y:32,radius:1}],uncertainty:.1},look={x:50+dir*3,y:32};
@@ -22,7 +22,7 @@ for(const dir of [-1,1]){
  check(e.pos409TurnFactor(p,angle)===1,'straight');check(e.pos409TurnFactor(p,angle+Math.PI)<e.pos409TurnFactor(p,angle+Math.PI/2),'reverse lower');check(e.pos409TurnFactor({...p,vx:0},angle+Math.PI)===1,'stationary');
  check(e.pos310CarryFactor(p,open)>e.pos310CarryFactor(p,blocked),'pressure slows');
  // First touch: use live players and the real eligibility function.
- e.jlStartScenario('progression',p.t,e.ftLabPresets.consolidated,13001);
+ e.jlStartScenario('progression',p.t,e.ftLabPresets.reference420,13001);
  const a=e.get(),receiver=a.owner;
  receiver.x=50;receiver.y=32;receiver.bodyAngle=angle;
  for(const q of a.players)if(q!==receiver){q.x=dir===1?10:90;q.y=60;}
@@ -37,7 +37,7 @@ for(const dir of [-1,1]){
  check(!e.canFirstTouch(receiver,f,straight,target),'pressure requires control');
 }
 const summary=[];
-for(const preset of ['reference404','consolidated'])for(const side of [0,1])for(const scene of ['trap','progression','flank','finish']){
+for(const preset of ['reference404','reference420'])for(const side of [0,1])for(const scene of ['trap','progression','flank','finish']){
  e.jlStartScenario(scene,side,e.ftLabPresets[preset],13001);
  for(let i=0;i<480;i++)e.update(1/120);
  const a=e.get();

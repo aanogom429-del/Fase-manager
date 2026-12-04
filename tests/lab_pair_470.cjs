@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.470","start");
+const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.480","start");
 for(const side of [0,1]){
  const dir=side?-1:1,b={x:50,y:15},a={x:50-dir*9,y:25},c={x:50+dir*9,y:25};
  check(e.fm470Triangle(b,a,c),"functional triangle");

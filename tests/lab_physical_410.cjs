@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs}=env();check(e.fmPhysicalLabel()==='0.430','start label');check(!logs.length,'startup errors');
+const {e,logs}=env();check(e.fmPhysicalLabel()==='0.440','start label');check(!logs.length,'startup errors');
 for(const dir of [-1,1]){
  const angle=dir===1?0:Math.PI,p={x:50,y:32,t:dir===1?0:1,role:'midfielder',bodyAngle:angle,controlAngle:angle,vx:dir*5,vy:0,braking:30};
  const open={rivals:[{x:50,y:49,radius:1}],uncertainty:.1},blocked={rivals:[{x:50+dir*3,y:32,radius:1}],uncertainty:.1},look={x:50+dir*3,y:32};

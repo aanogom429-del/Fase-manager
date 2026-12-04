@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../lab/experimental.html'),'utf8');
 const src=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(src);
 const marker='requestAnimationFrame(frame);\n})();';
-const expose="globalThis.__engine={ftLabPresets,jlStartScenario,update,render,get:()=>({owner,flight,players,bx,by,elapsed,score,passes,shots,turnovers,jmModes,jmStats,running,stage,pos292Roll,restart}),enterDecisionMode,enterFreeMode,fmAuditSnapshot,fmPhysicalLabel,kickTo,capture,restorePosition,ftRender};\n})();";
+const expose="globalThis.__engine={ftLabPresets,jlStartScenario,update,render,get:()=>({owner,flight,players,bx,by,elapsed,score,passes,shots,turnovers,jmModes,jmStats,running,stage,pos292Roll,restart}),enterDecisionMode,enterFreeMode,fmAuditSnapshot,fmPhysicalLabel,kickTo,capture,restorePosition,ftRender,setupRoll:(p,source)=>{owner=null;flight=null;loose=true;bx=p.x;by=p.y;pos292Roll={ux:1,uy:0,speed:8,source:{t:source}};},pos292Advance,setupWall:(p,q,next)=>{owner=null;loose=false;flight={from:p,target:q,t:p.t,kind:\"pass\",x:p.x,y:p.y,tx:q.x,ty:q.y,duration:.4,age:.4,contactSpeed:15};techAction={kind:\"wall\",repeat:true,actor:p,target:q,nextTarget:next,firstTouch:true,phase:0,runX:next.x,runY:next.y};},getWall:()=>techAction,releaseKick};\n})();";
 const instrument=src.replace(marker,expose);
 if(instrument===src)throw Error('instrumentation');
 function env(){
@@ -38,4 +38,36 @@ check(e.get().bx===ball[0]&&e.get().by===ball[1],"guided preserves ball");
 e.restorePosition();check(signature()===before&&e.fmPhysicalLabel()==="0.420","restore positions");
 e.enterFreeMode();check(signature()===before&&e.fmPhysicalLabel()==="0.420","free positions");
 e.ftRender();check(nodes["fm-audit-state"].textContent.includes("recepciones"),"audit panel");
+
+for(const side of [0,1]){
+ e.jlStartScenario("progression",side,e.ftLabPresets.consolidated,73);
+ const a=e.get(),p=a.owner;
+ for(const q of a.players)if(q!==p){q.x=10;q.y=60;}
+ p.x=50;p.y=32;p.cool=0;e.setupRoll(p,1-side);e.pos292Advance(1/120);
+ check(e.get().owner===p,"rolling capture");
+ const row=e.fmAuditSnapshot().teams[side];check(row.rollContacts===1&&row.rollInterceptions===1&&row.receipts===1,"rolling interception counted");
+}
+for(const side of [0,1]){
+ e.jlStartScenario("progression",side,e.ftLabPresets.consolidated,73);
+ const a=e.get(),q=a.owner,dir=side?-1:1;
+ const others=a.players.filter(x=>x.t===side&&x!==q&&x.role!=="keeper");
+ const p=others[0],next=others[1];
+ for(const x of a.players){x.x=side?90:10;x.y=60;x.cool=0;}
+ q.x=50;q.y=32;q.bodyAngle=side?Math.PI:0;p.x=50+dir*6;p.y=32;next.x=50+dir*8;next.y=32;
+ e.setupWall(p,q,next);e.capture(q,"test wall");
+ check(e.getWall().returnMode==="firstTouch","eligible wall capture");
+ e.getWall().phase=1;e.releaseKick(q,next.x,next.y,"pass",next);
+ check(e.fmAuditSnapshot().teams[side].wallDirect===1,"actual wall launch counted");
+}
+const longer=[];
+for(const preset of ["coach294","reference404","consolidated"]){
+ for(const [side,id] of ["system-blue","system-red"].entries()){nodes[id].value="4-3-3";nodes[id].onchange();nodes["def-height-"+side].value="medio";nodes["def-height-"+side].onchange();nodes["def-policy-"+side].value="auto";nodes["def-policy-"+side].onchange();}
+ e.jlStartScenario("trap",0,e.ftLabPresets[preset],13001);
+ for(let j=0;j<3600;j++){e.update(1/120);if(j%120===119){const a=e.get();check(a.players.every(p=>[p.x,p.y,p.vx,p.vy,p.bodyAngle].every(Number.isFinite)),"long finite players");check(Number.isFinite(a.bx)&&Number.isFinite(a.by),"long finite ball");}}
+ const a=e.get();check(Math.abs(a.elapsed-30)<1e-6,"30 second clock");
+ check(!Object.values(a.jmStats).some(x=>x.errors),"long trial errors");
+ longer.push({preset,passes:a.passes,shots:a.shots,turnovers:a.turnovers,audit:e.fmAuditSnapshot()});
+}
+console.log(JSON.stringify({longer}));
+
 check(!logs.length,"logs");console.log(JSON.stringify({checks:count,result}));

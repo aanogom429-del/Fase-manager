@@ -15,9 +15,9 @@ function env(){
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const {e,logs,nodes}=env();
-check(e.fmPhysicalLabel()==="0.450","start");
+check(e.fmPhysicalLabel()==="0.460","start");
 for(const side of [0,1]){
- e.jlStartScenario("trap",side,e.ftLabPresets.consolidated,73);
+ e.jlStartScenario("trap",side,e.ftLabPresets.reference450,73);
  const a=e.get(),p=a.owner,dir=side?-1:1;
  const others=a.players.filter(q=>q.t===side&&q!==p&&q.role!=="keeper");
  const q=others[0],r=others[1],w=others[2];
@@ -43,14 +43,14 @@ for(const side of [0,1]){
  check(row.requested===3&&row.launched===3&&row.received===3&&row.completed===1,"three actual contacts complete switch");
  check(!e.fm450Info(w),"stop chain after reaching weak side");
  // Independent interception case.
- e.jlStartScenario("trap",side,e.ftLabPresets.consolidated,73);
+ e.jlStartScenario("trap",side,e.ftLabPresets.reference450,73);
  const b=e.get(),u=b.owner,z=b.players.find(x=>x.t===side&&x!==u&&x.role!=="keeper"),opp=b.players.find(x=>x.t!==side);
  u.x=50;u.y=10;u.bodyAngle=Math.PI/2;z.x=50;z.y=20;opp.x=50;opp.y=15;
  e.kickTo(u,z.x,z.y,"pass",z);e.fm450Request(u,{kind:"reset",m:asMate(z)},e.kickState(u));e.capture(opp,"test interception");
  check(JSON.parse(e.fmAuditExport()).recycle.teams[side].intercepted===1,"interception terminates");
 }
 const results=[];
-for(const side of [0,1])for(const seed of [73,13001])for(const preset of ["reference440","consolidated"]){
+for(const side of [0,1])for(const seed of [73,13001])for(const preset of ["reference440","reference450"]){
  e.jlStartScenario("trap",side,e.ftLabPresets[preset],seed);
  for(let i=0;i<1800;i++)e.update(1/120);
  const a=e.get(),data=JSON.parse(e.fmAuditExport());

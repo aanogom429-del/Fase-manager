@@ -1227,6 +1227,7 @@ let fm450Rows=[fm450Fresh(),fm450Fresh()],fm450Chain=null;
 function fm450Enabled(){return jmOn(320)&&!guided;}
 function fm450Info(p){
  const a=pos291Switch.get(p);
+ if(a&&Number.isFinite(a.deadline)&&(!fm450Chain||fm450Chain.deadline!==a.deadline||fm450Chain.t!==p.t))return null;
  return a&&a.stamp===(p.receivedAt??-1)&&elapsed-a.at<=2.4&&(!Number.isFinite(a.deadline)||elapsed<=a.deadline)?a:null;
 }
 // Diagnostic only: separate visible candidate geometry from pass safety.
@@ -1260,7 +1261,7 @@ function fm450Tick(){
 }
 function fm450Contact(p,incoming,rolling){
  const a=fm450Chain;if(!a)return;
- if(!a.pending){if(p.t!==a.t)fm450End('intercepted');return;}
+ if(!a.pending){if(p.t!==a.t)fm450End('intercepted');else fm450End('censored');return;}
  if(!incoming||incoming.recycleDeadline!==a.deadline){fm450End('censored');return;}
  const row=fm450Rows[a.t];if(rolling)row.rolled++;
  if(p.t!==a.t){fm450End('intercepted');return;}

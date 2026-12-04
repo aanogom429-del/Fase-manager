@@ -15,7 +15,7 @@ function env(){
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const {e,logs,nodes}=env();
-check(e.fmPhysicalLabel()==="0.430","start");
+check(e.fmPhysicalLabel()==="0.440","start");
 for(const side of [0,1]){
  const ball={x:50,y:32},p={id:1,t:side,x:50.5,y:32,cool:.1},q={id:2,t:1-side,x:51.5,y:32,cool:0};
  check(e.fmStationaryRecoverer(ball,[p,q],side)===q,"cooldown does not block eligible rival");
@@ -24,7 +24,7 @@ for(const side of [0,1]){
  check(e.fmStationaryRecoverer(ball,[{...q,sentOff:true}],side)===null,"sent off");
 }
 const results=[];
-for(const seed of [73,13001,25003])for(const scene of ["trap","progression","flank"])for(const preset of ["reference420","consolidated"]){
+for(const seed of [73,13001,25003])for(const scene of ["trap","progression","flank"])for(const preset of ["reference420","reference430"]){
  e.jlStartScenario(scene,0,e.ftLabPresets[preset],seed);
  for(let i=0;i<1200;i++)e.update(1/120);
  const a=e.get(),data=JSON.parse(e.fmAuditExport());

@@ -15,7 +15,7 @@ function env(){
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const {e,logs,nodes}=env();
-check(e.fmPhysicalLabel()==="0.440","start");
+check(e.fmPhysicalLabel()==="0.450","start");
 for(const side of [0,1]){
  const dir=side?-1:1,angle=side?Math.PI:0;
  const p={id:6,t:side,role:"midfielder",x:50,y:32,vx:dir*5,vy:0,bodyAngle:angle,controlAngle:angle,controlError:.2,braking:30};
@@ -30,7 +30,7 @@ for(const side of [0,1]){
  check(!e.fm440ShortCarry(p,[],view,blocked),"short projected pressure");
  const m={id:5,x:50+dir*10,y:32,memoryAge:0,actual:{id:5,t:side,x:50+dir*10,y:32,cool:0,speed:8,bodyAngle:angle}};
  check(!e.fm440ShortCarry(p,[m],view),"prioritize progressive pass");
- for(const preset of ["reference430","consolidated"]){
+ for(const preset of ["reference430","reference440"]){
   e.jlStartScenario("progression",side,e.ftLabPresets[preset],73);
   const a=e.get(),carrier=a.owner;carrier.x=side?55:45;carrier.y=15;carrier.bodyAngle=Math.PI/2;carrier.receivedAt=0;
   const mate=a.players.find(q=>q.t===side&&q!==carrier&&q.role!=="keeper");mate.x=carrier.x;mate.y=32;mate.cool=0;
@@ -42,7 +42,7 @@ for(const side of [0,1]){
  }
 }
 const results=[];
-for(const side of [0,1])for(const seed of [73,13001,25003])for(const scene of ["trap","progression","flank"])for(const preset of ["reference430","consolidated"]){
+for(const side of [0,1])for(const seed of [73,13001,25003])for(const scene of ["trap","progression","flank"])for(const preset of ["reference430","reference440"]){
  e.jlStartScenario(scene,side,e.ftLabPresets[preset],seed);
  for(let i=0;i<1200;i++)e.update(1/120);
  const a=e.get(),data=JSON.parse(e.fmAuditExport());

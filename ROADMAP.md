@@ -1,4 +1,4 @@
-# Hoja de ruta vigente · consolidación y motor 0.450
+# Hoja de ruta vigente · consolidación y motor 0.460
 
 Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización: `893709c76694619bb84b507a994ae57421a83c42`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
@@ -9,9 +9,32 @@ Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.450 | Candidata activa; diagnóstico y continuidad de cadenas de circulación; referencia 0.440 conservada |
+| `lab/experimental.html` | 0.460 | Candidata activa; observador comparable y progresión; ensayo de apoyos separado |
 
-El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.450 añade 320 al repertorio de 0.440: [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430 y 0.440 se conservan en reference401, reference404, reference420, reference430 y reference440. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.460 añade 322 al repertorio de 0.450; 321 solo en support460 (ensayo voluntario): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.460 · diagnóstico comparable, apoyo local y progresión (bloque 0.451–0.460)
+
+- 0.451: observador común a motores compartidos en libre, exportado en comparableCirculation. Inicio en contacto de pase raso desde origen lateral (>=12 unidades del centro), no progresivo (<=3 unidades) y receptor más interior; plazo de 9 s desde primer contacto y hasta cuatro contactos. Llegada al lado contrario exige desplazamiento lateral >=24 y alcanzar 8 unidades más allá del centro. Progresión posterior: avance >=5 unidades de un poseedor o receptor del mismo equipo dentro de 3 s. Es descriptor geométrico retrospectivo, no intención táctica ni medición validada. Incluye origen del pase antes de rodadura. Razones solapadas sobre candidatos conocidos: geometría, visibilidad/memoria, distancia, fuera de juego, riesgo/claridad de línea, espacio receptor, cooldown, incertidumbre, perfil (coste de giro, no rechazo por sí solo), jugador visitado. No sumar razones como posesiones.
+- 0.452–0.456: modo 321 propone un único destino interior de seguridad ante presión, si no hay salida existente. Distancias acotadas (12 desde jugador, 10 desde destino original), separación, percepción propia del apoyo, carril y espacio. Respeta bloqueos, equilibrio, roles anchos, cobertura y órdenes. No implementa un triángulo coordinado de tres ni nueva regla de perfil; quedan pendientes. Ensayo voluntario support460, no activado por defecto por resultados desfavorables.
+- 0.457: conservar jugadores de amplitud fuera del ajuste; no nuevo mecanismo de amplitud colectiva.
+- 0.458: modo 322 en libre, tras contacto que completa cadena activa de reciclaje, permite priorizar pase visible de avance >=6 o conducción existente si espacio y percepción lo permiten. No sustituye finalización, salida de presión previa ni recuperación. Una propuesta espontánea, sin avance posterior verificado por observador.
+- 0.459–0.460: comparación de tres presets, cinco sistemas en ambos equipos, una semilla por sistema, situación trap, 8 s cada corrida: 30 secuencias/240 s. Resultado:
+
+| Indicador | reference450 | consolidado 0.460 | support460 |
+|---|---:|---:|---:|
+| Pases | 51 | 51 | 57 |
+| Tiros | 1 | 1 | 0 |
+| Pérdidas | 17 | 17 | 24 |
+| Inicios de secuencia (observador común) | 11 | 11 | 10 |
+| Cambios de lado completos | 2 | 2 | 0 |
+| Progresiones posteriores observadas | 0 | 0 | 0 |
+
+Por ello se aísla 321 del candidato; 162 propuestas por paso del motor no equivalen a 162 apoyos eficaces. 322 se mantiene como candidato acotado sin afirmar superioridad. Rechazo de línea: 447 de 631 lecturas de candidatos en referencia450/consolidado, razones solapadas y perfiles 430; no implican 447 pases fallidos. Muestra reducida; no concluir causalidad general. No promover entrada histórica.
+
+Código: `38e116dcc3c881151520fdaa9952e447fe10362b`, selección conservadora y origen rodadura `2d987452aba4ff40e6418fba64e7c4e54e2fbf3b`. Prueba `tests/lab_support_460.cjs` actualizada en `6a98aa09f96b530cd618b71451536ab1e3108ae0`: 112 PASS; regresión 0.450: 42 PASS (fijada a reference450 en `f40ff527a68828820744762d1fe6bec30242504b`). Otras suites: etiquetas de inicio actualizadas, no ejecutadas en esta entrega. DOM simulado; pendientes navegador, partido completo, calibración real, evaluación espacial de triángulos y apoyos.
+
+Siguiente bloque 0.461–0.470: aislar por qué el modo 321 degrada la posesión (selección, estabilidad temporal, separación y bloqueo); ensayar coordinación de dos apoyos con histéresis y conservación de equilibrio/amplitud, medir disponibilidad real de línea y recepción, ampliar semillas y duraciones, conservar solo mejoras contrastadas.
 
 ## Entrega 0.450 · diagnóstico y continuidad de la circulación (bloque 0.441–0.450)
 

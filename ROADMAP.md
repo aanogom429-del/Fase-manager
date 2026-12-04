@@ -1,4 +1,4 @@
-# Hoja de ruta vigente · consolidación y motor 0.410
+# Hoja de ruta vigente · consolidación y motor 0.420
 
 Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización: `893709c76694619bb84b507a994ae57421a83c42`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
@@ -9,9 +9,31 @@ Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.410 | Candidata activa; simulación y formación con física compartida; 0.404 y 0.401 conservadas como presets |
+| `lab/experimental.html` | 0.420 | Candidata activa; mismos modos físicos que 0.410, auditoría pasiva; 0.404 y 0.401 como referencias |
 
-El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.410 es [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,174,224]. Los conjuntos 0.401 y 0.404 se conservan en reference401 y reference404. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.420 (mismo repertorio que 0.410) es [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,174,224]. Los conjuntos 0.401 y 0.404 se conservan en reference401 y reference404. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega conjunta 0.411–0.420 · auditoría físico-técnica
+
+Se conserva la política de decisión y la física de 0.410. Se añade medición descriptiva por equipo en los motores compartidos, no usada por los jugadores ni por las secuencias aleatorias. El panel de Fase Tracking muestra un resumen; los contadores completos están disponibles en fmAuditSnapshot dentro del motor. Las unidades son internas, no metros calibrados. La presión es una etiqueta retrospectiva (rival a menos de 3 unidades), no información nueva para decidir.
+
+- 0.411–0.413: recepciones, interceptaciones, presión, velocidad de contacto, duración prevista y desenlace del control (completado, perdido, censurado o pendiente), distancia de continuidad.
+- 0.414: distinguir elegibilidad del primer toque y lanzamiento registrado de la devolución directa (ventana de 1/60 s) o preparada. No equivale a una combinación completada ni a una tasa de éxito.
+- 0.415–0.416: tiempo y distancia de conducción, pasos con reducción por giro, rodadura y contactos/intercepciones tras rodadura.
+- 0.417–0.419: pruebas de los cinco sistemas, ambos equipos, aplicación de selectores alto/medio/bajo y actitud, conservación de posiciones y modos al entrar en formación, restaurar y volver a libre. No prueba visual ni validación táctica de cada sistema.
+- 0.420: 10 secuencias de 10 s y 3 de 30 s; contraste exploratorio de la misma escena de presión, semilla 13001, 4-3-3, bloque medio y actitud auto. La referencia 0.294 no dispone de los contadores nuevos porque no es un motor compartido; se comparan solo pases, tiros y pérdidas.
+
+| Referencia | Pases | Tiros | Pérdidas | Recepciones registradas |
+|---|---:|---:|---:|---:|
+| 0.294 | 15 | 2 | 2 | No disponible |
+| 0.404 | 14 | 2 | 4 | 12 |
+| 0.420 | 15 | 2 | 3 | 14 |
+
+La distancia acumulada durante los controles en movimiento fue 1.003 unidades en 0.404 y 2.247 en 0.420 en esa única secuencia. No atribuir causalidad ni superioridad a una muestra. Hubo un contacto de rodadura espontáneo en las secuencias de 10 s; se añadieron casos controlados espejo de captura de rodadura y lanzamiento de pared. No se ha comprobado una pared autónoma completa.
+
+Código: `cd206f66e2703b33ef58b5c92293fce97ae361d4`. Prueba reproducible `tests/lab_audit_420.cjs` (`b1b1d1ac993b43842ad1d1a93f104a381899bd2e`): 462 comprobaciones PASS; regresiones 91+109+57 PASS (test 0.410 actualizado únicamente en etiqueta `f9757aa22d1836fa93733b205dbeb4fd8483ea99`). Total 719 comprobaciones. Ejecución real del script con DOM mínimo simulado; no partido completo, navegador, tacto ni validación empírica. Dos intentos de construir la prueba extendida tuvieron errores sintácticos del propio arnés, resueltos antes de guardar y ejecutar la prueba definitiva. Entradas históricas intactas.
+
+Próximo bloque propuesto 0.421–0.430: exportación y segmentación reproducible de indicadores, control de censura y presión, contraste por semillas y por escenarios, validación de secuencias de pase-control-progresión, y revisión de posibles paradas de recepción y salida de presión. Mantener el candidato separado hasta la puerta de promoción.
 
 ## Entrega conjunta 0.405–0.410 · continuidad, primer toque y conducción
 
@@ -48,7 +70,7 @@ Commit del código: `9fe3ecd1e07c475a151e789aa54497fb4d453bf5`. Prueba reproduci
 | Hito | Alcance / prioridad | Estado |
 |---|---|---|
 | 0.300 | Consolidación de rutas, modos y física 0.294 | Parcial; varias entradas y presets |
-| 0.400–0.499 | Coherencia físico-técnica, pase, rodadura, recepción, perfil, conducción, primer toque | 0.410 ejecutada con validación acotada; siguiente: instrumentación de resultados, secuencias prolongadas y contraste con referencias |
+| 0.400–0.499 | Coherencia físico-técnica, pase, rodadura, recepción, perfil, conducción, primer toque | 0.420 ejecutada con auditoría y validación acotadas; siguiente: exportación, segmentación y contraste multisemilla de secuencias |
 | 0.500–0.599 | Táctica individual y percepción/decisión en espacios de fase | Pendiente de consolidación; integrar MP1/MP3/MP4 y A2/A3/A5 |
 | 0.600–0.699 | Táctica colectiva, complementariedad, presión/cobertura, transiciones | Pendiente de consolidación; MP2/MP5–MP9 |
 | 0.700–0.799 | Validación integrada con tracking reservado, inspector y escenarios reales | Pendiente; MP10/MP11 y A7 |

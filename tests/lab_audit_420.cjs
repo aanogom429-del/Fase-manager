@@ -16,7 +16,7 @@ function env(){
 let count=0;
 function check(v,m){if(!v)throw Error(m);count++;}
 const {e,logs,nodes}=env();
-check(e.fmPhysicalLabel()==="0.430","start");
+check(e.fmPhysicalLabel()==="0.440","start");
 const formations=["4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"];
 const result=[];
 for(const [i,formation] of formations.entries())for(const side of [0,1]){

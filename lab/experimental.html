@@ -182,7 +182,7 @@ let fmEpisodes=[],fmEpisode=null,fmEpisodeDropped=0;
 function fmAuditContext(){return {...ftRecordContext(),guided,blueHeight:players[0].defHeight,redHeight:players[11].defHeight,bluePolicy:players[0].defPolicy,redPolicy:players[11].defPolicy};}
 function fmEpisodeEnd(outcome,receiver=null){
  const a=fmEpisode;if(!a)return;fmEpisode=null;const p=a.p;
- const row={...a,p:undefined,end:elapsed,outcome,receiver:receiver?.id??null,advance:(p.x-a.x)*direction(p.t),distance:Math.hypot(p.x-a.x,p.y-a.y),endSpeed:Math.hypot(p.vx||0,p.vy||0)};
+ const row={...a,p:undefined,end:elapsed,outcome,receiver:receiver?.id??null,advance:((a.kick?.x??p.x)-a.x)*direction(p.t),distance:Math.hypot((a.kick?.x??p.x)-a.x,(a.kick?.y??p.y)-a.y),endSpeed:a.kick?.speed??Math.hypot(p.vx||0,p.vy||0)};
  if(fmEpisodes.length<2000)fmEpisodes.push(row);else fmEpisodeDropped++;
 }
 function fmEpisodeTick(){
@@ -192,7 +192,7 @@ function fmEpisodeTick(){
  if(owner!==a.p){fmEpisodeEnd('possessionLost');return;}
  if(elapsed-a.start>=2)fmEpisodeEnd('heldTwoSeconds');
 }
-function fmEpisodeKick(p,x,y,kind){const a=fmEpisode;if(!a||a.p!==p)return;if(kind!=='pass'){fmEpisodeEnd(kind==='shot'?'shot':'otherKick');return;}a.kick={at:elapsed,x:p.x,y:p.y,toX:x,toY:y};}
+function fmEpisodeKick(p,x,y,kind){const a=fmEpisode;if(!a||a.p!==p)return;if(kind!=='pass'){fmEpisodeEnd(kind==='shot'?'shot':'otherKick');return;}a.kick={at:elapsed,x:p.x,y:p.y,toX:x,toY:y,speed:Math.hypot(p.vx||0,p.vy||0)};}
 function fmAuditExport(){return JSON.stringify({schema:'fase-manager-technical-audit-v1',engine:fmPhysicalLabel(),context:fmAuditContext(),elapsed,summary:fmAuditSnapshot(),episodes:fmEpisodes.map(e=>({...e})),pendingEpisode:fmEpisode?{...fmEpisode,p:undefined}:null,dropped:fmEpisodeDropped},null,2);}
 function fmAuditDownload(){let url;try{url=URL.createObjectURL(new Blob([fmAuditExport()],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='fase-manager-auditoria-tecnica.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return true;}catch(_){if(url)URL.revokeObjectURL(url);return false;}}
 function fmAuditEnabled(){return ftHybrid&&fmSharedEngine();}

@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.490","start");
+const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.499","start");
 for(const side of [0,1]){
  e.jlStartScenario("supportEscape",side,e.ftLabPresets.assign490,73);
  const state=e.get(),p=state.owner,dir=side?-1:1,mirror=x=>side?100-x:x,op=state.players.filter(x=>x.t!==side),mates=state.players.filter(x=>x.t===side&&x!==p&&x.role==="midfielder"),[u,v,w]=mates;

@@ -1,6 +1,6 @@
-# Hoja de ruta vigente · consolidación y motor 0.490
+# Hoja de ruta vigente · consolidación y motor 0.499
 
-Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización: `893709c76694619bb84b507a994ae57421a83c42`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+Auditoría de cierre del 5 de diciembre de 2026. Motor verificado: blob `1fc522a96f62526f2081880034ed7dc42d126668`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
 ## Inventario real de entradas (no versiones intercambiables)
 
@@ -9,9 +9,28 @@ Auditoría del 2 de diciembre de 2026. HEAD examinado antes de la actualización
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.490 | Candidata activa con mismos modos de 0.460–0.480, observador de llegada/recepción y asignación optativa |
+| `lab/experimental.html` | 0.499 | Base físico-técnica de desarrollo; mismos modos de 0.460–0.490, auditoría revisada y ensayos congelados |
 
-El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.490 conserva exactamente los modos de 0.460–0.480; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.499 conserva exactamente los modos de 0.460–0.490; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.499 · cierre de desarrollo físico-técnico (0.491–0.499)
+
+- 0.491–0.493: inventario verificado de las cuatro entradas HTML. Los archivos históricos 0.148, 0.191 y 0.261 no se han modificado. Congelar 321, 323, 324 y 325 como ensayos voluntarios; no borrar sus referencias ni añadir modos al preset principal. Simplificar la validación repetida de compatibilidad mediante caché por identidad del conjunto de modos; reemplazar el conjunto al salir del híbrido (no mutarlo). No altera las decisiones físicas o tácticas. Corregir el observador de apoyos para no comparar saltos de destino entre muestras no consecutivas, ni contabilizar llegadas de una posesión interrumpida como si continuara. Exportar versión del observador y disponibilidad de auditoría explícita. No comparar como equivalentes métricas históricas de apoyo que cambian de definición.
+- 0.494–0.495: cuatro corridas de 60 s, 4-3-3 contra 4-3-3, altura media y actitud auto, escena trap azul con semilla 13001 y supportEscape rojo con semilla 13002. Referencia coach294 y consolidado 0.499. Totales por motor:
+
+| Indicador | coach294 | consolidado 0.499 |
+|---|---:|---:|
+| Pases | 52 | 57 |
+| Remates | 2 | 2 |
+| Pérdidas | 17 | 8 |
+| Goles | 1 | 1 |
+| Máxima velocidad de jugador muestreada (u/s) | 8 | 8 |
+
+La auditoría avanzada no está disponible en coach294; no interpretar sus contadores nulos como cero. El preset coach294 comparte código del laboratorio, no es una copia congelada de la 0.294 histórica. No hay validación de superioridad general. Los tiempos de ejecución del harness varían entre 31.8 y 34.2 s por corrida de 60 s; no equivalen a FPS ni a rendimiento de Safari; no se ha medido mejora de CPU atribuible a la caché con benchmark A/B. 240 s de juego simulado, no partidos completos.
+- 0.496–0.497: regresiones de cinco sistemas, altura/actitud de ambos equipos; comprobar transición libre/formación y restauración en ambos sentidos de posesión, posiciones, velocidades, balón, formación, modos y configuración defensiva; formato de guardado physical-0400 preservado. Validación de compatibilidad y sustitución del preset, incluidos casos duplicados y desconocidos. No se afirma reproducción exacta de estados arbitrarios en vuelo, ni persistencia completa de los flujos aleatorios, ni verificación del almacenamiento/descarga en navegador.
+- 0.498–0.499: nueva suite tests/lab_closeout_499.cjs (510 PASS); once suites anteriores ejecutadas nuevamente (1385 PASS: 57+109+91+462+118+168+42+112+110+66+50). Total 1895 comprobaciones PASS en el motor real con DOM mínimo simulado. Una ejecución agrupada agotó tiempo; se repitieron las suites en bloques y se confirmaron resultados y actualización de etiquetas. Código `48c64ad79a1872adfa16d9a395c2c992c1e34c27`, suite de cierre `2604879002bd20ab99a44a584a284456029dbc58`. Las entradas históricas mantienen sus blobs previos. No promoción de index.html, no verificación de Pages, Safari, partido completo ni calibración real.
+
+**Decisión de cierre:** se congela la base 0.499 para empezar la etapa 0.500–0.599 de inteligencia táctica individual. Cierre del ciclo de desarrollo, no certificación física ni de producto. Mantener la física y los controles, medir antes de modificar, priorizar las decisiones del poseedor (conducción, pase, giro, conservación, finalización) y las opciones de ayuda perceptibles; no continuar acumulando experimentos de apoyo 321/323/324/325 hasta tener un protocolo que evidencie activación y eficacia. Siguiente bloque 0.500–0.510: inventario de decisiones, jerarquía contextual, diagnóstico de elecciones y alternativas, escenarios comparables y regresiones. Conservar 0.499 como referencia de comportamiento al introducir el primer modo táctico nuevo.
 
 ## Entrega 0.490 · asignación base y recepción de apoyos (bloque 0.481–0.490)
 

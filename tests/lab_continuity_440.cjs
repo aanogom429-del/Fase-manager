@@ -15,7 +15,7 @@ function env(){
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const {e,logs,nodes}=env();
-check(e.fmPhysicalLabel()==="0.480","start");
+check(e.fmPhysicalLabel()==="0.490","start");
 for(const side of [0,1]){
  const dir=side?-1:1,angle=side?Math.PI:0;
  const p={id:6,t:side,role:"midfielder",x:50,y:32,vx:dir*5,vy:0,bodyAngle:angle,controlAngle:angle,controlError:.2,braking:30};

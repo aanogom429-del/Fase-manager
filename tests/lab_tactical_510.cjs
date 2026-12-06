@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../lab/experimental.html'),'utf8');
 const src=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(src);
 const marker='requestAnimationFrame(frame);\n})();';
-const expose="globalThis.__engine={ftLabPresets,jlStartScenario,update,get:()=>({owner,flight,players,bx,by,elapsed,passes,shots,turnovers,jmStats}),fmAuditExport,fmPhysicalLabel,fm510Alternatives,fm510Choice,fm510Request,kickTo,capture,observeTeammates,observeRivals,perceivedOpposition,advanceKickPreparation};\n})();";
+const expose="globalThis.__engine={ftLabPresets,jlStartScenario,update,get:()=>({owner,flight,players,bx,by,elapsed,passes,shots,turnovers,jmStats}),fmAuditExport,fmPhysicalLabel,fm510Alternatives,fm510Choice,fm510Request,chooseAction,knownTeammates,projectedOpposition,kickTo,capture,observeTeammates,observeRivals,perceivedOpposition,advanceKickPreparation};\n})();";
 const instrument=src.replace(marker,expose);
 if(instrument===src)throw Error('instrumentation');
 function env(){
@@ -38,6 +38,19 @@ for(const side of [0,1]){
  e.kickTo(p,rcv.x,rcv.y,"pass",rcv);e.fm510Request(p,{kind:"progress",candidate:{m:{id:rcv.id}}});check(!!e.get().flight,"actual launch");
  e.capture(rcv,"controlled contact");let row=JSON.parse(e.fmAuditExport()).tacticalDecisions.teams[side];
  check(row.policyRequested===1&&row.policyLaunched===1&&row.policyReceived===1,"actual contact accounting");
+}
+for(const side of [0,1]){
+ e.jlStartScenario("trap",side,e.ftLabPresets.tactical510,73);
+ const a=e.get(),p=a.owner,mirror=x=>side?100-x:x,op=a.players.filter(x=>x.t!==side),mates=a.players.filter(x=>x.t===side&&x!==p);
+ p.x=mirror(48);p.y=32;p.bodyAngle=side?Math.PI:0;p.scanUntil=0;p.recoveryUntil=0;p.receivedAt=-1;
+ const m=mates.find(x=>x.role==="midfielder"&&x.id%11!==6);for(const q of mates){q.x=mirror(12);q.y=60;}m.x=mirror(64);m.y=32;m.cool=0;
+ for(const q of op){q.x=mirror(86);q.y=60;}op[0].x=mirror(55);op[0].y=40;op[1].x=mirror(78);op[1].y=22;op[2].x=mirror(85);op[2].y=32;
+ e.observeTeammates(p);e.observeRivals(p);const v=e.perceivedOpposition(p),alts=e.fm510Alternatives(p,e.knownTeammates(p),v,e.projectedOpposition(p,v));
+ check(alts.forward?.m.actual===m&&alts.forward.lines>=1,"actual perceived progressive option");
+ check(e.fm510Choice(p,alts)?.kind==="progress","actual candidate selected");
+ e.chooseAction(p);let data=JSON.parse(e.fmAuditExport()).tacticalDecisions;
+ check(data.samples.at(-1).branch==="tactical_progress"&&data.teams[side].policyLaunched===1,"real chooseAction requests and launches");
+ e.capture(m,"controlled contact");data=JSON.parse(e.fmAuditExport()).tacticalDecisions;check(data.teams[side].policyReceived===1,"actual selected receiver contact");
 }
 const results=[];
 for(const [i,scene] of ["progression","supportEscape","trap","finish"].entries())for(const side of [0,1])for(const preset of ["consolidated","tactical510"]){

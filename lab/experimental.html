@@ -2861,7 +2861,7 @@ function fm562Enforce(moves,t,order,ball){
   let q=null;
   if(p===cover){
    // Preserve a deeper shot/pass-line cover when already valid.
-   if(goalSide<6||pressSide<3.5||d(base,pressTarget)<4)q=fm562CoverTarget(p,press,pressTarget,ball);
+   if(goalSide<6||pressSide<3.5||d(base,pressTarget)<4||d(press,ball)<=10&&(press.x-base.x)*dir<3.5)q=fm562CoverTarget(p,press,pressTarget,ball);
   }else if(d(base,ball)<5.5||d(pressTarget,ball)<9&&d(base,pressTarget)<3.5){
    // Leave the central access to the assigned presser; retain other zone duties.
    const side=base.y<ball.y?-1:base.y>ball.y?1:p.y<ball.y?-1:1;
@@ -2896,7 +2896,7 @@ function defensiveOrder(t,ballPos){
    2+arrivalTime(p,{x:ballPos.x-dir*7,y:ballPos.y+(p.y<ballPos.y?-5:5)})+((p.x-press.x)*dir>0?.6:0);
  };
  const cover=candidates.length?choose(candidates,coverCost,'cover'):null;
- for(const p of ps){const duty=p===press?'press':p===cover?'cover':null;if(jmOn(334)&&owner?.t===1-t&&p.defDuty!==duty){delete p.intentAt;}p.defDuty=duty;}
+ for(const p of ps){const duty=p===press?'press':p===cover?'cover':null;if(jmOn(334)&&!guided&&owner?.t===1-t&&p.defDuty!==duty){delete p.intentAt;}p.defDuty=duty;}
  return [press,cover,...ps.filter(p=>p!==press&&p!==cover).sort((a,b)=>d(a,ballPos)-d(b,ballPos)||a.id-b.id)];
 }
 function blockAttitude(t,pos,press){

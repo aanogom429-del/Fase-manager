@@ -11,9 +11,9 @@ const doc={head:new E(),getElementById:id=>nodes[id]||(nodes[id]=new E()),create
 new Function('document','requestAnimationFrame','fetch','console',instrument)(doc,()=>{},async()=>({ok:false}),{error:(...a)=>logs.push(a.map(String).join(' '))});
 const e=globalThis.__engine;let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const results=[];
-for(const side of [0,1])for(const preset of ["reference530","consolidated"]){
+for(const side of [0,1])for(const preset of ["reference530","reference532"]){
  e.jlStartScenario("progression",side,e.ftLabPresets[preset],13001);
- check(e.fmPhysicalLabel()===(preset==="consolidated"?"0.532":"0.530"),"label "+preset);
+ check(e.fmPhysicalLabel()===(preset==="reference532"?"0.532":"0.530"),"label "+preset);
  check(e.fmValidSharedModes(e.ftLabPresets[preset]),"compatible");
  e.activate(side);
  const p=e.players.find(q=>q.t===side&&q.role==="fullback"),r=e.players.find(q=>q.t!==side&&q.role==="winger"),dir=side?-1:1;
@@ -21,7 +21,7 @@ for(const side of [0,1])for(const preset of ["reference530","consolidated"]){
  const view={uncertainty:.2,rivals:[{id:r.id,x:p.x,y:13,radius:0}]};
  const rear={x:p.x-12*dir,y:5};
  const q=e.fm530Profile(p,rear,view);
- check(!!q===(preset==="consolidated"),"rear profile "+side+" "+preset);
+ check(!!q===(preset==="reference532"),"rear profile "+side+" "+preset);
  if(q){check(Math.abs(e.angleDelta(q.angle,Math.atan2(rear.y-p.y,rear.x-p.x)))<=Math.PI/2+1e-8,"incoming");check(Math.abs(e.angleDelta(q.angle,side?Math.PI:0))<=Math.PI/2+1e-8,"forward");}
  check(!e.fm530Profile(p,rear,{...view,uncertainty:.9}),"uncertainty");
  check(!e.fm530Profile(p,rear,{...view,rivals:[{id:r.id,x:p.x+2*dir,y:6,radius:0}]}),"blocked");

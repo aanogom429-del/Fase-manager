@@ -1,6 +1,6 @@
-# Hoja de ruta vigente · iniciación desde el portero 0.520
+# Hoja de ruta vigente · iniciación y perfil lateral 0.532
 
-Auditoría de cierre del 5 de diciembre de 2026. Motor verificado: blob `1fc522a96f62526f2081880034ed7dc42d126668`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+Auditoría del 6 de diciembre de 2026. Motor candidato inspeccionado y actualizado: blob `8e8c34b84e3cf5384b2d3de46c64ffa5a807f031`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
 ## Inventario real de entradas (no versiones intercambiables)
 
@@ -9,9 +9,31 @@ Auditoría de cierre del 5 de diciembre de 2026. Motor verificado: blob `1fc522a
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.520 | Motor principal con modo 327 de organización del portero, 0.510 como referencia |
+| `lab/experimental.html` | 0.532 | Motor candidato: modos 327/328 y 329 de perfil lateral; referencias 0.520 y 0.530 conservadas |
 
 El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.520 añade 327 a los modos de 0.510; reference510 conserva el conjunto anterior. 326 solo en tactical510; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,327,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Auditoría 0.532 · perfil lateral y deuda de validación (6 diciembre 2026)
+
+- Estado recuperado directamente del historial Git: 0.530 (modo 328) incorporado en a72ca2b42cb43ae49bf6e03bb4c046354c39b4f5; corrección de función duplicada y segunda jugada en 3e52152a70d9807c5faf4be147a7cdcf692587ef. Conserva estructura inicial en ventana de 7 s y hasta cuatro contactos, propone salidas interiores/exteriores, registra perfil, avance, superación del par y contacto de segundo balón. No acreditar efectividad sin pruebas. Las 248 comprobaciones anteriores corresponden a reference520, no al candidato 0.530.
+- Hallazgo reproducido: el perfil 0.530 recortaba primero el ángulo entrante a 90 grados y después lo multiplicaba por 0.6. Un pase desde atrás quedaba fuera del hemisferio de recepción y la función devolvía null incluso en un caso lateral libre. Además, el perfil anticipado empleaba el balón en movimiento en lugar de la procedencia estable del pase.
+- 0.531 (auditoría) y 0.532 (corrección): modo 329 solo en candidato principal, añade selección de perfil compatible con hemisferio de recepción, dirección de ataque y giro desde orientación actual. Conserva límites de percepción, espacio, incertidumbre y pasillo. En vuelo raso usa origen; al contacto se restringe a pases rasos del propio equipo. No modifica tiempo de control ni velocidad angular o locomoción. reference530 mantiene 328 sin 329; reference520 mantiene 327 sin 328/329. No promueve la entrada pública ni toca física base. Código 7c5fa64492613fe48574488e3f5e1a3f41b29309.
+- tests/lab_profile_532.cjs (f50e63891c276481175fa190819dac00e09a298e): 25 comprobaciones PASS ejecutadas contra el HTML real con DOM mínimo y rival percibido controlado. Ambos sentidos: referencia 0.530 devuelve null, candidato 0.532 propone perfil de costado (90 grados); contracasos de bloqueo e incertidumbre rechazan la propuesta. Incluye arranque y compatibilidad de presets. No es validación de recepción dinámica, conducción, superación real del adversario, atracción de presión, partido ni Safari. La suite 0.520 se desacopla de la etiqueta principal y se inicia explícitamente en reference520 (e13bd0dd5ee4ed30a892bcf8aa75edd65d82268a); no repetida aquí. Restantes suites históricas: revisar etiquetas y ejecutar antes de promoción.
+
+### Orden inmediato obligatorio · 0.533–0.540
+
+| Versión | Objetivo | Estado |
+|---|---|---|
+| 0.533 | Control orientado tras recepción real, respetando giro y tiempo de control | Pendiente |
+| 0.534 | Medir avance y superación efectiva del extremo rival, no solo solicitud de conducción | Pendiente |
+| 0.535 | Conexiones interiores desde central/lateral y escalonamiento de medios | Pendiente |
+| 0.536 | Detectar atracción efectiva de presión sobre poseedor sin conducción forzada | Pendiente |
+| 0.537 | Identificar hombre libre y aprovechar ventaja mediante pase seguro | Pendiente |
+| 0.538 | Disputa, llegada y conservación de segunda jugada | Pendiente |
+| 0.539 | Contrastar 0.520/0.530/0.532 y candidato final, ambos lados y presiones; ejecutar regresiones | Pendiente |
+| 0.540 | Auditoría, decisión de promoción interna y documentación de límites | Pendiente |
+
+No cerrar 0.531 (alineación dinámica con el par) por la inspección geométrica aislada; se mantiene como comprobación transversal de 0.533–0.539. Mantener el criterio original: primero comportamiento individual y percepción/decisión (0.500–0.599); luego táctica colectiva (0.600–0.699); validación integrada con tracking reservado (0.700–0.799); producto y compatibilidad (0.800–1.0); iOS tras estabilidad. La matriz MP1–MP11 y etapas A–C siguen vigentes. No usar nuevos números como sustituto de evidencias ni declarar cerrados los bloques.
 
 ## Entrega 0.520 · iniciación del juego desde portero (0.511–0.520)
 
@@ -22,7 +44,7 @@ Prioridad solicitada por el entrenador: corregir la falta de despliegue en saque
 - Prueba tests/lab_keeper_520.cjs: 248 comprobaciones PASS, 20 saques (cinco sistemas, ambos equipos, corto/largo), 20/20 lanzados con posiciones de campo en destinos previstos y tipo de pase correcto; 7/10 largos generaron segundo balón aéreo observado durante los cinco segundos siguientes; seis secuencias adicionales de saque y seis cesiones con recepción y distribución real, ambos lados y tres políticas. En escenario automático de saque se escogió corto; en la cesión de prueba se escogió largo ante información percibida insuficiente. No interpretar como tasa general ni como validación empírica.
 - Código: c5dc443025fd2ed53746b31621f785fd60dfc336, ff34257ef02439df0d8f3e7543be4781b2d26cb3; revisión de interfaz/auditoría 30e0f2ef40fa361a77e5e17e474014120c51003d posterior a prueba. Suite 85c9783cd534ccc56464f6008d0169d04cd33f09. Pruebas sobre motor real con DOM simulado; pendientes Safari, despliegue Pages, partidos completos y regresiones históricas tras este cambio. No se modifican las entradas históricas.
  
-Siguiente bloque 0.521–0.530: recepción del lateral a altura de par, perfil de recepción y superación efectiva de la primera línea, respuesta rival al corto/largo, temporización de la distribución, llegada y conservación de segunda jugada, contraste con 0.510 en diferentes niveles de presión. Mantener la física consolidada.
+Bloque posterior 0.521–0.530 (histórico, validación incompleta): recepción del lateral a altura de par, perfil de recepción y superación efectiva de la primera línea, respuesta rival al corto/largo, temporización de la distribución, llegada y conservación de segunda jugada, contraste con 0.510 en diferentes niveles de presión. Mantener la física consolidada.
 
 ## Entrega 0.510 · primera etapa de inteligencia táctica individual (0.500–0.510)
 

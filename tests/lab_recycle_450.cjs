@@ -15,7 +15,7 @@ function env(){
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const {e,logs,nodes}=env();
-check(e.fmPhysicalLabel()==="0.499","start");
+check(e.fmPhysicalLabel()==="0.510","start");
 for(const side of [0,1]){
  e.jlStartScenario("trap",side,e.ftLabPresets.reference450,73);
  const a=e.get(),p=a.owner,dir=side?-1:1;

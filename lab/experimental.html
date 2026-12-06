@@ -919,8 +919,8 @@ function fm560Adjust(t,focus,out,locked,priority){
  const old=fm560Support;
  const best=choices.sort((a,b)=>b.score-a.score||a.p.id-b.p.id)[0];
  if(old&&old.carrier===p&&elapsed<old.until){const same=choices.find(a=>a.p===old.p&&d(a.q,old.q)<1.5);if(same)return same;}
- if(!best)return null;
- if(!old||old.carrier!==p||old.p!==best.p||d(old.q,best.q)>2||elapsed>=old.until){fm560Support={carrier:p,p:best.p,q:{...best.q},until:elapsed+.65,arrived:false};fm560Rows[t].plans++;}
+ if(!best){fm560Support=null;return null;}
+ if(!old||old.carrier!==p||old.p!==best.p||d(old.q,best.q)>2||elapsed>=old.until){fm560Support={carrier:p,p:best.p,q:{...best.q},until:elapsed+2.2,arrived:false};fm560Rows[t].plans++;}
  return best;
 }
 function fm560Outlet(p,mates,view){
@@ -936,7 +936,6 @@ function fm560Contact(p,f){
  if(fm560Retention&&p.t!==fm560Retention.t)fm560Retain('lost');
 }
 function fm560Tick(){
- fm560Observe();
  const a=fm560Support;if(a){if(owner!==a.carrier||restart||elapsed>a.until)fm560Support=null;else if(!a.arrived&&d(a.p,a.q)<1){a.arrived=true;fm560Rows[a.p.t].arrivals++;}}
  const k=fm560Pending;if(k&&(restart||guided||matchStopped||k.launched&&!flight&&!pos292Roll||!k.launched&&owner?.kickPreparation?.meta?.interior560!==k.id))fm560Finish(k.launched?'censored':'cancelled');
  const r=fm560Retention;if(r){if(restart||guided||matchStopped)fm560Retain('retentionCensored');else if(owner&&owner.t!==r.t||flight&&flight.t!==r.t)fm560Retain('lost');else if(elapsed>=r.until)fm560Retain(owner?.t===r.t||flight?.t===r.t?'retained':'retentionCensored');}
@@ -3213,7 +3212,7 @@ function pos292Advance(dt){
  if(hit){pos292Roll=null;adjudicateExit(hit);return;}
  if(r.speed<=.01)pos292Roll=null;
 }
-function update(dt){if(matchStopped){running=false;syncControls();return;}elapsed+=dt;fmAuditTick();fmEpisodeTick();fm450Tick();fm460Tick();fm490Tick();fm510Tick();fm530Tick();if(owner||flight||restart||!loose||!jmOn(292))pos292Roll=null;updateBlockPhase();for(const p of activePlayers()){observeTeammates(p);observeRivals(p);}pruneOffBall();if(restart){advanceRestart(dt);return;}sampleLossTrace();decision-=dt;if(guided)trialTime+=dt;
+function update(dt){if(matchStopped){running=false;syncControls();return;}elapsed+=dt;fmAuditTick();fmEpisodeTick();fm450Tick();fm460Tick();fm490Tick();fm510Tick();fm530Tick();if(owner||flight||restart||!loose||!jmOn(292))pos292Roll=null;updateBlockPhase();for(const p of activePlayers()){observeTeammates(p);observeRivals(p);}fm560Observe();pruneOffBall();if(restart){advanceRestart(dt);return;}sampleLossTrace();decision-=dt;if(guided)trialTime+=dt;
  assessAdvantage();if(restart)return;
  if(owner?.keeperReceipt==='blocaje'&&elapsed-owner.receivedAt>8){
   beginRestart('corner',1-owner.t,owner.t?100:0,owner.y,'Portero supera ocho segundos con el balón en las manos');return;
@@ -4212,6 +4211,7 @@ const jlScenarios={
 };
 function jlPlaceScenario(key,t=0){
  const s=jlScenarios[key];if(!s||![0,1].includes(t))throw Error('Situación no válida');
+ if(s.buildup&&!team(t).some(p=>formationSlot(p)===s.holder&&p.role==='fullback'))key='buildup';
  if(key==='circulation'&&players[t*11+1].role!=='fullback')key='buildup';
  if(s.passSlot!=null&&(!team(t).some(p=>formationSlot(p)===s.passSlot&&p.role==='fullback')||!team(t).some(p=>formationSlot(p)===s.holder&&p.role==='centreBack')))key='buildup';
  const scene=jlScenarios[key];

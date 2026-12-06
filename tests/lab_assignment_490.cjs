@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.510","start");
+const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.520","start");
 for(const side of [0,1]){
  e.jlStartScenario("supportEscape",side,e.ftLabPresets.assign490,73);
  const state=e.get(),p=state.owner,dir=side?-1:1,mirror=x=>side?100-x:x,op=state.players.filter(x=>x.t!==side),mates=state.players.filter(x=>x.t===side&&x!==p&&x.role==="midfielder"),[u,v,w]=mates;
@@ -35,7 +35,7 @@ for(const side of [0,1]){
  check(row.launches===1&&row.received===1,"support reception tracked");
 }
 const results=[];
-for(const [i,scene] of ["supportEscape","trap","circulation"].entries())for(const side of [0,1])for(const preset of ["consolidated","assign490"]){
+for(const [i,scene] of ["supportEscape","trap","circulation"].entries())for(const side of [0,1])for(const preset of ["reference510","assign490"]){
  e.jlStartScenario(scene,side,e.ftLabPresets[preset],13001+i);
  for(let j=0;j<2400;j++)e.update(1/120);
  const a=e.get(),data=JSON.parse(e.fmAuditExport());

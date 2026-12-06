@@ -29,15 +29,15 @@ for(const t of [0,1]){
  for(let i=0;i<241;i++)e.update(1/120);
  const row=e.get().rows[t];check(row.secondRetained+row.secondLost+row.secondCensored===1,"second outcome "+t);
 }
-for(const preset of ["reference520","reference530","reference532","consolidated"])for(const t of [0,1])for(const height of ["bajo","medio","alto"]){
+for(const preset of ["reference520","reference530","reference532","reference538"])for(const t of [0,1])for(const height of ["bajo","medio","alto"]){
  e.jlStartScenario("goalKick520",t,e.ftLabPresets[preset],13001);
  nodes["def-height-"+(1-t)].value=height;nodes["def-height-"+(1-t)].onchange();
  nodes["def-policy-"+(1-t)].value=height==="alto"?"recuperar":height==="bajo"?"replegar":"auto";nodes["def-policy-"+(1-t)].onchange();
- check(e.fmPhysicalLabel()===(preset==="consolidated"?"0.538":preset.replace("reference","0.")),preset);
+ check(e.fmPhysicalLabel()===(preset==="reference538"?"0.538":preset.replace("reference","0.")),preset);
  check(e.fmValidSharedModes(e.ftLabPresets[preset]),"compatible");
  for(let i=0;i<1200;i++)e.update(1/120);
  const a=e.get();check(a.players.every(p=>[p.x,p.y,p.vx,p.vy,p.bodyAngle].every(Number.isFinite)),"finite");
  check(!Object.values(a.jmStats).some(q=>q.errors),"trial errors");
- results.push({preset,t,height,passes:a.passes,losses:a.turnovers,base:a.base[t],rows:preset==="consolidated"?a.rows[t]:null});
+ results.push({preset,t,height,passes:a.passes,losses:a.turnovers,base:a.base[t],rows:preset==="reference538"?a.rows[t]:null});
 }
 check(!logs.length,"logs");console.log(JSON.stringify({checks:count,results}));

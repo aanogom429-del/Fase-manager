@@ -4196,7 +4196,7 @@ function jlTick(){
 // Synthetic starting conditions, not replayed DFL matches. Set all 22 players
 // once before kick-off of the test; subsequent movement is normal engine.
 const jlScenarios={
- interior560:{label:'Lateral presionado · salida interior',holder:1,buildup:true,attack:[[5,32],[32,8],[18,21],[18,43],[31,57],[40,23],[27,25],[44,42],[58,8],[62,32],[58,56]],defense:[[95,32],[75,8],[75,24],[75,40],[75,56],[53,20],[53,32],[53,46],[37,8],[36,36],[40,54]]},
+ interior560:{label:'Lateral presionado · salida interior',holder:1,buildup:true,profile:Math.PI/4,attack:[[5,32],[32,8],[18,21],[18,43],[31,57],[35,24],[24,27],[44,42],[58,8],[62,32],[58,56]],defense:[[95,32],[75,8],[75,24],[75,40],[75,56],[53,20],[53,32],[53,46],[37,8],[36,36],[40,54]]},
  lateral550:{label:'Salida lateral desde central · banda izquierda',holder:2,passSlot:1,attack:[[5,32],[30,5],[16,18],[16,43],[30,59],[36,19],[27,32],[42,43],[55,8],[62,32],[55,56]],defense:[[95,32],[75,8],[75,24],[75,40],[75,56],[55,20],[55,32],[55,46],[30,16],[32,32],[30,48]]},
  lateral550R:{label:'Salida lateral desde central · banda derecha',holder:3,passSlot:4,attack:[[5,32],[30,5],[16,21],[16,46],[30,59],[42,21],[27,32],[36,45],[55,8],[62,32],[55,56]],defense:[[95,32],[75,8],[75,24],[75,40],[75,56],[55,18],[55,32],[55,44],[30,16],[32,32],[30,48]]},
  goalKick520:{label:'Saque de meta · organización',holder:0,ball:[5.5,32],attack:[[5.5,32],[17,12],[12,26],[12,38],[17,52],[27,20],[24,32],[27,44],[44,12],[50,32],[44,52]],defense:[[96,32],[70,8],[72,24],[72,40],[70,56],[39,20],[42,32],[39,44],[27,8],[22,32],[27,56]]},
@@ -4223,7 +4223,7 @@ function jlPlaceScenario(key,t=0){
 }
 function jlStartScenario(key,t=0,modes=[],seed=null){
  ftStartHybrid(false,false,false,false,false,0,false,modes);jlPlaceScenario(key,t);jxSetSeed(seed);if(key==='goalKick520')beginRestart('goalKick',t,t?94.5:5.5,32,'Situación de saque de meta');
- const s=jlScenarios[jlScenario];if(s?.buildup&&fm530Enabled()&&owner?.role==='fullback')fm530Build={t,until:elapsed+7,contacts:0,targets:team(t).filter(q=>!isKeeper(q)).map(q=>[q.id,{x:q.x,y:q.y}])};if(s?.passSlot!=null){
+ const s=jlScenarios[jlScenario];if(s?.buildup&&Number.isFinite(s.profile))owner.bodyAngle=angleDelta(s.profile+(t?Math.PI:0),0);if(s?.buildup&&fm530Enabled()&&owner?.role==='fullback')fm530Build={t,until:elapsed+7,contacts:0,targets:team(t).filter(q=>!isKeeper(q)).map(q=>[q.id,{x:q.x,y:q.y}])};if(s?.passSlot!=null){
   const p=owner,m=team(t).find(q=>formationSlot(q)===s.passSlot);
   if(p&&m){if(fm530Enabled())fm530Build={t,until:elapsed+7,contacts:0,targets:team(t).filter(q=>!isKeeper(q)).map(q=>[q.id,{x:q.x,y:q.y}])};
    // Initial action is specified by the scenario; contact and later choices are live.

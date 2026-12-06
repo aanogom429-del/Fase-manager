@@ -830,12 +830,13 @@ function fm530Outlet(p,mates,view){
 }
 function fm530SecondTargets(plan,f){
  if(!fm530Enabled()||!plan?.second||!f)return plan.targets;
+ if(f.secondTargets530)return f.secondTargets530;
  const landing={x:clamp(f.tx,3,97),y:clamp(f.ty,3,61)},dir=direction(plan.t);
  const list=plan.targets.map(([id,q])=>[id,{...q}]);
  const candidates=list.filter(([id])=>{const p=players[id];return p&&!p.sentOff&&p!==f.from&&p.role!=='centreBack'&&p.role!=='fullback'&&d(p,landing)<=18;}).sort((a,b)=>arrivalTime(players[a[0]],landing)-arrivalTime(players[b[0]],landing)||a[0]-b[0]);
  if(candidates[0])candidates[0][1].x=landing.x,candidates[0][1].y=landing.y;
  if(candidates[1]){candidates[1][1].x=clamp(landing.x-dir*5,3,97);candidates[1][1].y=clamp(landing.y+(players[candidates[1][0]].y<landing.y?-5:5),3,61);}
- return list;
+ return f.secondTargets530=list;
 }
 function fm520Shape(t,ball,kind,view=null){
  const depth=x=>t?100-x:x,at=(u,y)=>({x:t?100-u:u,y:clamp(y,3,61)});
@@ -1772,7 +1773,7 @@ function fm510ChooseAction(p){
  if(escape){if(escape.kind==='scan'){if(fm450Enabled())fm450Rows[p.t].scans++;jlBranch('pressure_turn');p.driveX=p.x;p.driveY=p.y;p.scanAngle=escape.angle;p.scanUntil=escape.until;decision=.12;report('#'+p.n+' gira hacia apoyo de seguridad');return;}
   jlBranch(escape.kind==='switch'?'pressure_switch':'pressure_reset');kickTo(p,escape.m.x,escape.m.y,'pass',escape.m.actual);const k=kickState(p);if(k&&escape.kind==='reset'){k.recycleSide=p.y<32?1:-1;k.recycleHops=0;}else if(k&&escape.kind==='switch'&&(escape.hops??0)<1&&(escape.m.y-32)*escape.side<8){k.recycleSide=escape.side;k.recycleHops=(escape.hops??0)+1;}fm450Request(p,escape,k);pos291Switch.delete(p);report('#'+p.n+(escape.kind==='switch'?' cambia de orientación':' descarga para salir de presión'));return;}
  const lateralCarry=jlTrial(328,()=>fm530Carry(p,mates,view));if(lateralCarry){jlBranch('buildup_lateral_carry');p.driveX=lateralCarry.x;p.driveY=lateralCarry.y;decision=.65;return;}
- const buildupOutlet=jlTrial(328,()=>fm530Outlet(p,mates,view));if(buildupOutlet){jlBranch('buildup_free_outlet');fm530Rows[p.t][buildupOutlet.actual.role==='fullback'?'widePasses':'insidePasses']++;kickTo(p,buildupOutlet.x,buildupOutlet.y,'pass',buildupOutlet.actual);return;}
+ const earlyBuildupOutlet=jlTrial(328,()=>fm530Outlet(p,mates,view));if(earlyBuildupOutlet){jlBranch('buildup_free_outlet');fm530Rows[p.t][earlyBuildupOutlet.actual.role==='fullback'?'widePasses':'insidePasses']++;kickTo(p,earlyBuildupOutlet.x,earlyBuildupOutlet.y,'pass',earlyBuildupOutlet.actual);return;}
  const weakProgress=jlTrial(322,()=>fm460Progress(p,mates,view));if(weakProgress){fm460Weak.delete(p);jlBranch('weak_side_progress');if(weakProgress.m)kickTo(p,weakProgress.m.x,weakProgress.m.y,'pass',weakProgress.m.actual);else{p.driveX=weakProgress.q.x;p.driveY=weakProgress.q.y;decision=.5;}return;}
  const tactical=alternatives?jlTrial(326,()=>fm510Choice(p,alternatives)):null;
  if(tactical){jlBranch('tactical_'+tactical.kind);const m=tactical.candidate.m;kickTo(p,m.x,m.y,'pass',m.actual);fm510Request(p,tactical);report('#'+p.n+(tactical.kind==='progress'?' elige una progresión visible':' conserva ante presión'));return;}

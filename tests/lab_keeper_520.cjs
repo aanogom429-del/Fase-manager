@@ -14,12 +14,12 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();e.jlStartScenario("goalKick520",0,e.ftLabPresets.reference520,13001);check(e.fmPhysicalLabel()==="0.520","reference520 startup");
+const {e,logs,nodes}=env();const candidate=process.argv.includes("--candidate"),preset=candidate?e.ftLabPresets.consolidated:e.ftLabPresets.reference520;e.jlStartScenario("goalKick520",0,preset,13001);check(candidate?e.fmPhysicalLabel()!=="0.520":e.fmPhysicalLabel()==="0.520","selected preset startup");
 const results=[];
 for(const formation of ["4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"])for(const side of [0,1])for(const mode of ["short","long"]){
  for(const id of ["system-blue","system-red"]){nodes[id].value=formation;nodes[id].onchange();}
  nodes["gk-policy-"+side].value=mode;nodes["gk-policy-"+side].onchange();
- e.jlStartScenario("goalKick520",side,e.ftLabPresets.reference520,13001);
+ e.jlStartScenario("goalKick520",side,preset,13001);
  let a=e.get(),k=a.players[a.restart.taker],dir=side?-1:1;
  const plan=e.fm520Shape(side,{x:a.restart.x,y:a.restart.y},mode);
  check(plan.out.size===10,"all field players assigned");
@@ -39,11 +39,11 @@ for(const formation of ["4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"])for(const sid
 for(const side of [0,1])for(const mode of ["short","long","auto"]){
  for(const id of ["system-blue","system-red"]){nodes[id].value="4-3-3";nodes[id].onchange();}
  nodes["gk-policy-"+side].value=mode;nodes["gk-policy-"+side].onchange();
- e.jlStartScenario("goalKick520",side,e.ftLabPresets.reference520,13001);
+ e.jlStartScenario("goalKick520",side,preset,13001);
  let a=e.get();for(let i=0;i<2400;i++){e.update(1/120);a=e.get();if(a.flight?.keeperPlan520&&!a.restart)break;}
  check(!!a.flight?.keeperPlan520,"restart in all policies");
  check(a.flight.keeperPlan520.kind===(mode==="auto"?"short":mode),"auto open short outlet");
- e.jlStartScenario("progression",side,e.ftLabPresets.reference520,13001);
+ e.jlStartScenario("progression",side,preset,13001);
  a=e.get();const p=a.owner,k=a.players.find(q=>q.t===side&&q.role==="keeper"),mirror=x=>side?100-x:x;
  p.x=mirror(18);p.y=32;p.bodyAngle=side?0:Math.PI;k.x=mirror(5.5);k.y=32;k.bodyAngle=side?Math.PI:0;
  for(const q of a.players)if(q!==p&&q!==k){q.x=mirror(q.t===side?35:85);q.y=q.id%2?10:54;q.cool=0;}

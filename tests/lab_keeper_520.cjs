@@ -36,4 +36,20 @@ for(const formation of ["4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"])for(const sid
  a=e.get();check(a.players.every(p=>[p.x,p.y,p.vx,p.vy].every(Number.isFinite)),"finite players");check(!Object.values(a.jmStats).some(q=>q.errors),"trial errors");
  results.push({formation,side,mode,launchTime:launch.duration,preparedError:maxError,second,passes:a.passes,turnovers:a.turnovers});
 }
+for(const side of [0,1])for(const mode of ["short","long","auto"]){
+ for(const id of ["system-blue","system-red"]){nodes[id].value="4-3-3";nodes[id].onchange();}
+ nodes["gk-policy-"+side].value=mode;nodes["gk-policy-"+side].onchange();
+ e.jlStartScenario("goalKick520",side,e.ftLabPresets.consolidated,13001);
+ let a=e.get();for(let i=0;i<2400;i++){e.update(1/120);a=e.get();if(a.flight?.keeperPlan520&&!a.restart)break;}
+ check(!!a.flight?.keeperPlan520,"restart in all policies");
+ check(a.flight.keeperPlan520.kind===(mode==="auto"?"short":mode),"auto open short outlet");
+ e.jlStartScenario("progression",side,e.ftLabPresets.consolidated,13001);
+ a=e.get();const p=a.owner,k=a.players.find(q=>q.t===side&&q.role==="keeper"),mirror=x=>side?100-x:x;
+ p.x=mirror(18);p.y=32;p.bodyAngle=side?0:Math.PI;k.x=mirror(5.5);k.y=32;k.bodyAngle=side?Math.PI:0;
+ for(const q of a.players)if(q!==p&&q!==k){q.x=mirror(q.t===side?35:85);q.y=q.id%2?10:54;q.cool=0;}
+ e.kickTo(p,k.x,k.y,"pass",k);const targets=e.fm520Targets(side);check(targets?.size===10,"team plans during backpass");
+ let received=false,distributed=null;for(let i=0;i<1200;i++){e.update(1/120);a=e.get();if(a.owner===k)received=true;if(a.flight?.from===k&&a.flight?.keeperPlan520){distributed=a.flight.keeperPlan520.kind;break;}}
+ check(received&&!!distributed,"actual backpass receipt and distribution");check(mode==="auto"||distributed===mode,"backpass policy");
+ check(a.offsidePhase?.exempt===false,"open play does not inherit goal kick exemption");
+}
 check(!logs.length,"logs");console.log(JSON.stringify({checks:count,results}));

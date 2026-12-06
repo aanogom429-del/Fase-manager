@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.499","startup");
+const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.510","startup");
 const modes=e.ftLabPresets.consolidated;
 check([321,323,324,325].every(v=>!modes.includes(v)),"unproven support modes excluded");
 check(e.fmValidSharedModes(modes)&&!e.fmValidSharedModes([...modes,modes[0]])&&!e.fmValidSharedModes([...modes,999]),"mode compatibility");
@@ -29,7 +29,7 @@ for(const side of [0,1]){
   nodes["def-policy-"+t].value=t?"replegar":"recuperar";nodes["def-policy-"+t].onchange();
  }
  const signature=()=>JSON.stringify({p:e.get().players.map(p=>[p.x,p.y,p.vx,p.vy,p.defHeight,p.defPolicy,p.formation]),ball:[e.get().bx,e.get().by],modes:[...e.get().jmModes]});
- const before=signature();e.enterDecisionMode();check(e.get().stage==="choose"&&signature()===before,"guided preserves state and defensive settings");check(e.savePosition().engine==="physical-0400","save schema retained");e.restorePosition();check(signature()===before&&e.fmPhysicalLabel()==="0.499","checkpoint restores state");e.enterFreeMode();check(signature()===before,"free state restored");
+ const before=signature();e.enterDecisionMode();check(e.get().stage==="choose"&&signature()===before,"guided preserves state and defensive settings");check(e.savePosition().engine==="physical-0400","save schema retained");e.restorePosition();check(signature()===before&&e.fmPhysicalLabel()==="0.510","checkpoint restores state");e.enterFreeMode();check(signature()===before,"free state restored");
 }
 const results=[];
 for(const preset of ["coach294","consolidated"])for(const [i,scene] of ["trap","supportEscape"].entries()){

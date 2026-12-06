@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.510","start");
+const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.520","start");
 for(const side of [0,1]){
  e.jlStartScenario("trap",side,e.ftLabPresets.repair480,73);
  const a=e.get(),p=a.owner,mirror=x=>side?100-x:x,op=a.players.filter(x=>x.t!==side),mates=a.players.filter(x=>x.t===side&&x!==p&&x.role==="midfielder"),u=mates[0],v=mates[1];
@@ -33,7 +33,7 @@ for(const side of [0,1]){
  const row=JSON.parse(e.fmAuditExport()).supportCoordination.diagnostic[side];check(row.repairPlans===1&&row.repairReused===1&&row.repairInvalidated===1,"accounting");
 }
 const results=[];
-for(const [i,scene] of ["trap","flank","circulation"].entries())for(const side of [0,1])for(const preset of ["consolidated","pair470","repair480"]){
+for(const [i,scene] of ["trap","flank","circulation"].entries())for(const side of [0,1])for(const preset of ["reference510","pair470","repair480"]){
  e.jlStartScenario(scene,side,e.ftLabPresets[preset],13001+i);
  for(let j=0;j<1800;j++)e.update(1/120);
  const a=e.get(),data=JSON.parse(e.fmAuditExport());

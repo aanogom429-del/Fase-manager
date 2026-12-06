@@ -14,11 +14,11 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.510","startup");
-const modes=e.ftLabPresets.consolidated;
+const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.520","startup");
+const modes=e.ftLabPresets.reference510;
 check([321,323,324,325].every(v=>!modes.includes(v)),"unproven support modes excluded");
 check(e.fmValidSharedModes(modes)&&!e.fmValidSharedModes([...modes,modes[0]])&&!e.fmValidSharedModes([...modes,999]),"mode compatibility");
-for(const preset of ["coach294","consolidated","pair470","assign490","reference420","consolidated"]){
+for(const preset of ["coach294","reference510","pair470","assign490","reference420","reference510"]){
  e.jlStartScenario("trap",0,e.ftLabPresets[preset],73);
  check(e.fmSharedEngine()===(preset!=="coach294"),"compatibility on preset replacement");
 }
@@ -32,12 +32,12 @@ for(const side of [0,1]){
  const before=signature();e.enterDecisionMode();check(e.get().stage==="choose"&&signature()===before,"guided preserves state and defensive settings");check(e.savePosition().engine==="physical-0400","save schema retained");e.restorePosition();check(signature()===before&&e.fmPhysicalLabel()==="0.510","checkpoint restores state");e.enterFreeMode();check(signature()===before,"free state restored");
 }
 const results=[];
-for(const preset of ["coach294","consolidated"])for(const [i,scene] of ["trap","supportEscape"].entries()){
+for(const preset of ["coach294","reference510"])for(const [i,scene] of ["trap","supportEscape"].entries()){
  for(const [t,id] of ["system-blue","system-red"].entries()){nodes[id].value="4-3-3";nodes[id].onchange();nodes["def-height-"+t].value="medio";nodes["def-height-"+t].onchange();nodes["def-policy-"+t].value="auto";nodes["def-policy-"+t].onchange();}
  e.jlStartScenario(scene,i,e.ftLabPresets[preset],13001+i);
  const start=Date.now();let maxSpeed=0,maxRoll=0;
  for(let j=0;j<7200;j++){e.update(1/120);if(j%120===119){const a=e.get();check(a.players.every(p=>[p.x,p.y,p.vx,p.vy,p.bodyAngle].every(Number.isFinite)&&p.x>=0&&p.x<=100&&p.y>=0&&p.y<=64),"finite in field");check([a.bx,a.by,a.elapsed].every(Number.isFinite),"finite ball");maxSpeed=Math.max(maxSpeed,...a.players.map(p=>Math.hypot(p.vx,p.vy)));maxRoll=Math.max(maxRoll,a.pos292Roll?.speed??0);}}
- const a=e.get(),audit=JSON.parse(e.fmAuditExport());check(!Object.values(a.jmStats).some(x=>x.errors),"trial errors");check(Math.abs(a.elapsed-60)<1e-6,"clock");check(audit.auditAvailable===(preset==="consolidated"),"audit availability explicit");
+ const a=e.get(),audit=JSON.parse(e.fmAuditExport());check(!Object.values(a.jmStats).some(x=>x.errors),"trial errors");check(Math.abs(a.elapsed-60)<1e-6,"clock");check(audit.auditAvailable===(preset==="reference510"),"audit availability explicit");
  results.push({preset,scene,side:i,passes:a.passes,shots:a.shots,turnovers:a.turnovers,score:a.score,maxSpeed,maxRoll,wallMs:Date.now()-start,auditAvailable:audit.auditAvailable,receipts:audit.auditAvailable?audit.summary.teams.reduce((n,x)=>n+x.receipts,0):null});
 }
 check(!logs.length,"logs");console.log(JSON.stringify({checks:count,results}));

@@ -812,7 +812,7 @@ function fm520KeeperDecision(p,pressure){
 }
 function fm520Targets(t){
  if(!fm520Enabled())return null;
- const plan=flight?.keeperPlan520;
+ const plan=flight?.keeperPlan520??owner?.kickPreparation?.meta?.keeperPlan520;
  if(plan?.t===t)return new Map(plan.targets.map(([id,q])=>[players[id],q]));
  if(owner?.t===t&&isKeeper(owner)){const q=fm520OpenPlan(owner);if(q)return q.out;}
  if(flight?.t===t&&flight.target&&isKeeper(flight.target)&&flight.kind==='pass'&&!flight.loft&&inPenaltyArea(t,flight.tx,flight.ty)){
@@ -1230,6 +1230,7 @@ function goalkeeperLong(p,origin=null,preferred=null){
 }
 function aerialEligible(p,f,z){
  if(p.sentOff||isKeeper(p)||!f.loft||z<1.4||z>2.8)return false;
+ if(fm520Enabled()&&f.keeperPlan520?.kind==='long'&&!f.keeperPlan520.second)return d(p,f.keeperPlan520.landing)<12;
  return p.t===f.t?!!f.cross&&(p.t?p.x:100-p.x)<24:(p.t?100-p.x:p.x)<40;
 }
 function aerialContact(p,f,z){
@@ -1239,6 +1240,10 @@ function aerialContact(p,f,z){
  if(jxDraw('aerial_contact',p.id)>clamp(.82-pressure*.1,.15,.9)){p.cool=.25;report('#'+p.n+' no alcanza el cabeceo');return true;}
  capture(p,'contacta de cabeza');
  if(owner!==p)return true; // Fuera de juego u otra infracción.
+ if(fm520Enabled()&&f.keeperPlan520?.kind==='long'&&!f.keeperPlan520.second){
+  const a=f.keeperPlan520,dir=direction(p.t),x=clamp(p.x+dir*(4+jxDraw('keeper_second_length',p.id)*5),3,97),y=clamp(p.y+(jxDraw('keeper_second_side',p.id)-.5)*12,3,61);
+  p.controlUntil=elapsed;p.controlDuration=0;releaseKick(p,x,y,'pass');if(flight){flight.startHeight=z;ballHeight=z;flight.keeperPlan520={...a,second:true,landing:{x,y},targets:a.targets.map(([id,q])=>[id,{x:clamp(q.x+clamp(x-a.landing.x,-6,6),3,97),y:clamp(q.y+clamp(y-a.landing.y,-6,6),3,61)}])};}report('Disputa aérea · segundo balón');return true;
+ }
  if(p.t!==f.t){clearBall(p,z);return true;}
  p.controlUntil=elapsed;p.controlDuration=0;
  const error=(jxDraw('header_error',p.id)-.5)*(5+pressure*3+(p.t?p.x:100-p.x)*.12);

@@ -1,6 +1,6 @@
-# Hoja de ruta vigente · auditoría 0.560 / motor principal 0.538 / ensayos 0.548 y 0.558
+# Hoja de ruta vigente · corrección prioritaria 0.562 / motor principal 0.562
 
-Auditoría del 6 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `120078fbd39007386d9d0cb9d40ef9af3a2f3f97`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+Auditoría del 6 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `f1830d769b42015121e24796183a2a7740cefb1f`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
 ## Inventario real de entradas (no versiones intercambiables)
 
@@ -9,9 +9,30 @@ Auditoría del 6 de diciembre de 2026. Laboratorio inspeccionado y actualizado: 
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.560 (cabecera de auditoría) | Principal 0.538, modos 327–330; carry548 añade 331; interior558 añade 332 sin 331. No promoción pública |
+| `lab/experimental.html` | 0.562 | Principal 0.538 + modos 333/334 (inercia aérea y presión/cobertura). reference538, carry548 e interior558 preservados. No promoción pública |
 
 El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.520 añade 327 a los modos de 0.510; reference510 conserva el conjunto anterior. 326 solo en tactical510; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,327,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Corrección prioritaria 0.561–0.562 · observaciones directas del entrenador
+
+Petición: el balón largo no debe detenerse al primer bote; dos defensores no deben salir a presionar al mismo poseedor, uno interviene y otro cubre por detrás. Se antepone la corrección a los ensayos de recepción interior previstos tras 0.560. Se activa por defecto en Simulación libre y Probar situación del laboratorio, conservando reference538 y los ensayos 0.548/0.558 sin añadirles los modos nuevos. Entradas públicas históricas sin modificar.
+
+- **0.561 (333)**: pos292Residual rechazaba todo envío con loft; al finalizar el vuelo sin contacto, velocidad horizontal cero. Ahora los pases aéreos y los pases descendentes desde altura conservan velocidad horizontal tras el primer contacto con suelo, calculada provisionalmente como 32% de la velocidad horizontal media de vuelo, acotada a 3–12 unidades/s. Se reutiliza rodadura barrida con desaceleración de 6 unidades/s², contactos, salida de banda/fondo y origen del pase. No modifica pases rasos ni tiros, no se simulan aún varios botes con restitución vertical, no se calibra a césped real. Si un rival o compañero contacta antes de la caída, se mantiene el contacto normal. En envío largo del portero sin contacto se conserva durante el desplazamiento residual la estructura próxima a segunda jugada, con desplazamiento acotado de destinos hacia delante de la caída y ventana ligada a la duración estimada de rodadura.
+- **0.562 (334)**: se detectó una contradicción entre destino final de presionante y cobertura; tras el relevo de rol podían persistir intenciones anteriores. Se conserva asignación original por llegada y margen de estabilidad; se invalida la intención almacenada al cambiar entre presión/cobertura/zona. Tras todas las capas de movimiento se verifica cobertura detrás del destino del presionante (3.5 unidades de profundidad y separación lateral) y, si está cerca, también detrás de su posición actual. Si un segundo defensor tiene destino de acceso directo al poseedor, se corrige hacia contención y cobertura de línea, sin reemplazar los demás destinos zonales innecesariamente. La entrada automática la intenta el presionante asignado, no un segundo defensor durante su cooldown. Sin cambio de aceleración, velocidad o frenado; conserva alturas de bloque, actitudes, órdenes explícitas, arbitraje, portero y disputa de balón libre. Límite geométrico próximo a línea de meta y las órdenes explícitas tienen prioridad; el modo guiado no aplica la nueva coordinación defensiva.
+
+### Validación específica
+
+tests/lab_hotfix_562.cjs (797534e9a267b1c11ea4c98da314ea132155c170), 71 comprobaciones PASS:
+- Cuatro vuelos de prueba sin contacto, ambos sentidos, dos presets; jugadores temporalmente no elegibles para aislar física. La referencia avanza 0 tras caída; candidato avanza 10.453 unidades, desacelerando hasta parar (velocidad inicial observada 11.15/11.20). Dos salidas adicionales por línea de fondo tras rodadura generan saque de meta y reinician estado de rodadura. No es medida de distancia empírica.
+- Doce secuencias trap de 6 s (dos presets, dos equipos, bloque bajo/replegar, medio/auto y alto/recuperar), muestreo a 120 Hz durante posesión continuada del mismo jugador, sin reanudación ni vuelo y lejos de líneas de meta (x 12–88). Referencia: 1521 muestras, 66 con dos destinos de campo a menos de 5 unidades del poseedor, 1163 sin separación longitudinal mínima de 3.49 entre destinos de presión y cobertura. Motor 0.562: 1692 muestras, cero duplicidades de destino y cero coberturas sin esa separación. No comparar recuentos como episodios independientes ni atribuir causalidad a posesiones de distinta duración.
+- Proximidad física simultánea de dos defensores a menos de 3 unidades: referencia 62 muestras, candidato 61; aún puede ocurrir al cruzarse o frenar, no acredita doble intención de presión. La corrección de destinos no teletransporta ni garantiza separación instantánea. Revisar trayectorias y relevos reales en pruebas posteriores, especialmente área y órdenes manuales.
+- Regresiones sobre HTML final: 248 PASS de portero en principal 0.562 (20 saques reales, 7/10 largos con segunda trayectoria aérea observada, cesiones y reglas); 25 PASS de perfil en reference532; 109 PASS de buildup histórico fijado a reference538 (4ab0f19763b7f0dc675bd174fdeee4af2cc96332); 17 PASS de segunda jugada en referencias. Total 470 comprobaciones de cinco suites, no escenarios independientes. Motor ejecutado con DOM mínimo, no navegador Safari ni partidos completos ni datos empíricos.
+
+Código d748488a9d646ec64d4a527a79e181b1a4730d65 y 8dde9497289ccc2446110a954ce2188bed951faf. Se incorpora al motor principal por resolver fallos directamente reproducidos sin activar 331/332. Mantener comparación con 0.538 para regresiones. No implica consolidación final de inteligencia colectiva.
+
+### Próximo bloque 0.563–0.570 (reordenado)
+
+Retomar diagnóstico de las tres pérdidas posteriores a recepción interior de 0.558, conservando como base las dos correcciones 333/334 en una nueva rama experimental de comparación. Antes de promover otro ensayo, comprobar contacto/rodadura de envíos aéreos interceptados y continuidad de segunda jugada, relevos de presión y cobertura en movimiento real, zonas próximas al área y ambos lados. Después perfil, exploración, control y descarga segura del medio; no forzar éxito ni mover todos los apoyos. Mantener las etapas MP1–MP11 y las versiones históricas.
 
 ## Entrega 0.551–0.560 · diagnóstico de apoyos interiores y conexión efectiva
 
@@ -39,7 +60,7 @@ En el lateral550 de referencia 264 evaluaciones de medio: 107 línea, 60 distanc
 
 Código a3f6fe701dffbd42261d709971f0212bcdc5af56, corrección de observación da6c6d442e3fd76348a993bb5e50a0833a4c2baf, escena abierta f7d443fdd9d3e94338635689ef1322d25e90cc7e y contracaso 83c8ef56b6360b4fbf819f180840d1e2313ac3ab. Suite tests/lab_interior_558.cjs 90e0585902e5de5092b73bf246c178dca61c67bc. Regresiones 248+25+109=382 PASS antes de añadir contracaso/invalidez de plan; no se repitieron después de esa revisión. Total de suites distintas ejecutadas 671 comprobaciones (289+382), no escenarios independientes. DOM mínimo simulado; pendientes Safari, Pages, partidos completos, regresiones restantes y datos empíricos.
 
-### Próximo bloque 0.561–0.570
+### Plan histórico del bloque 0.561–0.570 (reordenado por la corrección prioritaria)
 
 Priorizar el desenlace de la recepción interior, no aumentar el número de pases. Reproducir los cuatro contactos reales y las tres pérdidas posteriores: distinguir orientación de recepción, control, rivales que cierran, siguiente decisión y disponibilidad de descarga. Medir salida de seguridad/continuidad antes y después del contacto, y evaluar un ajuste mínimo para conservar o progresar con pasillo seguro; evitar conducción automática del medio si no hay continuidad. Diagnosticar por qué el medio no llega al destino de apoyo en el contracaso (tiempo de poseedor, destino cambiado, prioridad o distancia), sin forzar al lateral a esperar bajo presión. Comparar secuencias completas en ambos sentidos, separar semillas y presión, contrastar con 0.538/0.558, promover solo con evidencia. Mantener etapas MP1–MP11 y 0.500–0.599; no tocar entradas históricas.
 

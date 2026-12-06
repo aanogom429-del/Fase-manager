@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.530","startup");
+const {e,logs,nodes}=env();e.jlStartScenario("goalKick520",0,e.ftLabPresets.reference520,13001);check(e.fmPhysicalLabel()==="0.520","reference520 startup");
 const results=[];
 for(const formation of ["4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"])for(const side of [0,1])for(const mode of ["short","long"]){
  for(const id of ["system-blue","system-red"]){nodes[id].value=formation;nodes[id].onchange();}

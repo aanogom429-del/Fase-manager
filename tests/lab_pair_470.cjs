@@ -14,7 +14,7 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.510","start");
+const {e,logs,nodes}=env();check(e.fmPhysicalLabel()==="0.520","start");
 for(const side of [0,1]){
  const dir=side?-1:1,b={x:50,y:15},a={x:50-dir*9,y:25},c={x:50+dir*9,y:25};
  check(e.fm470Triangle(b,a,c),"functional triangle");
@@ -41,7 +41,7 @@ for(const side of [0,1]){
  check(row.plans===1&&row.reused===1&&row.invalidated===1,"plan accounting");
 }
 const results=[];
-for(const [i,formation] of ["4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"].entries())for(const side of [0,1])for(const preset of ["consolidated","support460","pair470"]){
+for(const [i,formation] of ["4-3-3","4-2-3-1","4-4-2","3-4-3","3-5-2"].entries())for(const side of [0,1])for(const preset of ["reference510","support460","pair470"]){
  for(const id of ["system-blue","system-red"]){nodes[id].value=formation;nodes[id].onchange();}
  e.jlStartScenario("trap",side,e.ftLabPresets[preset],13001+i);
  for(let j=0;j<960;j++)e.update(1/120);

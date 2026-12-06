@@ -1,6 +1,6 @@
-# Hoja de ruta vigente · auditoría 0.550 / motor principal 0.538 / ensayo 0.548
+# Hoja de ruta vigente · auditoría 0.560 / motor principal 0.538 / ensayos 0.548 y 0.558
 
-Auditoría del 6 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `132005256e955bdbdcd173f91ae9e18d06cd08c3`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+Auditoría del 6 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `120078fbd39007386d9d0cb9d40ef9af3a2f3f97`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
 ## Inventario real de entradas (no versiones intercambiables)
 
@@ -9,9 +9,39 @@ Auditoría del 6 de diciembre de 2026. Laboratorio inspeccionado y actualizado: 
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.550 (cabecera de auditoría) | Motor principal 0.538, modos 327–330; ensayo optativo carry548 añade 331. No promoción pública |
+| `lab/experimental.html` | 0.560 (cabecera de auditoría) | Principal 0.538, modos 327–330; carry548 añade 331; interior558 añade 332 sin 331. No promoción pública |
 
 El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.520 añade 327 a los modos de 0.510; reference510 conserva el conjunto anterior. 326 solo en tactical510; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,327,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.551–0.560 · diagnóstico de apoyos interiores y conexión efectiva
+
+- 0.551: observador común a 0.538, 0.548 y 0.558, cada 0.2 s, durante iniciación con central/lateral y balón controlado. Clasifica cada medio por primer motivo excluyente: fuera de cono, distancia, memoria, fuera de juego, incertidumbre, línea, espacio, llegada, perfil o disponible. Se detectó y corrigió un error de muestreo antes del refresco de memoria: ahora se toma después de observar compañeros y rivales, sin modificar decisiones. Datos reales de geometría solo para auditoría; no para selección individual. No confundir número de muestras con episodios independientes.
+- 0.552–0.555: modo 332 ensaya ajustar un único medio a distinta altura y anchura respecto de la salida disponible, cuando falta seguridad/continuidad. Conserva equilibrio, amplitud, órdenes, cobertura y destinos bloqueados. Candidatos acotados, visibles, espacio y pasillo desde perspectiva de poseedor y medio, llegada estimada <=2.2 s, separación >=6 de otros destinos; conserva plan mientras sigue viable. Se registra destino propuesto y llegada a menos de 1 unidad; se cancela si deja de aplicarse. No se toca locomoción o física. En el contracaso se generaron cuatro planes y cero llegadas, por lo que no se acredita mejora de escalonamiento.
+- 0.556–0.558: salida interior solo si la conducción frontal proyectada está cerrada, el receptor es visible, está disponible, hay pasillo de bajo riesgo y ventaja de espacio actual/proyectada. No obliga a conducir para atraer ni sustituye salidas de presión anteriores. Registra solicitud, lanzamiento, recepción, intercepción, otro contacto, cancelación, censura y continuidad a 2 s. Dos nuevas escenas reproducibles: interior560 (lateral presionado con perfil abierto y salida interior potencial) e interiorBlocked560 (perfil frontal y salida tapada); posiciones iniciales sintéticas, ninguna acción ni recepción posterior inyectada. Ambas escenas requieren rol de lateral en el puesto inicial; de no existir, usan buildup. En 4/4 secuencias de la primera escena el ensayo eligió, lanzó y completó pase al medio; solo una conservó a 2 s. En el contracaso 0/4 pases específicos: no fuerza salida bloqueada. No implica identificar causalmente al hombre libre tras atraer un adversario; se ensaya alternativa a pasillo frontal cerrado.
+
+### Contraste 0.559 y auditoría 0.560
+
+48 secuencias de 8 s, tres presets, cuatro escenas, dos equipos y dos semillas (13001 medio/auto, 13002 alto/recuperar; semilla y presión emparejadas, no factorial independiente), 384 s simulados, 289 comprobaciones PASS de modos, estado finito, errores y contabilidad. Por preset:
+
+| Indicador | 0.538 | carry548 | interior558 |
+|---|---:|---:|---:|
+| Pases totales (ambos equipos) | 48 | 56 | 48 |
+| Pérdidas totales (ambos equipos) | 5 | 12 | 8 |
+| Muestras de disponibilidad interior | 145 | 140 | 117 |
+| Candidatos interiores evaluados | 435 | 420 | 351 |
+| Muestras con alguna salida interior | 38 | 38 | 18 |
+| Muestras con pareja disponible a distinta altura y anchura | 0 | 0 | 0 |
+| Planes específicos 332 / llegadas | No aplica | No aplica | 4 / 0 |
+| Pases específicos 332 solicitados/lanzados/recibidos | No aplica | No aplica | 4 / 4 / 4 |
+| Continuidad a 2 s / pérdida posterior (pases 332) | No aplica | No aplica | 1 / 3 |
+
+En el lateral550 de referencia 264 evaluaciones de medio: 107 línea, 60 distancia, 64 fuera del cono, 28 lejos/no visto, 5 disponibles. El bloqueo no era solo falta de memoria. Las duraciones de posesión y contextos observados difieren entre motores; no interpretar menor número de muestras como deterioro causal de disponibilidad. En interior560: 17 pases por preset; 1 pérdida en referencia y carry548, 4 en interior558. En otras tres escenas, interior558 igualó pases y pérdidas de referencia. Se activó la nueva selección en juego real simulado, pero no se justifica promover por retención insuficiente. Se mantiene aislado 332 en interior558, sin añadir 331. Principal sigue 0.538.
+
+Código a3f6fe701dffbd42261d709971f0212bcdc5af56, corrección de observación da6c6d442e3fd76348a993bb5e50a0833a4c2baf, escena abierta f7d443fdd9d3e94338635689ef1322d25e90cc7e y contracaso 83c8ef56b6360b4fbf819f180840d1e2313ac3ab. Suite tests/lab_interior_558.cjs 90e0585902e5de5092b73bf246c178dca61c67bc. Regresiones 248+25+109=382 PASS antes de añadir contracaso/invalidez de plan; no se repitieron después de esa revisión. Total de suites distintas ejecutadas 671 comprobaciones (289+382), no escenarios independientes. DOM mínimo simulado; pendientes Safari, Pages, partidos completos, regresiones restantes y datos empíricos.
+
+### Próximo bloque 0.561–0.570
+
+Priorizar el desenlace de la recepción interior, no aumentar el número de pases. Reproducir los cuatro contactos reales y las tres pérdidas posteriores: distinguir orientación de recepción, control, rivales que cierran, siguiente decisión y disponibilidad de descarga. Medir salida de seguridad/continuidad antes y después del contacto, y evaluar un ajuste mínimo para conservar o progresar con pasillo seguro; evitar conducción automática del medio si no hay continuidad. Diagnosticar por qué el medio no llega al destino de apoyo en el contracaso (tiempo de poseedor, destino cambiado, prioridad o distancia), sin forzar al lateral a esperar bajo presión. Comparar secuencias completas en ambos sentidos, separar semillas y presión, contrastar con 0.538/0.558, promover solo con evidencia. Mantener etapas MP1–MP11 y 0.500–0.599; no tocar entradas históricas.
 
 ## Entrega 0.541–0.550 · diagnóstico y continuidad acotada
 
@@ -38,7 +68,7 @@ El ensayo continuó 96 veces (reevaluaciones, no conducciones independientes) en
 
 **Decisión:** interfaz/laboratorio 0.550; motor predeterminado 0.538, modo 331 aislado en carry548 (selector avanzado «Ensayo 0.548 · continuidad de conducción»). Dos escenarios nuevos disponibles también en motor principal. Código 475d9a835c15b192195caac0b19f8b92cca92514, e9b875c279225037f68c24a5fbfa421e7175e34d, aislamiento 6c28b686ccdfcd40a65d24066a0a0b20281c8400. Suite comparativa 5976078a21174733ff81cd8a212c5be7541aa8d9, selector de prueba adaptado al aislamiento 734fe2614bf11b7b2a04850c3c9f4b62421d6209 (no repetida íntegramente tras renombrar preset). Suite tests/lab_second_550.cjs b4954185bc69f14df02f30ae8a3bf56b5ac3282a: 17 PASS, cuatro saques por preset, tres segundas trayectorias aéreas y tres recuperaciones retenidas a 2 s por preset; resultados idénticos. Después del aislamiento se repitieron 248+25+109=382 comprobaciones de portero, perfil y buildup 538, PASS. Total 468 comprobaciones de cinco suites, no escenarios independientes; DOM mínimo simulado. No validación Safari, despliegue Pages, partidos completos ni datos empíricos.
 
-### Próximo bloque 0.551–0.560
+### Plan histórico del bloque 0.551–0.560 (resultados arriba)
 
 Prioridad: no seguir ampliando la duración de conducción. Diagnosticar visibilidad de interiores (perfil y memoria), separación, altura y distancia útil en escenas laterales; distinguir falta real de compañero, fuera de cono visual, riesgo, preparación y tiempo de llegada. Proponer un ajuste mínimo de apoyo interior con seguridad y continuidad, conservando amplitud, equilibrio y órdenes. Añadir escena con rival que realmente cierre el pasillo y compañero liberado, comparar salidas reales de pase frente a conducción o giro, medir recepción y conservación posterior y no solo solicitud. Contrastar 0.538, carry548 y candidato aislado antes de promoción. Mantener el marco de inteligencia individual 0.500–0.599 y las etapas posteriores MP1–MP11; no tocar las entradas históricas.
 

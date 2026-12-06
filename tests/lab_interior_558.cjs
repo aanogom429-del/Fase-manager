@@ -11,7 +11,7 @@ const doc={head:new E(),getElementById:id=>nodes[id]||(nodes[id]=new E()),create
 new Function('document','requestAnimationFrame','fetch','console',instrument)(doc,()=>{},async()=>({ok:false}),{error:(...a)=>logs.push(a.map(String).join(' '))});
 const e=globalThis.__engine;let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const results=[];
-for(const preset of ["reference538","carry548","interior558"])for(const t of [0,1])for(const scene of ["interior560","lateral550","goalKick520"])for(const seed of [13001,13002]){
+for(const preset of ["reference538","carry548","interior558"])for(const t of [0,1])for(const scene of ["interior560","interiorBlocked560","lateral550","goalKick520"])for(const seed of [13001,13002]){
  e.jlStartScenario(scene,t,e.ftLabPresets[preset],seed);
  nodes["def-height-"+(1-t)].value=seed===13001?"medio":"alto";nodes["def-height-"+(1-t)].onchange();
  nodes["def-policy-"+(1-t)].value=seed===13001?"auto":"recuperar";nodes["def-policy-"+(1-t)].onchange();

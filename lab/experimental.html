@@ -2937,7 +2937,7 @@ function fm590GoalCover(p,press,lead,ball){
  const candidates=[];
  for(const side of [-1,1])for(const offset of [4.5,6.5,8]){
   const q={x:goal+dir*Math.max(2,Math.min(a,b-2)),y:clamp(lead.y+side*offset,4,60)};
-  if(d(q,lead)<4||d(q,ball)<5)continue;
+  if(d(q,lead)<4||d(q,ball)<5.5)continue;
   const centre=Math.abs(q.y-32),lane=threats.some(r=>guardsPassingLine(q,ball,r))?3:0;
   const value=lane-centre*.2-arrivalTime(p,q)-d(q,press)*.05;
   candidates.push({q,value});
@@ -2966,6 +2966,7 @@ function fm590Coordinate(moves,t,order,ball){
  const press=order[0],cover=order[1],lead=moves.find(m=>m.p===press);
  if(!press||!lead)return;
  const row=fm590Rows[t],dir=direction(t),prior=fm590Previous[t];
+ for(const [id,e] of fm590Exit)if(e.owner!==owner.id||e.until<elapsed)fm590Exit.delete(id);
  row.readings++;
  if(prior?.owner===owner.id&&prior.press!==press.id){row.pressSwitches++;const old=players[prior.press];if(old&&!old.sentOff)fm590Exit.set(old.id,{owner:owner.id,until:elapsed+.8});}
  fm590Previous[t]={owner:owner.id,press:press.id};
@@ -2991,7 +2992,7 @@ function fm590Coordinate(moves,t,order,ball){
   const candidates=[];
   for(const off of [5,7,9])for(const back of [0,4,8]){
    const q={x:clamp(ball.x-dir*back,2,98),y:clamp(ball.y+side*off,4,60)};
-   if(d(q,ball)<4.5||d(q,pressTarget)<4||p===cover&&(pressTarget.x-q.x)*dir<3.5)continue;
+   if(d(q,ball)<5.5||d(q,pressTarget)<4||p===cover&&(pressTarget.x-q.x)*dir<3.5)continue;
    if(d(q,base)>16||moves.some(other=>other!==m&&other.p.t===t&&!isKeeper(other.p)&&d(q,{x:other.tx,y:other.ty})<3))continue;
    const predicted=fm590Path(p,q,ball);
    if(predicted.cost>=baseline.cost-.08)continue;

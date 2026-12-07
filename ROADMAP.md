@@ -1,6 +1,6 @@
-# Hoja de ruta vigente · auditoría 0.599 / motor principal 0.562 / ensayo posicional 0.599
+# Hoja de ruta vigente · auditoría 0.610 / motor principal 0.562 / ensayos colectivos 0.608 y 0.610
 
-Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `687d97e01259ae9ac74fecf9d84e39b19a0690c7`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `b67c14caa921f66bddebfaaa38603fa26853102e`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
 ## Inventario real de entradas (no versiones intercambiables)
 
@@ -9,9 +9,40 @@ Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: 
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.599 | Principal 0.562; ensayo 0.599 (preset interno coach596) añade 338/339, no 336/337 ni 332/335. Ensayos históricos preservados. Acceso directo motor=599 y botón verde. |
+| `lab/experimental.html` | 0.610 | Principal 0.562; coach596=0.599 (338/339); collective608=0.599+340; progress610=0.599+341 sin 340. Accesos motor=599,608,610; botón verde 0.610. |
 
 El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.520 añade 327 a los modos de 0.510; reference510 conserva el conjunto anterior. 326 solo en tactical510; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,327,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.600–0.610 · red colectiva y progresión efectiva
+
+- 0.600–0.603: observador común a motores compartidos, no modifica decisiones ni azar. Cada .2 s de posesión de jugador de campo mide posiciones físicas (no destinos): compañeros a menos de 10 del poseedor, parejas a menos de 6, amplitud y longitud, salidas visibles de seguridad y progresión según percepción y espacio futuro. Registra pases dirigidos desde lanzamiento hasta contacto reglamentariamente válido, receptor previsto, intercepción, otro contacto o censura. Marca progresión longitudinal >=5 y cruce de agrupaciones de al menos dos rivales cuya extensión longitudinal al lanzamiento es <=5, cuando el contacto del destinatario ocurre al menos 2 unidades por delante del grupo. Es una métrica geométrica provisional, no certificación de superar una línea táctica real; contacto no equivale a control consolidado. Cambio de orientación: diferencia transversal >=30 y lados opuestos. Balón ya detenido sin contacto queda censurado; no acreditar posesión posterior.
+- 0.604–0.608: modo 340 sobre 0.599, no suma 332/335/336/337. Busca pareja de medios interiores observados/recordados recientemente, uno de seguridad por detrás y otro de progresión por delante; 11–27 unidades al balón, >=12 entre ambos y >=7 respecto a otros destinos; perfil de línea de pase y espacio proyectado, llegada <=2.4 s, respeto de fuera de juego, equilibrio, roles de finalización, plan del portero y órdenes. Mantiene plan hasta 2.4 s si continúa viable, no desplaza pareja actual ya utilizable ni impone espera al poseedor. Reevaluación cada .3 s. No sustituye a la estructura previa ni asigna carreras globales.
+- 0.609–0.610: al detectar menor progresión en salida de 0.599, se añade ensayo alternativo 341 (progress610 = 0.599 +341, **sin 340**). Prioriza receptor ya visible y habilitado con ganancia >=7, agrupación percibida por superar, perfil compatible, línea segura ahora y proyectada, espacio >=6. No activa desmarques forzados ni modifica la preparación, física o reglas. No interviene en plan de iniciación de portero, emergencia en área, recuperación prioritaria, escape de presión ni finalización. Código 7780f5c92c4194a537a46b9319fe9ccb111a74cf y c5e66b15c72aa5ac728e0974697ae499e787d612.
+
+### Validación comparativa
+
+tests/lab_collective_610.cjs (792f813530b3e1f18851390f57afee44a41d1403): 30 secuencias de 6 s, cinco sistemas, dos equipos, progression, semilla nueva 13004, tres presets, 151 PASS. tests/lab_collective_buildup_610.cjs (320ab72d5e74ba3633e435ff64ba703e8d878d3b): mismo diseño en buildup con semilla 13005, 151 PASS. Ambos ejecutados antes de introducir 341; resultados de los presets anteriores no certificados de nuevo íntegramente tras esa adición. Primer intento de agrupar 60 secuencias en una llamada agotó tiempo antes de guardar; se separaron las ejecuciones.
+
+| Indicador (equipo inicial salvo pérdidas totales) | 0.562 progresión | 0.599 progresión | 0.562 salida | 0.599 salida |
+|---|---:|---:|---:|---:|
+| Muestras | 181 | 172 | 162 | 148 |
+| Parejas físicas a menos de 6 | 109 | 93 | 76 | 12 |
+| Compañeros físicos a menos de 10 del balón | 39 | 33 | 87 | 126 |
+| Muestras con salida de seguridad visible | 28 | 27 | 51 | 86 |
+| Muestras con salida progresiva visible | 10 | 11 | 12 | 14 |
+| Contactos de receptor previsto | 15 | 15 | 16 | 18 |
+| Contactos con cruce geométrico de grupo | 10 | 10 | 6 | 0 |
+| Pérdidas (ambos equipos) | 15 | 13 | 5 | 4 |
+
+340 idéntico a 0.599 en progression (0 planes, 15 noPair); en buildup cuatro planes (3-5-2, ambos sentidos), 54 lecturas de conservación del plan, cero llegadas simultáneas; 77 noPair. Resultados de pases iguales a 0.599. No hay evidencia de eficacia del mecanismo; diagnosticar duración del poseedor, disponibilidad de los medios, viabilidad y salida del plan antes de ampliar radios o forzar espera. En salida aumenta proximidad física aunque disminuyen solapamientos: no confundir separación de destinos con posición real.
+
+tests/lab_progress_610.cjs (9fe50250b915494b1cf44bb941c3b9e501e70f43): 20 secuencias adicionales de salida (10 por preset 0.599/0.610, mismos cinco sistemas, ambos sentidos, semilla 13005), 101 PASS. 0.610: 155 muestras frente a 148, 124 vs 126 compañeros próximos, 15 vs 12 parejas próximas, 84 vs 86 salidas de seguridad, 14 vs 14 salidas de progresión, 17 vs 18 contactos previstos, 2 vs 2 intercepciones, 4 vs 4 pérdidas totales. Una decisión específica en 4-4-2 rojo: un contacto con cruce de dos agrupaciones geométricas, frente a cero en referencia; no acredita superioridad general. 27 vs 28 pases totales. No acumular 340 con 341.
+
+Regresiones finales en progress610: 259 PASS de rechaces/blocajes y disputa, 71 PASS de inercia/cobertura (cinco muestras con cobertura diagonal válida junto al límite), 248 PASS portero (20 saques, 7/10 largos con segunda trayectoria). Total comprobaciones confirmadas en este bloque 981 (151+151+101+259+71+248), incluyen muestras repetidas; 80 secuencias comparativas, no todos los parámetros factoriales (semilla y situación se emparejan). Sin prueba Safari/Pages ni partido completo ni datos externos. Conserva acceso directo 0.599; botón verde ahora 0.610. Motor principal 0.562 no promovido. Recomendación de uso experimental: 0.599 como referencia posicional y 0.610 como opción de contraste.
+
+### Próximo bloque 0.611–0.620
+
+Diagnosticar por qué las parejas 340 no llegan antes del cambio de poseedor; asignar solo el apoyo complementario que falte si ya existe uno útil, sin mover al otro. Medir duración de planes, llegada individual, cambio de poseedor, primer pase, control y conservación a 2/4 s, además de progreso real longitudinal. Ampliar 341 a escenarios factoriales con presión y centros; proteger seguridad y no promover por una recepción aislada. Revisar proximidad física en inicio, ocupación de carriles y estabilidad de amplitud del lado débil, atracción/cambio de orientación y profundidad en los cinco sistemas. Mantener MP1–MP11 y etapas posteriores, no acumular ensayos sin contraste.
 
 ## Entrega prioritaria 0.591–0.599 · juego posicional, despeje y contrapresión
 
@@ -44,7 +75,7 @@ tests/lab_coach_hotfix_599.cjs (040109b86f51e93605fb3968f393d7b10a27f39e), 71 PA
 
 **Decisión:** conservar principal 0.562 y ofrecer ensayo 0.599 explícito con botón directo. Los cambios responden a observaciones, pero falta comprobar cinco sistemas, semillas adicionales, mayor duración y recuperación real bajo contrapresión. No incorporar automáticamente 336/337 o 332/335. El cierre de 0.500–0.599 es hito de auditoría, no certificación de todas las funciones.
 
-### Próximo bloque 0.600–0.610 · inteligencia colectiva y estructura posicional
+### Plan histórico del bloque 0.600–0.610
 
 Consolidar ocupación de carriles y alturas como red colectiva, complementando espacio de intervención, ayuda mutua y cooperación. Mantener jugadores útiles sin balón, diferenciar apoyo de seguridad y de progresión, asegurar lado débil abierto y profundidad, coordinar atracción y cambio de orientación. Evaluar progresión por líneas realmente superadas, calidad y estabilidad de receptores, distancias reales entre jugadores, conservación y recuperación tras pérdida/rechace; cinco sistemas y semillas independientes. Revisar interacción 338 con finalización y 339 con bloque defensivo, portero y rebotes antes de integrar. Conservar modos históricos, física y órdenes explícitas. MP1–MP11 y etapas siguientes vigentes.
 

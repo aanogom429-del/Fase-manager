@@ -1,6 +1,6 @@
-# Hoja de ruta vigente · auditoría 0.590 / motor principal 0.562 / ensayo de trayectorias 0.588
+# Hoja de ruta vigente · auditoría 0.599 / motor principal 0.562 / ensayo posicional 0.599
 
-Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `d36a1574d2caec174b7cb30449806bbbe67c3474`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `687d97e01259ae9ac74fecf9d84e39b19a0690c7`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
 ## Inventario real de entradas (no versiones intercambiables)
 
@@ -9,9 +9,44 @@ Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: 
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.590 | Principal 0.562 (333/334); interior562 añade 332; reception568 añade 332/335; handoff578 añade 336; paths588 añade 336/337 sin 332/335. Referencias y ensayos previos preservados. |
+| `lab/experimental.html` | 0.599 | Principal 0.562; ensayo 0.599 (preset interno coach596) añade 338/339, no 336/337 ni 332/335. Ensayos históricos preservados. Acceso directo motor=599 y botón verde. |
 
 El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.520 añade 327 a los modos de 0.510; reference510 conserva el conjunto anterior. 326 solo en tactical510; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,327,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega prioritaria 0.591–0.599 · juego posicional, despeje y contrapresión
+
+Observaciones del entrenador: evitar acumulación de apoyos alrededor del balón y arrastre de marcas, conservar amplitud del lado alejado y profundidad del delantero, permanecer en posiciones útiles sin movimientos erráticos, despejar tras rechace peligroso en área propia y presionar inmediatamente para recuperar en área rival.
+
+- 0.591–0.594: modo 338 reduce elegibilidad del delantero y jugador de amplitud alejado para apoyo corto. Distingue seguridad, continuidad, profundidad, amplitud y zona. Los apoyos procuran 11–26 unidades respecto al poseedor, alturas distintas y línea de pase de menor riesgo, con separación objetivo de 7 entre destinos móviles; los no apoyos buscan mayor distancia. El delantero conserva altura legal hacia delante salvo función de finalización. No es una obligación de superar línea con cada pase; seguridad sigue siendo necesaria. Límite de fuera de juego, coberturas ofensivas, equilibrio, receptores, órdenes, carreras de finalización y organización del portero tienen prioridad.
+- 0.595–0.596: modo 339 detecta recuperación de rival en área propia sin blocaje seguro del portero. Durante ventana de 3 s, prioriza despeje aéreo hacia delante y selecciona dirección con menor riesgo percibido; conserva preparación del golpeo y control reglamentario. El rival activa presión inmediata, independientemente de actitud ordinaria, con un presionante, cobertura y aumento del factor de intento de entrada (1.8); no altera velocidad máxima ni probabilidad de éxito de la entrada. No es una orden de despejar toda posesión en área ni una simulación validada de intensidad fisiológica.
+- 0.597–0.599: reservar destinos de funciones fijas antes de asignar posiciones móviles; conservar ancla útil hasta 4 s si no cambia contexto, riesgo, separación, rol o legalidad; mantener anclas durante pases rasos cortos con destinatario (<=28 unidades) si compatibles, liberar receptor. Si balón suelto en área atacada, elegir un contendiente por equipo mediante llegada estimada y alejar segundos destinos de disputa; el contacto físico sigue resolviéndose por reglas existentes. Código 50347f535db68c8df6c045ad3f49721d3bc86e63, c2a20ca0bfea6c80455b99bb96f6eaa9bb8ae36a y fe1d4754720a36ddadb35f244af9af4bcd9c2475. El selector histórico conserva la clave coach596; el motor se identifica en pantalla como 0.599. URL motor=596 compatible.
+
+### Validación sobre HTML final
+
+tests/lab_coach_596.cjs (1ffe44e6b104199a65a8c9ce461bbfa834089d65), 37 PASS: 16 secuencias de 6 s (dos presets, ambos equipos, progression/buildup/flank/circulation, semilla 13001), más cuatro recuperaciones de prueba inyectadas por capture, ambos sentidos/presets. Muestras durante continuidad del mismo poseedor, a 120 Hz, no jugadas independientes. Las mediciones de proximidad y solapamiento son de **destinos**; el desplazamiento físico es normal.
+
+| Indicador | Principal 0.562 | Ensayo 0.599 |
+|---|---:|---:|
+| Muestras | 3244 | 2808 |
+| Destinos de compañeros a menos de 10 del poseedor | 1437 | 143 |
+| Parejas de destinos a menos de 6 | 531 | 21 |
+| Saltos de destino >3 entre muestras | 179 | 54 |
+| Amplitud transversal media | 50.72 | 50.58 |
+| Profundidad media máxima de delantero respecto al balón | 11.27 | 14.11 |
+| Pases totales (ambos equipos) | 23 | 19 |
+| Pérdidas totales (ambos equipos) | 5 | 5 |
+
+Conservación de amplitud aproximadamente igual, mejora de profundidad y menos concentración y cambios bruscos en esta muestra. No acredita progresión superior ni número de líneas superadas. Duración de posesiones diferente, no inferir causalidad de conteos brutos. Quedan 21 coincidencias de destino; no afirmar que desaparece el solapamiento. No es todavía un modelo colectivo completo.
+
+En recuperación inyectada en área, principal hizo 2/2 pases cortos; ensayo 2/2 despejes aéreos, a 0.292/0.242 s de iniciar caso, con presión específica en 34/28 muestras. tests/lab_coach_rebounds_599.cjs (683280566c9095edf550e63f8859bc3f3bb3b8f3), 259 PASS: dos remates realmente interceptados y despejados (ambos sentidos), dos blocajes seguros sin activación de despeje, dos balones sueltos inicializados en área con un contendiente de cada equipo durante 60 muestras por caso. Oposición aislada en prueba de remate mediante elegibilidad/cooldown; valida transición y decisión, no tasa de recuperación por presión. No se acredita gol tras recuperar.
+
+tests/lab_coach_hotfix_599.cjs (040109b86f51e93605fb3968f393d7b10a27f39e), 71 PASS: rodadura tras caída 10.453 unidades, salida de fondo correcta, cero duplicidades de destino en casos defensivos y cero déficit de cobertura no justificado. Cinco muestras con profundidad limitada por margen de campo y separación diagonal válida; se distingue en auditoría, no se cambian posiciones para satisfacer métrica. keeper_520 con coach596, 248 PASS, 20 saques, 7/10 largos con segunda trayectoria. Total 615 comprobaciones finales (37+259+71+248), muchas son muestras temporales, no escenarios independientes. No se ha comprobado Safari, Pages, partidos completos ni datos empíricos; ensayos con DOM mínimo.
+
+**Decisión:** conservar principal 0.562 y ofrecer ensayo 0.599 explícito con botón directo. Los cambios responden a observaciones, pero falta comprobar cinco sistemas, semillas adicionales, mayor duración y recuperación real bajo contrapresión. No incorporar automáticamente 336/337 o 332/335. El cierre de 0.500–0.599 es hito de auditoría, no certificación de todas las funciones.
+
+### Próximo bloque 0.600–0.610 · inteligencia colectiva y estructura posicional
+
+Consolidar ocupación de carriles y alturas como red colectiva, complementando espacio de intervención, ayuda mutua y cooperación. Mantener jugadores útiles sin balón, diferenciar apoyo de seguridad y de progresión, asegurar lado débil abierto y profundidad, coordinar atracción y cambio de orientación. Evaluar progresión por líneas realmente superadas, calidad y estabilidad de receptores, distancias reales entre jugadores, conservación y recuperación tras pérdida/rechace; cinco sistemas y semillas independientes. Revisar interacción 338 con finalización y 339 con bloque defensivo, portero y rebotes antes de integrar. Conservar modos históricos, física y órdenes explícitas. MP1–MP11 y etapas siguientes vigentes.
 
 ## Entrega 0.581–0.590 · trayectorias de relevo y cobertura realista
 
@@ -46,7 +81,7 @@ tests/lab_paths_orders_590.cjs (9a41dba5a8e45ecae2774e17b6b5183044ad24dd): 76 PA
 
 **Decisión:** interfaz 0.590, principal 0.562 sin 336/337 ni 332/335. Mantener paths588 aislado porque disminuye oscilación y proximidad respecto de 578, pero en sistemas alternativos no demuestra mejora global frente al principal. No sumar módulos experimentales a ciegas; conservar referencia del comportamiento original.
 
-### Próximo bloque 0.591–0.599 · cierre de etapa individual
+### Plan histórico del bloque 0.591–0.599 (reordenado por observaciones)
 
 - Auditar interacciones 336/337/334 en zonas de presión, especialmente cuándo el defensor zonal atraviesa el corredor y si el presionante asignado tiene acceso real de entrada; registrar recuperaciones atribuibles, entradas, pérdidas y duración hasta reorganización.
 - Ampliar contraste con semillas no utilizadas para ajuste, cinco sistemas y altura/actitud separadas, escenarios con pase interior, centros y pérdida/cambio de poseedor. Establecer puerta explícita de promoción con cobertura factible y no degradación de proximidad o recuperación.

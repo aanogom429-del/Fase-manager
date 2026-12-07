@@ -1,6 +1,6 @@
-# Hoja de ruta vigente · auditoría 0.570 / motor principal 0.562 / ensayo 0.568
+# Hoja de ruta vigente · auditoría 0.580 / motor principal 0.562 / ensayos 0.568 y 0.578
 
-Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `3e36364df7fc55fd0d533ec16afde03e6af2015e`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `d7be47f2ba9ed35df9fe4fb35de34686167f14f5`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
 ## Inventario real de entradas (no versiones intercambiables)
 
@@ -9,9 +9,41 @@ Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: 
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.570 | Principal 0.562 (333/334); interior562 añade 332; reception568 añade 332/335. Referencias y ensayos previos preservados. |
+| `lab/experimental.html` | 0.580 | Principal 0.562 (333/334); interior562 añade 332; reception568 añade 332/335; handoff578 añade 336 sin 332/335. Referencias y ensayos previos preservados. |
 
 El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.520 añade 327 a los modos de 0.510; reference510 conserva el conjunto anterior. 326 solo en tactical510; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,327,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.571–0.580 · estabilidad de relevos defensivos
+
+0.571–0.573: la comparación anterior detectó alternancia de roles a frecuencia del simulador. defensiveOrder podía seleccionar al más rápido según llegada y sustituirlo por un compañero situado entre poseedor y portería cuando el incumbente era superado; al siguiente paso, el anterior podía volver por criterio de llegada. Esta explicación se contrasta con bloqueo explícito de retornos al lado superado, no con manipulación de posiciones. No añadir el ensayo a reception568 ni mezclar variables: handoff578 = principal 0.562 + modo 336.
+
+0.574–0.578: propuesta zonal prioriza al defensor habilitado por detrás del poseedor (distancia <=12, lateral <=8 y percepción); si incumbente queda superado >2 unidades y hay sustituto válido, relevo urgente sin espera. Evita elegir a un perseguidor superado si existe acceso local desde lado portería. Para mismo poseedor y defensor aún local, margen de mejora .45 s de llegada y ventana de estabilidad .4 s salvo relevo urgente. No congela defensor expulsado, comprometido por orden o fuera de acceso local. Reinicia estado en cambio de contexto y conserva presión/cobertura 334. Sin cambio de locomoción, física de balón o asignación de recuperador de balón libre. Observador registra lecturas, cambios, urgencias, retenciones y retornos evitados. newCarriers cuenta nuevas asignaciones de contexto, no necesariamente poseedores únicos.
+
+### Contraste 0.579 y decisión 0.580
+
+tests/lab_handoff_578.cjs (103fe1398408da83326b80e985b8fa6779b0e24b): 48 secuencias de 6 s, dos presets, dos equipos, cuatro escenas (finish, flank, trap, progression), tres combinaciones bajo/replegar, medio/auto, alto/recuperar, una semilla 13002. 145 comprobaciones PASS de ejecución, finitud y muestras. Sin órdenes manuales en estos casos. Muestras a 120 Hz durante continuidad del mismo poseedor, no episodios independientes:
+
+| Indicador | Principal 0.562 | handoff578 |
+|---|---:|---:|
+| Muestras evaluadas | 5220 | 5417 |
+| Cambios de presionante | 1192 | 23 |
+| Cambios a menos de .4 s del anterior | 1164 | 3 |
+| Cambios en escena flank | 183 | 0 |
+| Duplicidades de destinos de presión | 0 | 0 |
+| Muestras sin profundidad de cobertura mínima 3.49 | 864 | 1035 |
+| Muestras con dos defensores a menos de 3 del poseedor | 362 | 598 |
+| Pases totales (ambos equipos) | 65 | 59 |
+| Pérdidas totales (ambos equipos) | 27 | 25 |
+
+El ensayo registra seis relevos urgentes (2 trap y 4 progression); no bloquea todos los cambios. En flank bajo (casos originales), los 61 cambios desaparecen con las mismas 95 muestras. Persisten defectos: finish concentra la falta de profundidad de cobertura en ambos motores; progression concentra aumento de proximidad física simultánea (116 a 355 muestras). No afirmar que ambas situaciones son por inercia exclusivamente ni que toda proximidad sea presión doble. Distintos tiempos de posesión; recuentos dependientes del contexto. Mantener 336 aislado hasta corregir salida física del presionante sustituido, geometría de coberturas cerca de portería y validar entradas/recuperaciones. Principal 0.562 inalterado en comportamiento; no promover ni 335 ni 336. Código 2c7f991a79a33431e411103929a821d8fd544629.
+
+Regresiones sobre HTML final: 71 PASS hotfix_562 principal; 71 PASS sustituyendo consolidated por handoff578; 248 PASS keeper_520 con handoff578 (20 saques, 7/10 largos con segunda trayectoria). 535 comprobaciones en este bloque (145+71+71+248), 856 en bloque 0.563–0.570; sumas incluyen repeticiones de suites, no casos independientes. No se repitió íntegramente la suite reception568 tras agregar 336; no se ha verificado Pages, Safari, partidos completos ni datos empíricos.
+
+### Próximo bloque 0.581–0.590
+
+1. Diagnosticar muestras finish con falta de profundidad (límites de campo y destino del presionante), distinguiendo protección de portería de cobertura diagonal. Resolver sin desplazar a jugadores fuera de campo ni obligar a abandonar un remate inminente.
+2. Reproducir progression con dos defensores a menos de 3 unidades: identificar velocidad/ángulo, momento del relevo, destino almacenado y trayectorias posteriores. Separar retirada del anterior presionante, cobertura del nuevo y cierre zonal mediante locomoción normal. Medir duración de proximidad, no solo número de muestras.
+3. Probar relevos urgentes, contención, órdenes explícitas, centros y pases interiores; semillas independientes y sistemas distintos. Contrastar 0.562, 0.578 y candidato de coordinación física. Mantener inercia del balón y entrada única; preservar los ensayos de recepción y completar deuda de escalonamiento. No promover sin evidencia. MP1–MP11 y etapas 0.600–0.699, 0.700–0.799, 0.800–1.0 permanecen vigentes.
 
 ## Entrega 0.563–0.570 · recepción interior y continuidad
 
@@ -32,7 +64,7 @@ Una censura a 4 s en interior558 (6 pérdidas); resto desenlaces completos. El p
 
 Regresión específica: hotfix_562 71 PASS en principal y 71 con sustitución de preset por reception568; keeper_520 248 PASS en reception568 (20 saques, 7/10 largos con segunda trayectoria). Nueva suite tests/lab_contact_cover_570.cjs (3cd6217ef48721381550628e5a0715675dc294fe) 49 PASS: ocho contactos reales aislados (4 en vuelo descendente, 4 en rodadura, ambos sentidos/presets, un defensor elegible casi estacionario), limpia vuelo/rodadura y registra cambio de posesión; ocho secuencias cerca del área finish/flank. Por preset 119 muestras de mismo poseedor, cero duplicidades de destino, cero coberturas sin profundidad mínima, pero 61 cambios de presionante durante posesiones continuadas en flank (34 en 51 muestras azul; 27 en 44 rojo). Son cambios de asignación, no relevos físicamente completados; prioridad urgente investigar oscilación. Total de comprobaciones ejecutadas y confirmadas en este bloque 856 (417+71+71+248+49), no escenarios independientes. Primer intento de agrupar regresiones agotó tiempo; suites citadas repetidas en llamadas separadas. DOM mínimo, no Safari, partidos completos ni datos empíricos.
 
-### Próximo bloque 0.571–0.580
+### Plan histórico del bloque 0.571–0.580 (resultados arriba)
 
 Eliminar oscilación del presionante al entregar la responsabilidad: diagnosticar candidato/ubicación de incumbente y zona de relevo; aplicar estabilidad acotada sin congelar una presión superada. Comparar ambos sentidos, bloque bajo/medio/alto, presión/contención y salida cerca del área, medir relevos y destinos, entradas y recuperación. Conservar órdenes manuales, disputa de balón libre y corrección de inercia; no acumular 335 automáticamente. Revisar la continuidad posterior del medio y el escalonamiento cuando haya evidencia adicional. Mantener marco MP1–MP11 y las etapas posteriores.
 

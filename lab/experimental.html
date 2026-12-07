@@ -5645,7 +5645,7 @@ function pos260Layout(){
  const secondary=make('section','fm-secondary');secondary.id='fm-secondary';
  const group=(label,...nodes)=>{const e=make('details','fm-group'),sum=make('summary');sum.textContent=label;e.append(sum,...nodes.filter(Boolean));secondary.append(e);return e;};
  // Move existing nodes, never recreate controls or lose listeners.
- quick.innerHTML='<button id="fm-position" type="button">Simulación libre</button><button id="fm-scene" type="button">Probar situación</button><button id="fm-phase" type="button" aria-pressed="false">Espacios</button><small id="fm-active" role="status">Iniciando…</small>';
+ quick.innerHTML='<button id="fm-position" type="button">Simulación libre · 0.562</button><button id="fm-latest" type="button">Probar nuevo motor 0.588</button><button id="fm-scene" type="button">Probar situación</button><button id="fm-phase" type="button" aria-pressed="false">Espacios</button><small id="fm-active" role="status">Iniciando…</small>';
  const systems=make('div','fm-team-settings');
  // Collect all connected labels first, then move them as a unit. Retain the
  // original selects and onchange handlers; do not clone controls or reset tactics.
@@ -5690,8 +5690,9 @@ function pos260Layout(){
  phaseVisible=false;$('phase-toggle').setAttribute('aria-pressed','false');$('phase-toggle').textContent='Mostrar espacios';$('phase-details').hidden=true;
  $('fm-phase').onclick=()=>{$('phase-toggle').click();$('fm-phase').setAttribute('aria-pressed',String(phaseVisible));};
  const readSeed=()=>{const n=Number($('jx-seed').value);return Number.isInteger(n)&&n>=0&&n<=4294967295?n:13001;};
- const startMain=(scene=null)=>{const seed=readSeed();$('ft-lab-preset').value='consolidated';$('ft-lab-start-type').value=scene?'scenario':'free';if(scene)jlStartScenario(scene,Number($('jl-side').value),ftLabPresets.consolidated,seed);else{ftStartHybrid(false,false,false,false,false,0,false,ftLabPresets.consolidated);jxSetSeed(seed);}render();ftRender();};
+ const startMain=(scene=null,preset='consolidated')=>{const seed=readSeed(),modes=ftLabPresets[preset];$('ft-lab-preset').value=preset;$('ft-lab-start-type').value=scene?'scenario':'free';if(scene)jlStartScenario(scene,Number($('jl-side').value),modes,seed);else{ftStartHybrid(false,false,false,false,false,0,false,modes);jxSetSeed(seed);}render();ftRender();};
  $('fm-position').onclick=()=>startMain();
+ $('fm-latest').onclick=()=>startMain(null,'paths588');
  $('fm-scene').onclick=()=>startMain($('jl-case').value);
  const originalRestart=$('restart').onclick;
  $('restart').onclick=()=>{if(fmSharedEngine()&&guided){const seed=jxSeed,modes=[...jmModes];ftStartHybrid(false,false,false,false,false,0,false,modes);jxSetSeed(seed);enterDecisionMode();return;}if(ftHybrid&&!guided){const modes=[...jmModes],seed=jxSeed,scene=jlScenario,side=Number($('jl-side').value);if(Object.hasOwn(jlScenarios,scene))jlStartScenario(scene,side,modes,seed);else{ftStartHybrid(false,false,false,false,false,0,false,modes);jxSetSeed(seed);}render();ftRender();}else originalRestart();};
@@ -5704,6 +5705,7 @@ function pos260Layout(){
  .fm-team-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0}.fm-team-row{display:flex;align-items:end;gap:6px;min-width:0;padding:5px 7px;border:1px solid #486171;border-radius:6px;flex-wrap:wrap}.fm-team-name{font-size:12px;align-self:center}.fm-team-blue .fm-team-name{color:#8ac7ff}.fm-team-red .fm-team-name{color:#ffaaaa}.fm-team-row label{display:flex;flex-direction:column;gap:2px;font-size:11px;flex:1;min-width:70px}.fm-team-row select{font-size:12px;padding:4px;min-height:32px;width:100%}.fm-team-row label:last-child{min-width:91px}@media(max-width:750px){.fm-team-settings{grid-template-columns:1fr}.fm-team-row{padding:3px 5px;flex-wrap:wrap}.fm-team-row label{min-width:0}.fm-team-row label:last-child{min-width:0}} 
  .fm-systems,.fm-quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0}
  .fm-systems label,.fm-quick small{font-size:12px}.fm-systems select,.fm-quick button{font-size:13px;padding:7px;min-height:36px}
+ #fm-latest{background:#17624a;border-color:#76d1a7;font-weight:700}
  .fm-current #status{font-size:13px;margin:5px 0;min-height:1.4em}.fm-current #control-status{font-size:12px}
  .fm-actions #decision-panel{margin:0;padding:10px;max-height:calc(100dvh - 90px);overflow:auto}
  .fm-actions #decision-panel p{font-size:13px;margin:5px 0}.fm-actions #observation{font-size:12px}
@@ -5719,7 +5721,7 @@ function pos260Layout(){
 // Start the frame loop even if a future optional layout enhancement fails.
 try{pos260Layout();}catch(err){console.error('FASE MANAGER · interfaz',err);}
 startSituation();
-try{if($('fm-scene')?.onclick)$('fm-scene').click();else{ftStartHybrid(false,false,false,false,false,0,false,ftLabPresets.consolidated);jxSetSeed(13001);}}catch(err){console.error('FASE MANAGER · inicio experimental',err);enterFreeMode();}
+try{const direct=typeof location!=='undefined'&&typeof URLSearchParams!=='undefined'&&new URLSearchParams(location.search).get('motor')==='588';if(direct){if($('fm-latest')?.onclick)$('fm-latest').click();else{ftStartHybrid(false,false,false,false,false,0,false,ftLabPresets.paths588);jxSetSeed(13001);}}else if($('fm-scene')?.onclick)$('fm-scene').click();else{ftStartHybrid(false,false,false,false,false,0,false,ftLabPresets.consolidated);jxSetSeed(13001);}}catch(err){console.error('FASE MANAGER · inicio experimental',err);enterFreeMode();}
 requestAnimationFrame(frame);
 })();
 </script></body></html>

@@ -1,6 +1,6 @@
-# Hoja de ruta vigente · corrección prioritaria 0.562 / motor principal 0.562
+# Hoja de ruta vigente · auditoría 0.570 / motor principal 0.562 / ensayo 0.568
 
-Auditoría del 6 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `f1830d769b42015121e24796183a2a7740cefb1f`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
+Auditoría del 7 de diciembre de 2026. Laboratorio inspeccionado y actualizado: blob `3e36364df7fc55fd0d533ec16afde03e6af2015e`. Esta cabecera gobierna las nuevas entregas del laboratorio; la matriz MP1–MP11 y las etapas A–C inferiores siguen siendo el alcance funcional, sin declarar sus bloques cerrados.
 
 ## Inventario real de entradas (no versiones intercambiables)
 
@@ -9,9 +9,32 @@ Auditoría del 6 de diciembre de 2026. Laboratorio inspeccionado y actualizado: 
 | `index.html` | 0.148 | Pública histórica; no alterar hasta superar la puerta de promoción |
 | `lab/index.html` | 0.261 | Referencia independiente de juego de posición |
 | `tracking/index.html` | 0.191 | Integración histórica de tracking |
-| `lab/experimental.html` | 0.562 | Principal 0.538 + modos 333/334 (inercia aérea y presión/cobertura). reference538, carry548 e interior558 preservados. No promoción pública |
+| `lab/experimental.html` | 0.570 | Principal 0.562 (333/334); interior562 añade 332; reception568 añade 332/335. Referencias y ensayos previos preservados. |
 
 El laboratorio contiene un motor monolítico con presets. El conjunto consolidado 0.520 añade 327 a los modos de 0.510; reference510 conserva el conjunto anterior. 326 solo en tactical510; 321 solo en support460, 323 solo en pair470, 324 solo en repair480 y 325 solo en assign490 (ensayos voluntarios): [260,261,262,263,264,273,274,275,276,277,278,282,283,284,291,292,293,294,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,322,327,174,224]. Los conjuntos 0.401, 0.404, 0.420, 0.430, 0.440 y 0.450 se conservan en reference401, reference404, reference420, reference430, reference440 y reference450. La referencia coach294 incluye también 285 y 286; la consolidada no. No afirmar equivalencia total ni que todas las mejoras antiguas estén activas. 305, 307 y 174/224 proceden de 0.404; 308, 310 y los refinamientos 312–315 se incorporan a la candidata experimental 0.410. El observador Fase Tracking 1.92 no acredita validación externa. Conservar selectores independientes de altura del bloque y actitud defensiva de cada equipo, órdenes sin balón, física continua y los presets históricos.
+
+## Entrega 0.563–0.570 · recepción interior y continuidad
+
+- 0.563: reproducidas las cuatro recepciones de 0.558: tres pérdidas precedidas de conducción, escaneo tardío y pase interceptado. El receptor inicialmente dispone de espacio, pero las líneas seguras se cierran durante la conducción; el perfil abierto no garantiza continuidad. Repetir con 333/334 activos es imprescindible: las mismas cuatro combinaciones originales dan 3/4 conservaciones a 2 s frente a 1/4 original, sin alterar recepción.
+- 0.564–0.568: interior562 = base 0.562 + 332; reception568 = interior562 + 335. Sin 331. 335 limitado al medio que recibe un pase interior etiquetado 332: perfil anticipado compatible con procedencia del pase y opción observada; prioridad a progresión por línea superada con pase seguro, descarga si espacio disminuye; exploración breve hacia último recuerdo válido sin autorizar pase ciego; si corredor viable y presión converge, reevaluar conducción cada .25 s en vez de .65 s. No cambia velocidad, tiempo de control ni física. Observador común de recepción etiquetada registra control efectivo, primera acción, espacio y proyección, avance, desenlace y contacto con tercer compañero distinto de emisor y receptor (no prueba tercer hombre intencional). El perfil y escaneo específicos no se activaron en la muestra; no acreditar mejora de esas capacidades. El ajuste de apoyos del modo 332 sigue sin llegadas observadas.
+- 0.569–0.570: factorial independiente de dos semillas, dos bloques/actitudes y dos equipos; 64 secuencias de 8 s, cuatro presets, escenario interior abierto y contracaso tapado, 417 comprobaciones PASS. En escena abierta (8 por preset), contabilidad:
+
+| Indicador | 0.562 principal | interior558 | interior562 | reception568 |
+|---|---:|---:|---:|---:|
+| Pases totales (ambos equipos) | 33 | 40 | 38 | 34 |
+| Pérdidas totales | 2 | 12 | 8 | 8 |
+| Recepciones etiquetadas 332 | N/A | 8 | 8 | 8 |
+| Posesión continua a 2 s | N/A | 2 | 6 | 7 |
+| Posesión continua a 4 s | N/A | 1 | 4 | 6 |
+| Contacto posterior con tercer compañero (ventana 2 s) | N/A | 0 | 2 | 3 |
+
+Una censura a 4 s en interior558 (6 pérdidas); resto desenlaces completos. El principal usa otras decisiones, carece de etiqueta 332; no atribuirle cero recepciones reales. 335 realizó 13 reevaluaciones cortas y una elección específica de pase; primera acción 7 conducciones y 1 pase. En contracaso no forzó ningún pase específico 332, pases/pérdidas iguales al principal (30/4). En conjunto, pérdidas 12 en interior562 y reception568 frente a 6 en principal; aunque mejora continuidad de la recepción etiquetada, no demuestra superioridad general. Mantener ensayo aislado. Código 537b044f48e35466ca96b0701e980bf0b7ed7d1e y 4f03cd234bd8948dd3167a3ec0c1499264e8061c; suite tests/lab_reception_568.cjs 612bb1e60bb96111dd1910ef6cc6027cd9b29f17.
+
+Regresión específica: hotfix_562 71 PASS en principal y 71 con sustitución de preset por reception568; keeper_520 248 PASS en reception568 (20 saques, 7/10 largos con segunda trayectoria). Nueva suite tests/lab_contact_cover_570.cjs (3cd6217ef48721381550628e5a0715675dc294fe) 49 PASS: ocho contactos reales aislados (4 en vuelo descendente, 4 en rodadura, ambos sentidos/presets, un defensor elegible casi estacionario), limpia vuelo/rodadura y registra cambio de posesión; ocho secuencias cerca del área finish/flank. Por preset 119 muestras de mismo poseedor, cero duplicidades de destino, cero coberturas sin profundidad mínima, pero 61 cambios de presionante durante posesiones continuadas en flank (34 en 51 muestras azul; 27 en 44 rojo). Son cambios de asignación, no relevos físicamente completados; prioridad urgente investigar oscilación. Total de comprobaciones ejecutadas y confirmadas en este bloque 856 (417+71+71+248+49), no escenarios independientes. Primer intento de agrupar regresiones agotó tiempo; suites citadas repetidas en llamadas separadas. DOM mínimo, no Safari, partidos completos ni datos empíricos.
+
+### Próximo bloque 0.571–0.580
+
+Eliminar oscilación del presionante al entregar la responsabilidad: diagnosticar candidato/ubicación de incumbente y zona de relevo; aplicar estabilidad acotada sin congelar una presión superada. Comparar ambos sentidos, bloque bajo/medio/alto, presión/contención y salida cerca del área, medir relevos y destinos, entradas y recuperación. Conservar órdenes manuales, disputa de balón libre y corrección de inercia; no acumular 335 automáticamente. Revisar la continuidad posterior del medio y el escalonamiento cuando haya evidencia adicional. Mantener marco MP1–MP11 y las etapas posteriores.
 
 ## Corrección prioritaria 0.561–0.562 · observaciones directas del entrenador
 
@@ -30,7 +53,7 @@ tests/lab_hotfix_562.cjs (797534e9a267b1c11ea4c98da314ea132155c170), 71 comproba
 
 Código d748488a9d646ec64d4a527a79e181b1a4730d65 y 8dde9497289ccc2446110a954ce2188bed951faf. Se incorpora al motor principal por resolver fallos directamente reproducidos sin activar 331/332. Mantener comparación con 0.538 para regresiones. No implica consolidación final de inteligencia colectiva.
 
-### Próximo bloque 0.563–0.570 (reordenado)
+### Plan histórico del bloque 0.563–0.570 (resultados arriba)
 
 Retomar diagnóstico de las tres pérdidas posteriores a recepción interior de 0.558, conservando como base las dos correcciones 333/334 en una nueva rama experimental de comparación. Antes de promover otro ensayo, comprobar contacto/rodadura de envíos aéreos interceptados y continuidad de segunda jugada, relevos de presión y cobertura en movimiento real, zonas próximas al área y ambos lados. Después perfil, exploración, control y descarga segura del medio; no forzar éxito ni mover todos los apoyos. Mantener las etapas MP1–MP11 y las versiones históricas.
 

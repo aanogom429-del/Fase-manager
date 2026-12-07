@@ -971,7 +971,7 @@ function fm570Contact(p,f){
 // Read a nearby continuation or safety option while retaining the ball in
 // the reception hemisphere. Use only a current observation, never hidden data.
 function fm570Profile(p,f,view){
- if(!fm570Enabled()||!f?.interior560||f.t!==p.t||p.role!=='midfielder'||f.loft||view.uncertainty>.6)return null;
+ if(!fm570Enabled()||!f?.interior560||f.target!==p||f.t!==p.t||p.role!=='midfielder'||f.loft||view.uncertainty>.6)return null;
  const origin={x:f.x,y:f.y};if(!perceives(p,origin)&&!perceives(p,{x:bx,y:by}))return null;
  const incoming=Math.atan2(origin.y-p.y,origin.x-p.x),future=projectedOpposition(p,view);
  const safe=knownTeammates(p).filter(m=>jlVisiblePass(p,m,view,5,24)&&perceivedLane(p,m,future).risk<=2.5&&perceivedSpace(m,future)>=5.5);
@@ -1015,7 +1015,7 @@ function fm570Decision(p,kind,view){
  fm570Rows[p.t][kind==='move'?'firstCarry':kind.includes('pass')?'firstPass':kind==='scan'?'firstScan':'otherFirst']++;
 }
 function fm530Tick(){
- fm538Tick();fm550Tick();fm570Tick();fm560Tick();
+ fm538Tick();fm550Tick();fm560Tick();
  if(fm530Build&&(elapsed>fm530Build.until||fm530Build.contacts>4||restart||matchStopped||guided||owner&&owner.t!==fm530Build.t||flight&&flight.t!==fm530Build.t)){fm530Rows[fm530Build.t][owner&&owner.t!==fm530Build.t?'lost':'expired']++;fm530Build=null;}
  const a=fm530Receipt;if(!a)return;
  if(owner!==a.p||elapsed>a.until||restart||guided){fm530Receipt=null;return;}
@@ -1978,6 +1978,7 @@ function fm510End(){
  const a=fm510Active;fm510Active=null;if(!a)return;
  const p=a.p,row=fm510Rows[a.team],k=p.kickPreparation,launched=flight?.from===p?flight:null;
  const action=k?'prepare_'+k.kind:launched?'launch_'+launched.kind:p.scanUntil>elapsed?'scan':owner===p&&Number.isFinite(p.driveX)&&Number.isFinite(p.driveY)&&d(p,{x:p.driveX,y:p.driveY})>.2?'move':owner===p?'hold':'other';
+ fm570Decision(p,action,perceivedOpposition(p));
  const branch=a.branch??'unlabelled';row.branches[branch]=(row.branches[branch]||0)+1;row.actions[action]=(row.actions[action]||0)+1;
  if(fm510Samples.length<2000)fm510Samples.push({...a,p:undefined,action,branch});else fm510Dropped++;
 }
@@ -2029,7 +2030,7 @@ function fm510ChooseAction(p){
  const continuation570=jlTrial(335,()=>fm570Action(p,mates,view));
  if(continuation570){const a=fm570Episode,row=fm570Rows[p.t];jlBranch('reception570_'+continuation570.kind);
   if(continuation570.m){a.passes++;row.passChoices++;kickTo(p,continuation570.m.x,continuation570.m.y,'pass',continuation570.m.actual);}
-  else if(continuation570.kind==='scan'){a.scans++;row.scanChoices++;p.driveX=p.x;p.driveY=p.y;p.scanAngle=continuation570.angle;p.scanUntil=continuation570.until;decision=.1;}
+  else if(continuation570.kind==='scan'){a.scans++;row.scanChoices++;p.driveX=p.x;p.driveY=p.y;p.scanAngle=continuation570.angle;p.scanUntil=continuation570.until;decision=Math.max(.08,continuation570.until-elapsed);}
   else{row.shortCarries++;p.driveX=continuation570.q.x;p.driveY=continuation570.q.y;decision=.25;}
   return;
  }
@@ -3333,7 +3334,7 @@ function pos292Advance(dt){
  if(hit){pos292Roll=null;adjudicateExit(hit);return;}
  if(r.speed<=.01)pos292Roll=null;
 }
-function update(dt){if(matchStopped){running=false;syncControls();return;}elapsed+=dt;fmAuditTick();fmEpisodeTick();fm450Tick();fm460Tick();fm490Tick();fm510Tick();fm530Tick();if(owner||flight||restart||!loose||!jmOn(292))pos292Roll=null;updateBlockPhase();for(const p of activePlayers()){observeTeammates(p);observeRivals(p);}fm560Observe();pruneOffBall();if(restart){advanceRestart(dt);return;}sampleLossTrace();decision-=dt;if(guided)trialTime+=dt;
+function update(dt){if(matchStopped){running=false;syncControls();return;}elapsed+=dt;fmAuditTick();fmEpisodeTick();fm450Tick();fm460Tick();fm490Tick();fm510Tick();fm530Tick();if(owner||flight||restart||!loose||!jmOn(292))pos292Roll=null;updateBlockPhase();for(const p of activePlayers()){observeTeammates(p);observeRivals(p);}fm560Observe();fm570Tick();pruneOffBall();if(restart){advanceRestart(dt);return;}sampleLossTrace();decision-=dt;if(guided)trialTime+=dt;
  assessAdvantage();if(restart)return;
  if(owner?.keeperReceipt==='blocaje'&&elapsed-owner.receivedAt>8){
   beginRestart('corner',1-owner.t,owner.t?100:0,owner.y,'Portero supera ocho segundos con el balón en las manos');return;

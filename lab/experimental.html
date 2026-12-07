@@ -3017,14 +3017,15 @@ function fm599Space(moves,t,ball,keeperTargets){
  const abs=v=>t?100-v:v,depth=q=>(q.x-ball.x)*dir,row=fm599Rows[t];
  const eligible=m=>m.p.t===t&&m.p!==owner&&!isKeeper(m.p)&&!defenseCommitted(m.p)&&!keeperTargets?.has(m.p);
  const finalRoles=u>=65?pos262Roles(t,ball,owner):new Map();
- const used=[];
- const candidates=moves.filter(eligible).sort((a,b)=>(a.p.role==='striker'?0:fm599Wide(a.p)?1:a.p.attackSupport?2:3)-(b.p.role==='striker'?0:fm599Wide(b.p)?1:b.p.attackSupport?2:3)||a.p.id-b.p.id);
+ const fixed=m=>finalRoles.has(m.p)||m.p.attackBalance||m.p.lineCoverFor!=null||pos260Back(m.p)&&!fm599Wide(m.p);
+ const used=moves.filter(m=>eligible(m)&&fixed(m)).map(m=>({x:m.tx,y:m.ty}));
+ const candidates=moves.filter(m=>eligible(m)&&!fixed(m)).sort((a,b)=>(a.p.role==='striker'?0:fm599Wide(a.p)?1:a.p.attackSupport?2:3)-(b.p.role==='striker'?0:fm599Wide(b.p)?1:b.p.attackSupport?2:3)||a.p.id-b.p.id);
  const separated=(p,q)=>!used.some(r=>d(q,r)<7)&&!moves.some(m=>m.p!==p&&m.p.t===t&&!eligible(m)&&!isKeeper(m.p)&&d(q,{x:m.tx,y:m.ty})<6);
  const apply=(m,q,kind)=>{if(d(q,{x:m.tx,y:m.ty})>.1){m.tx=q.x;m.ty=q.y;m.p.intentX=q.x;m.p.intentY=q.y;row[kind]++;traceApplied(m.p,q.x,q.y,'Posición útil 0.596 · '+kind);}};
  row.spaceChecks++;
  for(const m of candidates){
   const p=m.p,base={x:clamp(m.tx,4,96),y:clamp(m.ty,4,60)},sys=possessionSystems[p.formation||'4-3-3'],lane=t?64-sys.lanes[formationSlot(p)]:sys.lanes[formationSlot(p)],side=lane<32?-1:1;
-  if(finalRoles.has(p)||p.attackBalance||p.lineCoverFor!=null||pos260Back(p)&&!fm599Wide(p)){fm599Anchors.delete(p.id);used.push(base);continue;}
+  // fixed role destinations were reserved before allocating any movable player.
   const view=perceivedOpposition(p),weak=fm599Wide(p)&&Math.abs(lane-ball.y)>=22,forward=p.attackSupport===2;
   const role=p.role==='striker'?'depth':weak?'width':p.attackSupport>0&&!pos260Back(p)?(forward?'forward':'safe'):'zone';
   const minimum=role==='depth'?Math.min(14,Math.max(0,maxU-u)):role==='forward'||role==='safe'?11:14;
@@ -3036,7 +3037,7 @@ function fm599Space(moves,t,ball,keeperTargets){
   // Retain a useful destination across passes; reassess only when position
   // becomes illegal, disconnected, crowded, or its passing lane deteriorates.
   const risk=q=>perceivedLane(ball,q,view).risk;
-  if(old&&old.t===t&&old.role===role&&elapsed-old.at<2.8&&d(old.ball,ball)<13&&valid(old.q)&&
+  if(old&&old.t===t&&old.role===role&&elapsed-old.at<4&&d(old.ball,ball)<15&&valid(old.q)&&
      (role!=='forward'&&role!=='safe'||risk(old.q)<=Math.max(4,old.risk+1.5))){
    apply(m,old.q,'holds');used.push(old.q);continue;
   }
@@ -3058,6 +3059,15 @@ function fm599Space(moves,t,ball,keeperTargets){
   // Do not move an already useful support just for a marginal score gain.
   if(valid(base)&&(!alternatives.length||score(alternatives[0])-score(base)<1.5))q=base;
   else if(alternatives.length)q=alternatives[0];
+  if(!valid(q)&&!separated(p,q)){
+   const extra=[];
+   for(const du of [0,-5,5,-10,10,-16,16])for(const dy of [0,-7,7,-14,14,-21,21]){
+    const z={x:abs(clamp((t?100-base.x:base.x)+du,4,maxU)),y:clamp(base.y+dy,4,60)};
+    if(d(z,ball)<minimum||!separated(p,z)||role==='width'&&Math.abs(z.y-lane)>8||role==='depth'&&depth(z)<Math.min(10,maxU-u)-1)continue;
+    extra.push(z);
+   }
+   extra.sort((a,b)=>d(a,base)-d(b,base)||score(b)-score(a));if(extra.length){q=extra[0];apply(m,q,'spacingChanges');}
+  }
   if(valid(q)){fm599Anchors.set(p.id,{t,role,q:{...q},ball:{...ball},risk:risk(q),at:elapsed});apply(m,q,kind);}
   else fm599Anchors.delete(p.id);
   used.push(q);
@@ -3066,8 +3076,9 @@ function fm599Space(moves,t,ball,keeperTargets){
 // Defensive recovery in one's own penalty area, excluding a secure catch.
 function fm599Emergency(p){return jmOn(339)&&!guided&&p&&fm599Danger?.def===p.t&&elapsed<=fm599Danger.until&&inPenaltyArea(p.t,p.x,p.y)&&p.keeperReceipt!=='blocaje';}
 function fm599Capture(p,incoming,previousTeam){
+ if(previousTeam!==p.t)fm599Anchors.clear();
  if(!jmOn(339)||guided)return;
- if(previousTeam!==p.t){fm599Anchors.clear();
+ if(previousTeam!==p.t){
   if(fm599Danger&&p.t!==fm599Danger.def&&inPenaltyArea(fm599Danger.def,p.x,p.y))fm599Rows[p.t].pressRecoveries++;
   fm599Danger=null;
   if(inPenaltyArea(p.t,p.x,p.y)&&p.keeperReceipt!=='blocaje'){fm599Danger={def:p.t,until:elapsed+3,at:elapsed};fm599Rows[p.t].emergencyReceipts++;}
@@ -3084,6 +3095,26 @@ function fm599Clear(p){
  report('Rechace en área propia · despeje de seguridad');return true;
 }
 function fm599Pressing(t){return !!owner&&owner.t!==t&&fm599Emergency(owner);}
+function fm599LoosePress(moves,ball){
+ if(!jmOn(339)||guided||owner||flight||!loose||restart)return;
+ const t=lastTouchTeam,def=1-t;
+ if(!inPenaltyArea(def,ball.x,ball.y))return;
+ const candidate=side=>moves.filter(m=>m.p.t===side&&!isKeeper(m.p)&&!defenseCommitted(m.p)&&d(m.p,ball)<=18).sort((a,b)=>Math.max(a.p.cool,arrivalTime(a.p,ball))-Math.max(b.p.cool,arrivalTime(b.p,ball))||a.p.id-b.p.id)[0];
+ for(const side of [t,def]){
+  const m=candidate(side);if(!m)continue;
+  const q=pos292Roll?pos305RollingTarget(m.p,pos292Roll,ball)||ball:ball;
+  m.tx=q.x;m.ty=q.y;m.p.intentX=q.x;m.p.intentY=q.y;traceApplied(m.p,q.x,q.y,'Disputa inmediata de rechace 0.598');
+  fm599Rows[side].looseChallenges++;
+  for(const other of moves){
+   const p=other.p;if(p.t!==side||p===m.p||isKeeper(p)||defenseCommitted(p))continue;
+   if(d({x:other.tx,y:other.ty},ball)<5.5){
+    const sign=p.y<ball.y?-1:1,dir=direction(side);
+    other.tx=clamp(ball.x-dir*5,2,98);other.ty=clamp(ball.y+sign*7,4,60);
+    p.intentX=other.tx;p.intentY=other.ty;traceApplied(p,other.tx,other.ty,'Apoyo a segunda jugada sin duplicar disputa 0.598');
+   }
+  }
+ }
+}
 function fm599Press(moves,t,order,ball){
  if(!fm599Pressing(t))return;
  const press=order[0],lead=moves.find(m=>m.p===press);
@@ -3402,7 +3433,7 @@ function movement(dt){if(matchStopped)return;pruneOffBall();
  }
  if(attacking===null||!keeperTargets[attacking])separateAttackRuns(moves,attacking);
  if(ftHybrid&&ftCollectiveMode)ftCoordinate(moves,attacking);
- if(owner&&attacking!==null){fm599Space(moves,attacking,ballPos,keeperTargets[attacking]);fm599Press(moves,1-attacking,chasers[1-attacking],ballPos);fm562Enforce(moves,1-attacking,chasers[1-attacking],ballPos);if(jmModes.has(337)&&!fm599Pressing(1-attacking))fm590Coordinate(moves,1-attacking,chasers[1-attacking],ballPos);}else if(jmModes.has(337)){fm590Previous=[null,null];fm590Exit.clear();}
+ if(owner&&attacking!==null){fm599Space(moves,attacking,ballPos,keeperTargets[attacking]);fm599Press(moves,1-attacking,chasers[1-attacking],ballPos);fm562Enforce(moves,1-attacking,chasers[1-attacking],ballPos);if(jmModes.has(337)&&!fm599Pressing(1-attacking))fm590Coordinate(moves,1-attacking,chasers[1-attacking],ballPos);}else{fm599LoosePress(moves,ballPos);if(jmModes.has(337)){fm590Previous=[null,null];fm590Exit.clear();}}
  // El margen interior limita el destino, no la posición actual del ejecutor.
  // Desde una línea o esquina se regresa a velocidad normal, sin recolocación.
  for(const {p,tx,ty} of moves){advancePlayer(p,tx,ty,dt);if(destinationTraceEnabled){const r=destinationTrace.get(p.id);if(r){r.endX=p.x;r.endY=p.y;r.forwardStep=(p.x-r.x)*direction(p.t);}}}

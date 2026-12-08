@@ -1,3 +1,37 @@
+# Hoja de ruta vigente · auditoría 0.630 / motor principal 0.562
+
+8 de diciembre de 2026. HTML del laboratorio: blob `2bec6fa9237f5710472f580fab52b2a01f821742`, commit [e6bdd60](https://github.com/aanogom429-del/Fase-manager/commit/e6bdd60731d8225dc253600673aa2a5b291c3454). Principal 0.562 y botón verde 0.610 conservados. 0.625 = 0.620 +344; 0.630 = 0.625 +345. Accesos directos motor=625/630 y selector; no suman 340/341. 0.599 referencia posicional. Entradas públicas históricas no modificadas.
+
+## Bloque 0.621–0.630 · anticipación de un apoyo durante el pase
+
+- 0.621–0.622: reproducida la invalidación a .125 s (3-5-2 azul, buildup, semilla 13007). Causa específica: rejectRole, el destino deja de superar una agrupación percibida; no es una deficiencia demostrada de velocidad. Añadidos contadores de causa de invalidación (rol, geometría, visibilidad, línea, separación, llegada, elegibilidad, cambio de salidas, contexto) sin cambiar filtros anteriores.
+- 0.623–0.625: modo 344 prepara un único interior elegible durante pase raso dirigido <=28, fuera de plan de portero, emergencia, finalización, orden explícita o equilibrio. Debe ver balón y receptor, estimar desde su propia percepción de rivales y compañeros actuales que falta una de las salidas seguridad/progresión y conservar distancia 11–26, separación de destinos >=7, compañeros conocidos >=6, riesgo <=3, espacio >=5. Candidato en posición propia o reajuste local dx ±2/0, dy ±3/0; llegada estimada <=1 s con radio 1.5. No fuerza espera del poseedor ni cambia golpeo, reglas o física. La intención del pase (destino) y línea táctica global se comparten: no es percepción individual completa ni inferencia del receptor a partir únicamente de trayectoria.
+- 0.626–0.630: revalidación de visibilidad, seguridad, elegibilidad y contexto durante vuelo; como máximo un plan por pase; modo 345 conserva apoyo hasta .65 s tras recibir el destinatario, dentro del límite total 1.5 s y mientras sea útil; prioridad del plan 342 tras recepción. Interrupción si cambia destinatario/posesión o deja de ser viable. Registro de planes, llegadas, recepción, duración en muestras y causas de rechazo. Commits 147387a y e6bdd60.
+
+### Validación y decisión
+
+25 PASS intermedias (6 secuencias de 8 s, 3-5-2, ambos sentidos, salida, 0.620/625/630, semilla 13007): ningún plan 344 en equipo inicial, 0.620 conserva invalidRole=1 en caso reproducido. 56 PASS aisladas con dependencias simuladas, 16 casos espejo (posición útil, solo vuelo, intercepción, ambos apoyos, orden, fuera de visión, línea cerrada, pase aéreo); verifica selección/continuidad/cancelación y preservación de destinos ajenos, no realismo de percepción ni llegada cinemática real.
+
+[tests/lab_anticipation_630.cjs](tests/lab_anticipation_630.cjs) commit 64e6aeb. Tres ejecuciones de 121 PASS cada una: 20 secuencias de 8 s por escena, cinco sistemas y ambos sentidos, 0.620 vs 0.630. Semillas 13008 buildup, 13009 progression, 13010 flank. 60 secuencias, 363 comprobaciones. Escena y semilla emparejadas, no factorial completo.
+
+| Indicador | 0.620 | 0.630 |
+|---|---:|---:|
+| Pases totales (ambos equipos) | 107 | 107 |
+| Pérdidas (ambos equipos) | 25 | 25 |
+| Contactos con cruce geométrico (equipo inicial) | 10 | 10 |
+| Continuidad a 2 s (equipo inicial) | 27 | 27 |
+| Continuidad a 4 s (equipo inicial) | 10 | 10 |
+
+En equipo inicial, 344 registra 59 vuelos, 317 lecturas, 30 descartes de visibilidad, 282 de ausencia de complemento y 2781 opciones de posición (2780 rechazadas). Una asignación en 3-5-2 azul salida, dos muestras de mantenimiento en vuelo, invalidada antes de llegar/recepción; cero llegadas y cero mantenimiento tras recibir. El caso positivo aislado no se reproduce de forma satisfactoria en juego libre. No declarar mejora táctica; se mantienen 0.625/630 como ensayos, no se promueve ni sustituye botón verde.
+
+Regresiones HTML final con continuity630: lab_coach_rebounds_599 adaptado 259 PASS, lab_coach_hotfix_599 adaptado 71 PASS (rodadura 10.453, cero duplicidades y déficits de cobertura no justificados en la muestra), lab_keeper_520 adaptado 248 PASS (20 saques, 7/10 largos con segunda trayectoria). 941 comprobaciones de motor final (363+259+71+248), más 56 aisladas y 25 intermedias. Incluyen comprobaciones temporales, no escenarios independientes. JavaScript en DOM mínimo, no CI Node, ni Safari, ni verificación del despliegue Pages, ni partidos completos ni datos externos. No se han completado pruebas factoriales de altura/actitud de presión ni centros específicamente.
+
+## Próximo bloque 0.631–0.640
+
+Instrumentar cada filtro de 344 (rol, geometría, llegada, percepción, línea y separación) y comparar con escenarios reales del motor donde exista un apoyo estacionario útil. Priorizar conservar posición útil frente a reasignar, con prueba positiva dinámica y contracasos. Separar observador de política. Evaluar atracción y cambio de orientación a jugador ancho del lado débil, sin desplazarlo hacia balón ni forzar pase. Contrastar presión alta/media/baja, centros, cinco sistemas, ambos sentidos y duraciones superiores; conservar MP1–MP11 y etapas A–C. No acumular 340/341 ni promover automáticamente.
+
+---
+
 # Hoja de ruta vigente · auditoría 0.620 / motor principal 0.562
 
 8 de diciembre de 2026. HTML del laboratorio: blob `fcdae07dcce0c485cc586eaf95ebd8e257fceeec`, commit [a96ed9d](https://github.com/aanogom429-del/Fase-manager/commit/a96ed9d9db7ab010189d3b73c99e3693721c02b5). La sección 0.610 inferior queda como auditoría histórica. Principal 0.562 intacto; botón verde conserva 0.610, acceso directo por motor=614 y motor=620 y selector experimental. 0.599 referencia posicional; 0.608 (340) y 0.610 (341) independientes. 0.614 es 0.599 +342; 0.620 añade 343 a 0.614, no suma 340/341. No se modifican index.html, lab/index.html ni tracking/index.html. Pages/Safari sin verificación de despliegue.

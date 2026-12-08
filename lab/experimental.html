@@ -3061,13 +3061,14 @@ function fm610Progress(p,mates,view){
  return safe.sort((a,b)=>score(b)-score(a)||a.id-b.id)[0]??null;
 }
 // 0.611–0.614: single complementary support; independent of 340 and 341.
-const fm614Row=()=>({checks:0,both:0,neither:0,noCandidate:0,plans:0,held:0,arrivals:0,carrierChanged:0,invalidated:0,expired:0,totalDuration:0});
+const fm614Row=()=>({checks:0,both:0,neither:0,noCandidate:0,noEligible:0,missingSafe:0,missingForward:0,eligible:0,tested:0,rejectGeometry:0,rejectRole:0,rejectVisibility:0,rejectLane:0,rejectSpacing:0,rejectArrival:0,plans:0,held:0,arrivals:0,carrierChanged:0,invalidated:0,expired:0,totalDuration:0});
 let fm614Rows=[fm614Row(),fm614Row()],fm614Plan=null,fm614Next=0;
 function fm614End(reason){if(!fm614Plan)return;const r=fm614Rows[fm614Plan.t];r[reason]++;r.totalDuration+=Math.max(0,elapsed-fm614Plan.at);fm614Plan=null;}
 function fm614Reset(clear){fm614Plan=null;fm614Next=0;if(clear)fm614Rows=[fm614Row(),fm614Row()];}
 function fm614Tick(){if(!fm614Plan)return;if(!owner||owner.id!==fm614Plan.carrier||owner.t!==fm614Plan.t)fm614End('carrierChanged');else if(elapsed>=fm614Plan.until)fm614End('expired');}
 function fm614Complement(moves,t,ball,keeperTargets){
  if(!jmOn(342)||guided||owner?.t!==t||isKeeper(owner)||techAction||owner.kickPreparation||fm599Emergency(owner)||keeperTargets){if(fm614Plan)fm614End('invalidated');return;}
+ if(!fm614Plan&&elapsed<fm614Next)return;
  const p=owner,dir=direction(t),u=t?100-ball.x:ball.x,r=fm614Rows[t];
  const view=perceivedOpposition(p);if(u>=65||view.uncertainty>.75||!view.rivals.length){fm614End('invalidated');return;}
  const known=knownTeammates(p),future=projectedOpposition(p,view),abs=v=>t?100-v:v,maxU=clamp((t?100-offsideLine(t,ball.x):offsideLine(t,ball.x))-.8,4,96);
@@ -3076,10 +3077,16 @@ function fm614Complement(moves,t,ball,keeperTargets){
  const missing=safe.length&&!forward.length?'forward':forward.length&&!safe.length?'safe':null;
  const existing=missing==='forward'?safe:forward;
  const ms=moves.filter(m=>m.p.t===t&&m.p!==p&&m.p.role==='midfielder'&&!fm599Wide(m.p)&&!m.p.attackBalance&&m.p.lineCoverFor==null&&!defenseCommitted(m.p)&&known.some(q=>q.actual===m.p&&q.memoryAge===0)&&!actual.some(q=>q.actual===m.p)&&d(m.p,ball)<=30);
- const valid=(m,q)=>missing&&q.x>=4&&q.x<=96&&q.y>=4&&q.y<=60&&(q.x-abs(maxU))*dir<=0&&d(q,ball)>=11&&d(q,ball)<=27&&
-  (missing==='safe'?(q.x-ball.x)*dir<=-4:(q.x-ball.x)*dir>=5&&jmLineCount(p,q,view)>0)&&
-  perceives(p,q)&&perceivedLane(ball,q,view).risk<=3&&perceivedLane(ball,q,future).risk<=3&&Math.min(perceivedSpace(q,view),perceivedSpace(q,future))>=5&&
-  existing.some(e=>d(e,q)>=12)&&moves.every(o=>o===m||o.p.t!==t||isKeeper(o.p)||d(q,{x:o.tx,y:o.ty})>=7)&&arrivalTime(m.p,q)<=1.2;
+ const valid=(m,q,record=false)=>{
+  const fail=key=>{if(record)r[key]++;return false;};if(record)r.tested++;
+  if(!missing||q.x<4||q.x>96||q.y<4||q.y>60||(q.x-abs(maxU))*dir>0||d(q,ball)<11||d(q,ball)>27)return fail('rejectGeometry');
+  if(missing==='safe'?(q.x-ball.x)*dir>-4:((q.x-ball.x)*dir<5||jmLineCount(p,q,view)<1))return fail('rejectRole');
+  if(!perceives(p,q))return fail('rejectVisibility');
+  if(perceivedLane(ball,q,view).risk>3||perceivedLane(ball,q,future).risk>3||Math.min(perceivedSpace(q,view),perceivedSpace(q,future))<5)return fail('rejectLane');
+  if(!existing.some(e=>d(e,q)>=12)||!moves.every(o=>o===m||o.p.t!==t||isKeeper(o.p)||d(q,{x:o.tx,y:o.ty})>=7))return fail('rejectSpacing');
+  if(arrivalTime(m.p,q)>1.2)return fail('rejectArrival');
+  return true;
+ };
  const apply=(m,q)=>{m.tx=q.x;m.ty=q.y;m.p.intentX=q.x;m.p.intentY=q.y;traceApplied(m.p,q.x,q.y,'Apoyo complementario 0.614 · '+missing);};
  if(fm614Plan){
   const a=fm614Plan,m=ms.find(m=>m.p.id===a.id);
@@ -3092,11 +3099,12 @@ function fm614Complement(moves,t,ball,keeperTargets){
  }
  if(elapsed<fm614Next)return;fm614Next=elapsed+.25;r.checks++;
  if(!missing){r[safe.length&&forward.length?'both':'neither']++;return;}
+ r[missing==='safe'?'missingSafe':'missingForward']++;r.eligible+=ms.length;if(!ms.length)r.noEligible++;
  let best=null;
  for(const m of ms){
   const options=[{x:m.tx,y:m.ty}];
   for(const dx of missing==='safe'?[-6,-10,-14]:[6,10,14])for(const dy of [-18,-12,12,18])options.push({x:abs(clamp(u+dx,4,maxU)),y:clamp(ball.y+dy,4,60)});
-  for(const q of options){if(!valid(m,q))continue;const score=Math.min(10,perceivedSpace(q,future))-2*perceivedLane(ball,q,future).risk-3*arrivalTime(m.p,q)-.15*d(q,{x:m.tx,y:m.ty});if(!best||score>best.score)best={m,q,score};}
+  for(const q of options){if(!valid(m,q,true))continue;const score=Math.min(10,perceivedSpace(q,future))-2*perceivedLane(ball,q,future).risk-3*arrivalTime(m.p,q)-.15*d(q,{x:m.tx,y:m.ty});if(!best||score>best.score)best={m,q,score};}
  }
  if(!best){r.noCandidate++;return;}
  fm614Plan={t,carrier:p.id,id:best.m.p.id,q:best.q,role:missing,at:elapsed,until:elapsed+1.5,arrived:false};r.plans++;apply(best.m,best.q);

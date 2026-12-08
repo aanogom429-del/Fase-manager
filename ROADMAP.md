@@ -1,3 +1,41 @@
+# Hoja de ruta vigente · auditoría 0.640 / motor principal 0.562
+
+8 de diciembre de 2026. HTML del laboratorio: blob `16127a1b5af4bf8fe19d0218a5dfd1b5de7d90d8`, commit [e0c2a5d](https://github.com/aanogom429-del/Fase-manager/commit/e0c2a5dc79601efa978104c6a48d0211ce6758de). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Dos ensayos independientes sobre 0.599 (no acumulan 340–345): stationary635 = 0.599 +346; switch640 = 0.599 +347. Acceso directo motor=635/640 y selector. El título del laboratorio identifica 0.640, no significa que el principal use ese motor.
+
+## Bloque 0.631–0.640 · permanencia y lado débil
+
+- 0.631–0.632: separa las primeras causas de rechazo de 344 (geometría, percepción, función, fuera de juego, línea/espacio, separación, llegada), sin cambiar sus filtros ni asignaciones. Repetición de salida, cinco sistemas, ambos sentidos, 8 s, semilla 13008: 71 PASS, 1044 opciones del equipo inicial, 1043 rechazadas (896 geometría, 122 función, 25 línea/espacio). Geometría es un filtro compuesto de zona, distancia y desplazamiento desde posición/destino; no identifica todavía cuál de ellos domina. No inferir necesidad de aumentar el rango general.
+- 0.633–0.635: 346 considera la posición física actual de un interior ya asignado a apoyo de seguridad/progresión, antes de conservar ancla antigua o buscar alternativas. Exige validez de rol/distancia/separación, visibilidad del balón desde el apoyo, riesgo actual/proyectado <=3, espacio >=5, riesgo no superior al del destino base válido en más de .25, y evita compañeros conocidos próximos; para progresión exige agrupación percibida superable. Conserva equilibrio, órdenes, amplitud, profundidad, portero y emergencia. No teletransporta ni frena instantáneamente; fija destino, la física anterior decide movimiento. Revalidación por paso.
+- 0.636–0.640: 347 identifica acumulación rival observada actualmente (>=3 en lado fuerte a <=20, al menos dos más que en sector opuesto cercano) y receptor abierto visible en lado débil (diferencia transversal >=30, distancia 30–48, avance -10 a +18). Exige perfil <=60°, riesgo <=2.5, separación de línea >=3 y espacio >=6 ahora y proyectado, llegada/reacción y fuera de juego percibido. No selecciona si existe pase progresivo corto claramente útil; las prioridades anteriores de escape, salida de portería, recuperación y conducción permanecen. No ordena atraer al rival ni fuerza su movimiento. Observador común registra concentración, opciones abiertas, cambios de orientación dirigidos, contactos, pérdidas/censura y continuidad a 2 s; no modifica decisiones ni azar.
+
+### Evidencia
+
+[tests/lab_spatial_640.cjs](tests/lab_spatial_640.cjs), commit 20c1fd6: 3 ejecuciones de 211 PASS, 90 secuencias de 8 s (5 sistemas, 2 equipos, 3 presets, 3 contextos emparejados). Salida/alto-recuperar semilla 13012; supportEscape/medio-auto 13013; flank/bajo-replegar 13014. No factorial independiente de escena, semilla, altura y actitud. No incluye caso específico de centro/remate.
+
+| Indicador | 0.599 | 0.635 | 0.640 |
+|---|---:|---:|---:|
+| Pases (ambos equipos) | 111 | 112 | 111 |
+| Pérdidas (ambos equipos) | 27 | 27 | 27 |
+| Muestras físicas (equipo inicial) | 435 | 436 | 435 |
+| Proximidad al balón (equipo inicial) | 307 | 305 | 307 |
+| Parejas físicas próximas (equipo inicial) | 275 | 276 | 275 |
+| Contactos con cruce geométrico (equipo inicial) | 5 | 5 | 5 |
+| Continuidad a 2 s (equipo inicial) | 34 | 34 | 34 |
+| Cambios amplios dirigidos (equipo inicial) | 3 | 3 | 3 |
+| Contactos del receptor ancho (equipo inicial) | 2 | 2 | 2 |
+
+346: 336 muestras de permanencia, 74 modificaciones del destino base >.1, suma de diferencias 187.73 unidades (no distancia real ahorrada). Un pase adicional, sin mejora clara de progresión/conservación. 347: 248 muestras laterales, 60 de concentración percibida, 95 con receptor visible, cero con concentración y receptor seguro simultáneamente; cero decisiones autónomas adicionales. No promover ninguna variante.
+
+[tests/lab_switch_controlled_640.cjs](tests/lab_switch_controlled_640.cjs), commit 0a02c76: 31 PASS, 8 casos espejo, motor real con posiciones iniciales controladas. Selector 347 reconoce el receptor abierto y el pase solicitado explícitamente mediante kickTo llega a contacto en ambos sentidos; rechaza trayectoria bloqueada, receptor no visible y falta de concentración. En el caso abierto, la política completa no eligió el cambio autónomamente, por lo que las dos recepciones son evidencia de ejecución dirigida, no superioridad de selección. No acredita control consolidado ni ventaja posterior. Mantener ambos ensayos.
+
+Regresiones sobre HTML final, separadamente para 0.635 y 0.640: 259 PASS por motor en rechaces/blocajes/contrapresión, 71 PASS por motor en física y cobertura (rodadura 10.453, cero duplicidades y déficits de cobertura no justificados en la muestra), 248 PASS por motor en portero (20 saques por motor, 7/10 largos con segunda trayectoria). 1891 comprobaciones finales (633+71 diagnóstico+31 controladas+1156 regresiones), más 25 iniciales de smoke. Incluyen comprobaciones temporales, no escenarios independientes; JavaScript con DOM simulado/adaptador de lectura, no CI Node, Safari, despliegue Pages verificado, partidos completos ni datos externos.
+
+## Próximo bloque 0.641–0.650
+
+Diagnosticar por separado la geometría 344 (distancia balón, distancia a destino base, zona, reajuste) y la salida lateral 347 (visibilidad, perfil, riesgo, espacio, llegada, prioridades). Evaluar circuito de cambio de orientación mediante apoyo interior/seguridad cuando el envío directo no es viable, sin forzar pase ni espera. Aprovechar la lógica 291/320 existente y conservar amplitud del receptor lejano. Medir contactos sucesivos, continuidad a 2/4 s, ganancia espacial y calidad de siguiente decisión; prueba positiva autónoma y contracasos. Comparar ambos sentidos, cinco sistemas, escenarios de presión cruzados y centros específicos. Mantener MP1–MP11 y etapas A–C. No promover por una recepción dirigida ni acumular ensayos sin contraste.
+
+---
+
 # Hoja de ruta vigente · auditoría 0.630 / motor principal 0.562
 
 8 de diciembre de 2026. HTML del laboratorio: blob `2bec6fa9237f5710472f580fab52b2a01f821742`, commit [e6bdd60](https://github.com/aanogom429-del/Fase-manager/commit/e6bdd60731d8225dc253600673aa2a5b291c3454). Principal 0.562 y botón verde 0.610 conservados. 0.625 = 0.620 +344; 0.630 = 0.625 +345. Accesos directos motor=625/630 y selector; no suman 340/341. 0.599 referencia posicional. Entradas públicas históricas no modificadas.

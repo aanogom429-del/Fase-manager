@@ -3120,9 +3120,9 @@ function fm614Complement(moves,t,ball,keeperTargets){
 // 0.621–0.630: one anticipatory interior, based on its own observed space.
 // The expected contact is the shared ground-pass destination, only when both
 // the moving ball and the intended receiver are in the support's visual field.
-const fm630Row=()=>({flights:0,checks:0,noCandidate:0,plans:0,stationary:0,adjusted:0,heldFlight:0,heldReceipt:0,arrivals:0,received:0,expired:0,invalid:0,interrupted:0,completed:0});
-let fm630Rows=[fm630Row(),fm630Row()],fm630Plan=null,fm630Flight=null,fm630Next=0;
-function fm630Reset(clear){fm630Plan=null;fm630Flight=null;fm630Next=0;if(clear)fm630Rows=[fm630Row(),fm630Row()];}
+const fm630Row=()=>({flights:0,checks:0,noCandidate:0,eligible:0,notVisible:0,noComplement:0,tested:0,reject:0,plans:0,stationary:0,adjusted:0,heldFlight:0,heldReceipt:0,arrivals:0,received:0,expired:0,invalid:0,interrupted:0,completed:0});
+let fm630Rows=[fm630Row(),fm630Row()],fm630Plan=null,fm630Flight=null,fm630Next=0,fm630Assigned=false;
+function fm630Reset(clear){fm630Plan=null;fm630Flight=null;fm630Next=0;fm630Assigned=false;if(clear)fm630Rows=[fm630Row(),fm630Row()];}
 function fm630End(key){if(fm630Plan){fm630Rows[fm630Plan.t][key]++;fm630Plan=null;}}
 function fm630Tick(){
  if(!fm630Plan)return;
@@ -3134,7 +3134,7 @@ function fm630Tick(){
  if(elapsed>=a.until){fm630End('expired');return;}
 }
 function fm630Prepare(moves,t,ball,keeperTargets){
- if(!jmOn(344)||guided||restart||techAction||keeperTargets||matchStopped)return;
+ if(!jmOn(344)||guided||restart||techAction||keeperTargets||matchStopped){fm630End('interrupted');return;}
  const a=fm630Plan,r=fm630Rows[t],dir=direction(t);
  const f=flight,receiver=owner||f?.target;
  if(!receiver||receiver.t!==t||isKeeper(receiver)||fm599Emergency(receiver))return;
@@ -3156,32 +3156,33 @@ function fm630Prepare(moves,t,ball,keeperTargets){
   if(!m){fm630End('invalid');return;}
   const p=m.p,view=perceivedOpposition(p),future=projectedOpposition(p,view),origin=a.received?{x:receiver.x,y:receiver.y}:a.origin;
   if(a.received&&!jmOn(345)){fm630End('completed');return;}
-  if(!test(m,a.q,origin,a.role,view,future)){fm630End('invalid');return;}
+  if(!perceives(p,receiver)||!a.received&&!perceives(p,ball)||!test(m,a.q,origin,a.role,view,future)){fm630End('invalid');return;}
   // Existing complementary policy keeps priority after reception.
   if(a.received&&fm614Plan){fm630End('completed');return;}
   if(!a.arrived&&d(p,a.q)<1.5){a.arrived=true;r.arrivals++;}
   apply(m,a.q,a.received?'recepción':'vuelo');r[a.received?'heldReceipt':'heldFlight']++;return;
  }
  if(owner||!f||f.t!==t||f.kind!=='pass'||f.loft||f.keeperPlan520||!f.target||f.age>=f.duration||d({x:f.x,y:f.y},{x:f.tx,y:f.ty})>28)return;
- if(fm630Flight!==f){fm630Flight=f;fm630Next=0;r.flights++;}
+ if(fm630Flight!==f){fm630Flight=f;fm630Next=0;fm630Assigned=false;r.flights++;}
+ if(fm630Assigned)return;
  if(elapsed<fm630Next)return;fm630Next=elapsed+.2;r.checks++;
  const origin={x:f.tx,y:f.ty};
  if(d(origin,receiver)>6||f.duration-f.age<.12)return;
  let best=null;
  for(const m of moves.filter(eligible)){
-  const p=m.p;if(!perceives(p,ball)||!perceives(p,receiver))continue;
+  const p=m.p;r.eligible++;if(!perceives(p,ball)||!perceives(p,receiver)){r.notVisible++;continue;}
   const view=perceivedOpposition(p),future=projectedOpposition(p,view);
   const links=knownTeammates(p).filter(o=>o.id!==receiver.id&&o.memoryAge===0&&d(o,origin)>=11&&d(o,origin)<=26&&[view,future].every(v=>perceivedLane(origin,o,v).risk<=3&&perceivedSpace(o,v)>=5));
   const existingSafe=links.some(o=>(o.x-origin.x)*dir<=-4),existingForward=links.some(o=>(o.x-origin.x)*dir>=5&&jmLineCount({...origin,t},o,view)>0);
-  const role=existingSafe&&!existingForward?'forward':existingForward&&!existingSafe?'safe':null;if(!role)continue;
+  const role=existingSafe&&!existingForward?'forward':existingForward&&!existingSafe?'safe':null;if(!role){r.noComplement++;continue;}
   const options=[{x:p.x,y:p.y}];
   for(const dx of [-2,0,2])for(const dy of [-3,0,3])if(dx||dy)options.push({x:p.x+dir*dx,y:p.y+dy});
-  for(const q of options){if(!test(m,q,origin,role,view,future))continue;const score=Math.min(10,perceivedSpace(q,future))-2*perceivedLane(origin,q,future).risk-1.6*d(p,q);if(!best||score>best.score)best={m,q,role,score};}
+  for(const q of options){r.tested++;if(!test(m,q,origin,role,view,future)){r.reject++;continue;}const score=Math.min(10,perceivedSpace(q,future))-2*perceivedLane(origin,q,future).risk-1.6*d(p,q);if(!best||score>best.score)best={m,q,role,score};}
  }
  if(!best){r.noCandidate++;return;}
  const p=best.m.p;
  fm630Plan={t,id:p.id,receiver:receiver.id,origin,q:best.q,role:best.role,flight:f,received:false,arrived:d(p,best.q)<1.5,until:elapsed+Math.min(1.5,f.duration-f.age+.65)};
- r.plans++;if(fm630Plan.arrived){r.arrivals++;r.stationary++;}else r.adjusted++;
+ fm630Assigned=true;r.plans++;if(fm630Plan.arrived){r.arrivals++;r.stationary++;}else r.adjusted++;
  apply(best.m,best.q,'vuelo');
 }
 

@@ -1,3 +1,29 @@
+# Hoja de ruta vigente · auditoría 0.660 / motor principal 0.562
+
+9 de diciembre de 2026. HTML del laboratorio: blob `f8867019542ece487948933a01e837be2e4c48b7`, commit [96c4a2a](https://github.com/aanogom429-del/Fase-manager/commit/96c4a2a874cad75afa0802bfa2fa04becab3a025). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayos profile656 = recycle650 +349; profile660 = profile656 +350. No acumulan 340–347. Acceso directo motor=656/660 y selector.
+
+## Bloque 0.651–0.660 · perfil corporal y segunda conexión
+
+- 0.651–0.653: diagnóstico de segundo enlace según geometría, memoria, visibilidad, fuera de juego, perfil, riesgo, espacio y llegada. Caso controlado 0.650 en ambos sentidos: tras primer contacto, el jugador ancho conocido actualmente tiene error de perfil ~98–99 grados y separación proyectada <1 unidad; otro receptor ancho permanece en memoria ~0.43–0.45 s. No atribuir el fallo únicamente al perfil. Contadores por primera causa, no posiciones invisibles omniscientes.
+- 0.654–0.656: modo 349 orienta al interior/central destinatario de la cadena activa durante el vuelo y el control raso, basándose en balón, rival percibido y compañero observado recientemente (memoria <=.65 s solo orienta, nunca autoriza pase). Selecciona compromiso angular que mantiene entrada dentro de 90 grados, salida dentro de 60 grados, giro <=90 grados y espacio/riesgo actuales/proyectados suficientes. Conserva duración de control, velocidad de giro y prioridad de portero/emergencia. Sin escaneo adicional ni teletransporte.
+- 0.657–0.660: modo 350 permite preparar un pase de continuidad a compañero actualmente visible si error de perfil >60 y <=100 grados, giro hasta cono de golpeo estimado <=.25 s, espacio del poseedor y receptor >=6, riesgo <=2.5 y separación >=3.5 actuales/proyectados. Usa preparación física existente, máximo .35 s y plazo de cadena. Revalida identidad, tiempo, visibilidad, seguridad, llegada y desplazamiento del objetivo en cada paso; cancela preparación obsoleta. No modifica prioridades de salida de presión, recuperación, portero ni conducción antes de selección. Observa disponibilidad de progresión/conducción en la primera decisión tras completar, no garantiza que se elija o ejecute. Mantiene límite de tres pases y cinco segundos.
+
+### Evidencia
+
+[tests/lab_profile_660.cjs](tests/lab_profile_660.cjs), commit 6a635c1: 483 comprobaciones (3 x161), 60 secuencias de 8 s, cinco sistemas y ambos sentidos; 0.650 vs 0.660. Semillas 13021 buildup/alto-recuperar, 13022 supportEscape/medio-auto, 13023 flank/bajo-replegar. No factorial independiente de escena, altura y actitud. Ambos motores: 106 pases y 19 pérdidas (ambos equipos), 7 contactos con cruce geométrico, 30 continuidad a 2 s y 16 a 4 s (equipo inicial). Un inicio de cadena en equipo inicial, cero contactos, cero cadenas completas por motor; ninguna mejora demostrada en juego libre.
+
+[tests/lab_profile_controlled_660.cjs](tests/lab_profile_controlled_660.cjs), commit 35a8420: 25 PASS, seis casos espejo. Dos primeros enlaces autónomos y contactos reales, 203 muestras de orientación durante vuelo (105+98) y dos propuestas al control; las dos segundas conexiones siguen sin completarse (una primera causa perfil y una memoria por sentido). Rechaza enlace bloqueado y ausencia de concentración. No confundir muestras de orientación con giros completados.
+
+[tests/lab_turn_660.cjs](tests/lab_turn_660.cjs), commit 9e3c9ae: 45 PASS, seis casos espejo con estado de cadena sembrado tras primer contacto (primer pase simulado en contadores, no ejecutado). En dos casos abiertos se solicita segundo enlace con selector real, preparación angular integrada mediante pasos manuales a 1/120 s sin avanzar reloj en esa fase; luego dinámica libre 6 s. Dos lanzamientos y contactos reales del receptor ancho, avance 7.531/7.650 unidades virtuales, continuidad 2 s en ambos, cero a 4 s, alternativa de conducción disponible en siguiente decisión (no acredita conducción ejecutada). Dos cancelaciones por bloqueo y dos por vencimiento; vencimiento inyectado. No prueba cadena completa autónoma ni tiempo de giro bajo reloj real. No promover.
+
+Regresiones HTML final: 259 PASS rechaces/blocajes/contrapresión, 71 PASS física y cobertura, 248 PASS portero (20 saques, 7/10 largos con segunda trayectoria). 1131 comprobaciones finales (483+25+45+578), incluyen comprobaciones temporales, no escenarios independientes. JavaScript con DOM simulado/adaptador de lectura, no CI Node, Safari ni despliegue Pages verificado. Pendientes partidos completos, centros específicos, escenarios cruzados y validación externa.
+
+## Próximo bloque 0.661–0.670
+
+Priorizar cadena completa autónoma, desde detección de concentración hasta recepción ancha, sin sembrar estado ni manipular reloj. Auditar perfil real al final del control, evolución del corredor proyectado durante primer pase, efecto de destinos del jugador ancho y prioridades que inhiben segunda conexión. Contrastar 0.650/656/660 con escenarios positivos y negativos, cruce de altura/actitud y duración superior. Si no aparece mejora, revisar selección inicial del apoyo en lugar de relajar indiscriminadamente filtros. Preservar amplitud/profundidad, medir conducción y pase realmente ejecutados después de liberar lado débil. Añadir casos de centro específicos y conservar MP1–MP11 y etapas A–C. No promover hasta evidencia de mejora real.
+
+---
+
 # Hoja de ruta vigente · auditoría 0.650 / motor principal 0.562
 
 9 de diciembre de 2026. HTML del laboratorio: blob `115ad5f35692193487414b573434707d873f0cbf`, commit [db9ba27](https://github.com/aanogom429-del/Fase-manager/commit/db9ba27bac392432c960a6f0c672bcbd2f89f196). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayo independiente recycle650 = 0.599 +348, no acumula 340–347. Acceso directo motor=650 y selector; título del laboratorio no identifica el motor activo.

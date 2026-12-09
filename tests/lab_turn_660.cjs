@@ -33,6 +33,6 @@ for(const t of [0,1])for(const mode of ["clear","blocked","expires"]){
  if(mode==="blocked"){const rival=a.players.find(q=>q.t!==t&&q.role!=="keeper");Object.assign(rival,mirror(46,43));e.advanceKickPreparation();check(!p.kickPreparation&&!e.get().flight,"blocked cancel");}
  else if(mode==="expires"){p.kickPreparation.weak660.until=-1;e.advanceKickPreparation();check(!p.kickPreparation&&!e.get().flight,"expired cancel");}
  else{for(let i=0;i<60&&p.kickPreparation;i++){e.orientBody(p,p.x,p.y,1/120);e.advanceKickPreparation();}check(e.get().flight?.target===wide,"real launch");}
- const r=e.get().recycle[t];check(r.turnRequests===1,"request");check(r.turnLaunched===(mode==="clear"?1:0),"launch accounting");check(r.turnCancelled===(mode==="clear"?0:1),"cancel accounting");results.push({t,mode,r});
+ const r=e.get().recycle[t];check(r.turnRequests===1,"request");check(r.turnLaunched===(mode==="clear"?1:0),"launch accounting");check(r.turnCancelled===(mode==="clear"?0:1),"cancel accounting");results.push({t,mode,r:{...r}});
 }
 check(!logs.length,"logs");console.log(JSON.stringify({checks:count,results}));

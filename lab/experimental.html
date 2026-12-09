@@ -1552,9 +1552,9 @@ function advanceKickPreparation(){
  const p=owner,k=p?.kickPreparation;if(!k)return;
  const target=k.targetId===null?null:players.find(q=>q.id===k.targetId);
  if(target?.sentOff){delete p.kickPreparation;decision=0;return;}
- if(fm650Chain?.turn&&fm650Chain.pending&&fm650Chain.holder===p.id&&fm650Chain.target===k.targetId){
+ if(k.weak660){
   observeTeammates(p);observeRivals(p);const view=perceivedOpposition(p),future=projectedOpposition(p,view),m=knownTeammates(p).find(m=>m.id===k.targetId);
-  if(!jmOn(350)||!target||!m||m.memoryAge!==0||!jlVisiblePass(p,m,view,6,32)||d(m,{x:k.x,y:k.y})>2.2||[view,future].some(v=>perceivedSpace(p,v)<6||perceivedSpace(m,v)<6||perceivedLane(p,m,v).risk>2.5||perceivedLane(p,m,v).clearance<3.5)){fm650Rows[p.t].turnCancelled++;fm650End('cancelled');delete p.kickPreparation;decision=0;return;}
+  if(!jmOn(350)||!fm650Chain?.turn||!fm650Chain.pending||fm650Chain.id!==k.weak660.id||fm650Chain.holder!==p.id||fm650Chain.target!==k.targetId||elapsed>k.weak660.until||!target||!m||m.memoryAge!==0||!jlVisiblePass(p,m,view,6,32)||d(m,{x:k.x,y:k.y})>2.2||[view,future].some(v=>perceivedSpace(p,v)<6||perceivedSpace(m,v)<6||perceivedLane(p,m,v).risk>2.5||perceivedLane(p,m,v).clearance<3.5)){fm650Rows[p.t].turnCancelled++;fm650End('cancelled');delete p.kickPreparation;decision=0;return;}
   k.x=m.x;k.y=m.y;
  }
  if(elapsed<p.controlUntil||Math.abs(angleDelta(Math.atan2(k.y-p.y,k.x-p.x),p.bodyAngle))>Math.PI/3)return;
@@ -3361,6 +3361,7 @@ function fm650Request(p,q){
  const a=fm650Chain;if(!a)return;
  a.target=q.m.id;a.pending=true;r.requests++;a.turn=!!q.turn;if(a.turn)r.turnRequests++;
  kickTo(p,q.m.x,q.m.y,'pass',q.m.actual);
+ if(a.turn&&p.kickPreparation)p.kickPreparation.weak660={id:a.id,until:Math.min(a.until,elapsed+.35)};
 }
 
 function fm610Pair(moves,t,ball,keeperTargets){

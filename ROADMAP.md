@@ -1,3 +1,37 @@
+# Hoja de ruta vigente · auditoría 0.650 / motor principal 0.562
+
+9 de diciembre de 2026. HTML del laboratorio: blob `115ad5f35692193487414b573434707d873f0cbf`, commit [db9ba27](https://github.com/aanogom429-del/Fase-manager/commit/db9ba27bac392432c960a6f0c672bcbd2f89f196). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayo independiente recycle650 = 0.599 +348, no acumula 340–347. Acceso directo motor=650 y selector; título del laboratorio no identifica el motor activo.
+
+## Bloque 0.641–0.650 · circulación indirecta y lado débil
+
+- 0.641–0.643: descompone diagnóstico geométrico de 344 en zona, distancia al futuro receptor, reajuste máximo y separación respecto al destino base. Repetición de salida, cinco sistemas, ambos sentidos, 8 s, semilla 13008: 71 PASS, 1044 opciones, 896 rechazos geométricos (613 por distancia 11–26, 283 por separación respecto al destino base >5; cero como primera causa por zona/reajuste). Conserva los filtros. Descompone rechazo del envío directo 347 en perfil, riesgo/separación, espacio y llegada. No atribuir a las causas que no se alcanzan por orden de filtros.
+- 0.644–0.647: modo 348 detecta lado fuerte cargado por oposición percibida y ausencia de cambio directo seguro; elige apoyo central/de seguridad visible y actualmente habilitado, con desplazamiento transversal >=7 hacia lado opuesto, longitud 6–32 y ganancia longitudinal inicial <=3, retroceso máximo 16. Riesgo actual/proyectado <=3, separación >=2.5, espacio >=5.5, perfil <=60°, reacción/llegada según jlVisiblePass. No inventa ruta futura ni mueve a los receptores. Prioridad de emergencia, recuperación, portero, giro/salida de presión 291/320 y conducción 261 preservada; rechaza si hay progresión corta claramente segura que cruza oposición.
+- 0.648–0.650: memoria temporal del sentido de circulación, hasta 5 s y 3 pases; cada poseedor vuelve a evaluar su propia percepción y alternativas. No vuelve a jugadores ya visitados dentro de cadena; sin forzar espera ni pasar a un receptor oculto. Cancela si pierde contexto, posesión, enlace o prioridad táctica. Cuenta inicio, solicitudes, lanzamientos y contactos válidos mediante identidad de vuelo (incluida fuente de rodadura), intercepción, otra recepción y cancelación. Solo acredita completar si destinatario ancho alcanza sector opuesto >=18 del eje y ganancia transversal >=30 respecto al origen; registra ganancia longitudinal y continuidad a 2/4 s, censurando pérdida/reanudación/balón suelto. No es prueba de control consolidado ni de atracción causal.
+
+### Validación y decisión
+
+[tests/lab_recycle_650.cjs](tests/lab_recycle_650.cjs), commit ef59004: tres ejecuciones de 161 PASS, 60 secuencias de 8 s (5 sistemas, ambos equipos, 0.599/0.650; salida/alto-recuperar semilla 13018, supportEscape/medio-auto 13019, flank/bajo-replegar 13020). No es factorial independiente de escena, semilla, altura y actitud. No incluye caso específico de centro/remate.
+
+| Indicador | 0.599 | 0.650 |
+|---|---:|---:|
+| Pases (ambos equipos) | 101 | 100 |
+| Pérdidas (ambos equipos) | 19 | 19 |
+| Contactos con cruce geométrico (equipo inicial) | 9 | 9 |
+| Continuidad a 2 s (equipo inicial) | 37 | 37 |
+| Continuidad a 4 s (equipo inicial) | 22 | 22 |
+
+348: equipo inicial 43 lecturas de decisión, 5 de concentración sin envío directo seguro, cero inicios de cadena en las muestras comparativas. No explicar diferencia de un pase global por causalidad demostrada. Diagnóstico 347 en muestras del equipo inicial: 68 rechazos de perfil y 36 de riesgo/separación como primera causa, cero de espacio/llegada; no confundir con número de jugadas independientes.
+
+[tests/lab_recycle_controlled_650.cjs](tests/lab_recycle_controlled_650.cjs), commit 2d3fef3: 21 PASS, 6 casos espejo. En dos casos abiertos, desde configuración controlada con percepción real del motor, el selector identifica interior y la política completa ejecuta autónomamente primer pase con contacto válido del destinatario; en ambos se cancela después por no hallar siguiente enlace. Rechaza enlace bloqueado y ausencia de concentración. No se completa el cambio de orientación indirecto; no promover ni afirmar mejora táctica.
+
+Regresiones HTML final, 0.650: 259 PASS rechaces/blocajes/contrapresión, 71 PASS física y cobertura (rodadura 10.453, sin duplicidades ni déficits de cobertura no justificados en la muestra), 248 PASS portero (20 saques, 7/10 largos con segunda trayectoria). 1153 comprobaciones finales (483 comparativas +21 controladas +71 diagnóstico +578 regresiones), más 17 iniciales de smoke. JavaScript con DOM simulado/adaptador de lectura, no CI Node, Safari ni despliegue Pages verificado; no partidos completos ni datos externos. Cifras de comprobaciones incluyen muestras temporales, no escenarios independientes. No se ha completado validación de centros específicos ni de utilidad de la segunda acción.
+
+## Próximo bloque 0.651–0.660
+
+Instrumentar la segunda conexión del circuito 348 y separar ausencia de perfil, receptor invisible, distancia, trayectoria, espacio, llegada y prioridades superiores. Contrastar posición/perfil del receptor interior tras control, preservar amplitud del jugador lejano y mejorar continuidad con las políticas de perfil/recepción existentes, sin añadir escaneos o esperas indiscriminados. Buscar cambio completo autónomo en casos espejo positivos y contrarios, medir conservación y progresión posterior. Contrastar cinco sistemas, altura/actitud de presión con escenarios cruzados y centros específicos; no promover por una primera recepción. Mantener MP1–MP11 y etapas A–C.
+
+---
+
 # Hoja de ruta vigente · auditoría 0.640 / motor principal 0.562
 
 8 de diciembre de 2026. HTML del laboratorio: blob `16127a1b5af4bf8fe19d0218a5dfd1b5de7d90d8`, commit [e0c2a5d](https://github.com/aanogom429-del/Fase-manager/commit/e0c2a5dc79601efa978104c6a48d0211ce6758de). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Dos ensayos independientes sobre 0.599 (no acumulan 340–345): stationary635 = 0.599 +346; switch640 = 0.599 +347. Acceso directo motor=635/640 y selector. El título del laboratorio identifica 0.640, no significa que el principal use ese motor.

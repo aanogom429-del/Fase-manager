@@ -3392,13 +3392,13 @@ function fm650Choose(p,mates,view){
  const candidates=options.filter(m=>start?(Math.abs(m.y-32)<=13&&(m.role==='midfielder'||m.role==='centreBack')&&(m.x-p.x)*dir<=3):wide(m)||a.hops<2&&Math.abs(m.y-32)<=18);
  const value=m=>(wide(m)?10:0)+(m.y-p.y)*side*.28+Math.min(perceivedSpace(m,view),perceivedSpace(m,future))-2*perceivedLane(p,m,future).risk-.08*d(p,m);
  let m=candidates.sort((a,b)=>value(b)-value(a)||a.id-b.id)[0],route=null;
- if(start&&m&&jmOn(351)){route=fm670Route(p,candidates,mates,view,future,side,value);if(route){r.routeStarts++;if(route.m!==m)r.routeChanged++;m=route.m;}}
+ if(start&&m&&jmOn(351)){route=fm670Route(p,candidates,mates,view,future,side,value);if(route){route.changed=route.m!==m;m=route.m;}}
  if(!m){r.noLink++;if(a)fm650End('cancelled');return null;}
- return {m,side,start,turn:!!a&&!fm650Link(p,m,view,future),wide:route?{id:route.w.id,q:{x:route.w.x,y:route.w.y}}:null};
+ return {m,side,start,turn:!!a&&!fm650Link(p,m,view,future),wide:route?{id:route.w.id,q:{x:route.w.x,y:route.w.y},changed:route.changed}:null};
 }
 function fm650Request(p,q){
  const r=fm650Rows[p.t];
- if(q.start){fm650End('cancelled');fm650Chain={id:++fm650Serial,t:p.t,originX:p.x,originY:p.y,side:q.side,until:elapsed+5,holder:p.id,visited:[p.id],hops:0,pending:false,source:null,wide:q.wide};r.starts++;}
+ if(q.start){fm650End('cancelled');fm650Chain={id:++fm650Serial,t:p.t,originX:p.x,originY:p.y,side:q.side,until:elapsed+5,holder:p.id,visited:[p.id],hops:0,pending:false,source:null,wide:q.wide};r.starts++;if(q.wide){r.routeStarts++;if(q.wide.changed)r.routeChanged++;}}
  const a=fm650Chain;if(!a)return;
  a.target=q.m.id;a.pending=true;r.requests++;a.turn=!!q.turn;if(a.turn)r.turnRequests++;
  kickTo(p,q.m.x,q.m.y,'pass',q.m.actual);

@@ -1560,7 +1560,7 @@ function advanceKickPreparation(){
  if(elapsed<p.controlUntil||Math.abs(angleDelta(Math.atan2(k.y-p.y,k.x-p.x),p.bodyAngle))>Math.PI/3)return;
  delete p.kickPreparation;
  releaseKick(p,k.x,k.y,k.kind,target,k.origin);
- if(flight){Object.assign(flight,k.meta);if(flight.emergency599)fm599Rows[p.t].clearLaunches++;fm510Launch(flight);fm560Launch(flight);if(fm450Enabled()&&fm450Chain?.pending&&!fm450Chain.released&&flight.recycleDeadline===fm450Chain.deadline){fm450Chain.released=true;fm450Rows[p.t].launched++;}}
+ if(flight){Object.assign(flight,k.meta);if(flight.service680)fm650Rows[p.t].serviceLaunches++;if(flight.emergency599)fm599Rows[p.t].clearLaunches++;fm510Launch(flight);fm560Launch(flight);if(fm450Enabled()&&fm450Chain?.pending&&!fm450Chain.released&&flight.recycleDeadline===fm450Chain.deadline){fm450Chain.released=true;fm450Rows[p.t].launched++;}}
 }
 function clearBall(p,height=0){
  (height>0?releaseKick:kickTo)(p,clamp(p.x+direction(p.t)*(32+jxDraw('clear_length',p.id)*16),2,98),clamp(p.y+(jxDraw('clear_angle',p.id)-.5)*30,2,62),'pass');
@@ -2148,7 +2148,7 @@ function fm510ChooseAction(p){
  const boxPass=jlTrial(268,()=>pos268BoxPass(p,mates,view));
  if(boxPass){jlBranch('box_low');kickTo(p,boxPass.x,boxPass.y,'pass',boxPass.actual);report('#'+p.n+' conecta en corto con rematador');return;}
  const service=jlTrial(263,()=>pos263Service(p,mates,view));
- if(service){jlBranch('box_'+service.kind);kickTo(p,service.m.x,service.m.y,'pass',service.m.actual);
+ if(service){jlBranch('box_'+service.kind);kickTo(p,service.m.x,service.m.y,'pass',service.m.actual);const k680=kickState(p);if(k680){k680.service680={t:p.t,id:service.m.id,kind:service.kind};fm650Rows[p.t].serviceRequests++;if(k680===flight)fm650Rows[p.t].serviceLaunches++;}
   if(service.kind==='air'){const k=kickState(p);if(k){k.loft=2.6;k.endHeight=1.65;k.cross=true;}}
   report('#'+p.n+(service.kind==='air'?' centra al área':service.kind==='cutback'?' pase atrás al remate':' centro raso al área'));return;}
  const combination=jlTrial(264,()=>pos264Plan(p,mates,view));
@@ -3249,7 +3249,7 @@ function fm640Contact(p,f){
 // 0.641–0.650: a bounded recycle through currently visible links.
 // 348 is independent of 340–347. No planned movement, no waiting or blind pass.
 // A chain is credited only by matching actual launches and intended contacts.
-const fm650Row=()=>({decisions:0,loaded:0,starts:0,requests:0,launches:0,contacts:0,completed:0,intercepted:0,other:0,expired:0,cancelled:0,noLink:0,priority:0,advance:0,retention2:0,retention4:0,secondChecks:0,secondGeometry:0,secondMemory:0,secondVisibility:0,secondOffside:0,secondProfile:0,secondRisk:0,secondSpace:0,secondArrival:0,secondSafe:0,profileChecks:0,profileFlight:0,profileControl:0,profileNoOption:0,profileAngleSum:0,turnRequests:0,turnLaunched:0,turnCancelled:0,routeChecks:0,routeCandidates:0,routeStarts:0,routeChanged:0,routeNoWide:0,routeUnsafe:0,wideHoldChecks:0,wideHoldSteps:0,wideHoldRejected:0,postPassLaunch:0,postPassContact:0,postCarryAdvance:0,postChecks:0,exploitChecks:0,exploitCarry:0,exploitPass:0,exploitSafety:0,exploitNoOption:0,exploitSupportChecks:0,exploitSupportSteps:0,exploitSupportReject:0,exploitService:0,exploitServiceContact:0,postGainMax:0,postPressureSamples:0,postPressureSum:0,postForward:0,postCarry:0,postOther:0});
+const fm650Row=()=>({decisions:0,loaded:0,starts:0,requests:0,launches:0,contacts:0,completed:0,intercepted:0,other:0,expired:0,cancelled:0,noLink:0,priority:0,advance:0,retention2:0,retention4:0,secondChecks:0,secondGeometry:0,secondMemory:0,secondVisibility:0,secondOffside:0,secondProfile:0,secondRisk:0,secondSpace:0,secondArrival:0,secondSafe:0,profileChecks:0,profileFlight:0,profileControl:0,profileNoOption:0,profileAngleSum:0,turnRequests:0,turnLaunched:0,turnCancelled:0,routeChecks:0,routeCandidates:0,routeStarts:0,routeChanged:0,routeNoWide:0,routeUnsafe:0,wideHoldChecks:0,wideHoldSteps:0,wideHoldRejected:0,postPassLaunch:0,postPassContact:0,postCarryAdvance:0,postChecks:0,exploitChecks:0,exploitCarry:0,exploitPass:0,exploitSafety:0,exploitNoOption:0,exploitSupportChecks:0,exploitSupportSteps:0,exploitSupportReject:0,serviceRequests:0,serviceLaunches:0,serviceContacts:0,serviceIntercepted:0,serviceOther:0,postGainMax:0,postPressureSamples:0,postPressureSum:0,postForward:0,postCarry:0,postOther:0});
 let fm650Rows=[fm650Row(),fm650Row()],fm650Chain=null,fm650After=[],fm650Serial=0;
 function fm650End(reason){if(fm650Chain){fm650Rows[fm650Chain.t][reason]++;fm650Chain=null;}}
 function fm650Reset(clear){fm650End('cancelled');fm650After=[];if(clear){fm650Rows=[fm650Row(),fm650Row()];fm650Serial=0;}}
@@ -3265,7 +3265,8 @@ function fm650Launch(f){
  a.source=f;fm650Rows[a.t].launches++;if(a.turn)fm650Rows[a.t].turnLaunched++;
 }
 function fm650Contact(p,f){
- for(const b of fm650After)if(b.pass&&(f===b.pass||f?.supportAuditSource===b.pass)){if(p.t===b.t&&p===b.pass.target){fm650Rows[b.t].postPassContact++;if(b.service)fm650Rows[b.t].exploitServiceContact++;}b.pass=null;}
+ const service=f?.service680??f?.supportAuditSource?.service680;if(service){const r=fm650Rows[service.t];r[p.t!==service.t?'serviceIntercepted':p.id===service.id?'serviceContacts':'serviceOther']++;}
+ for(const b of fm650After)if(b.pass&&(f===b.pass||f?.supportAuditSource===b.pass)){if(p.t===b.t&&p===b.pass.target)fm650Rows[b.t].postPassContact++;b.pass=null;}
  const a=fm650Chain;if(!a)return;
  if(!a.pending||!a.source||f!==a.source&&f?.supportAuditSource!==a.source){fm650End('cancelled');return;}
  if(p.t!==a.t){fm650End('intercepted');return;}

@@ -1,3 +1,49 @@
+# Hoja de ruta vigente · auditoría 0.680 / motor principal 0.562
+
+10 de diciembre de 2026. HTML del laboratorio: blob `fc370d243b0d3c73ecdbbe01a53d50b2003f672f`, commit [baf1418](https://github.com/aanogom429-del/Fase-manager/commit/baf14181638518e8dc8e5b53a86854f0b9da4fc9). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayos exploit675 = route670 +353; exploit680 = exploit675 +354. No acumulan 340–347. Acceso directo motor=675/680 y selector.
+
+## Bloque 0.671–0.680 · aprovechamiento del lado débil
+
+- 0.671–0.673: auditoría de las primeras decisiones tras la recepción ancha. En dos casos 0.670, a ~.23 s el receptor tiene espacio percibido 12; a ~.88 s, 10.8–11 actual y 7.4 proyectado; a ~1.53 s, ~6.2 actual y ~3.3 proyectado. Elige conducir dos veces y después escanear. Los apoyos disponibles presentan perfil desfavorable o trayectoria/espacio insuficientes. El avance máximo en dos segundos es 4.93/4.95 unidades virtuales. No confundir propuesta de conducción con avance físico.
+- 0.674–0.675: modo 353, tras circuito completado y antes de 2.4 s, conserva emergencia, recuperación, portero, giro/salida de presión, paredes y construcción previa; fuera del último tercio (distancia a gol >30), elige pase progresivo visible que atraviesa oposición percibida si supera filtros de trayectoria actual/proyectada (riesgo <=2.5, separación >=3, espacio >=6, perfil <=60 grados, llegada viable). Si no, reutiliza pos261Carry con espacio actual/proyectado >=5.5 y reevalúa a .3 s frente a .65 s. Si no hay conducción y se acerca presión (espacio <=6.5), puede elegir apoyo de seguridad visible, no más de 22 unidades, espacio futuro superior en 1.5. No modifica aceleración, velocidad ni tiempos de control. Si no hay opción válida, delega en política existente.
+- 0.676–0.678: modo 354, un interior puede recibir destino de apoyo diagonal (5–13 detrás y 10–18 hacia dentro), únicamente si no existe salida de seguridad adecuada y conserva función, cercanía a destino base <=7, desplazamiento <=8, llegada estimada <=1.2 s, separación de compañeros >=7, espacio >=5.5 y trayectoria segura actual/proyectada según percepción del apoyo. No mueve pivotes, centrales, referencias de profundidad ni jugadores con equilibrio/cobertura; no fuerza pase. Es propuesta de movimiento, no recepción acreditada. No demuestra estabilidad del apoyo a largo plazo.
+- 0.679–0.680: registra avance máximo físico del receptor tras cambio, muestreo de presión, conducciones que avanzan >=5 en dos segundos y contactos de la acción siguiente. Audita por separado solicitudes, lanzamientos, contactos intencionados/intercepciones/otros receptores de la política existente de servicio al área 263 (centros rasos, pases atrás y aéreos); conserva servicio/tiro/pared y física aérea existentes. No es nuevo motor de centros ni evaluación de remate posterior.
+
+### Validación y decisión
+
+[tests/lab_exploit_autonomous_680.cjs](tests/lab_exploit_autonomous_680.cjs), commit 744915e: 89+73 = 162 comprobaciones, 36 secuencias de ocho segundos, tres presets, ambos sentidos, dos semillas (13017 y 13028), misma geometría sintética escogida en 0.670, con dos contracasos. Solo update() después de configuración inicial. No es muestra independiente.
+
+| Indicador en cuatro casos abiertos | 0.670 | 0.675 | 0.680 |
+|---|---:|---:|---:|
+| Circuitos completos | 3 | 3 | 3 |
+| Avance del receptor >=5 en 2 s | 0 | 3 | 3 |
+| Avance máximo medio (solo 3 completados) | 4.84 | 5.48 | 5.48 |
+| Continuidad a 2 s | 3 | 3 | 3 |
+| Continuidad a 4 s | 0 | 0 | 0 |
+| Contacto de pase posterior | 0 | 0 | 0 |
+| Pérdidas de ambos equipos en 4 secuencias | 0 | 4 | 4 |
+
+0.675/680: 13 elecciones de conducción en tres episodios completados, cero pases de progresión/seguridad acreditados; 0.680 cuatro pasos con destino de apoyo modificado (3+1), sin efecto adicional demostrado respecto a 0.675. No atribuir todas las pérdidas a una decisión individual: son totales de secuencia. El avance adicional no justifica promoción: persiste riesgo de posesión. En los contracasos de semilla de desarrollo se verificó ausencia de inicio; pruebas contables y finitud también en segunda semilla.
+
+[tests/lab_exploit_680.cjs](tests/lab_exploit_680.cjs), commit f2f99ca: 483 comprobaciones (3 x161), 60 secuencias de ocho segundos, cinco sistemas y ambos sentidos. 0.670 vs 0.680: buildup/medio-recuperar semilla 13029; supportEscape/alto-replegar 13030; flank/bajo-recuperar 13031. No factorial independiente. Sin inicios de cadena del equipo inicial en ninguna muestra.
+
+| Indicador | 0.670 | 0.680 |
+|---|---:|---:|
+| Pases (ambos equipos) | 109 | 109 |
+| Pérdidas (ambos equipos) | 11 | 11 |
+| Contactos con cruce geométrico (equipo inicial) | 4 | 4 |
+| Continuidad a 2 s (equipo inicial) | 32 | 32 |
+| Continuidad a 4 s (equipo inicial) | 17 | 17 |
+| Servicios al área 263: solicitudes/lanzamientos/contactos | 11/11/11 | 11/11/11 |
+
+Diez servicios por preset en flank, uno en supportEscape. No distinguir aún por tipo de servicio ni acreditar remate/gol. Regresiones: 259 PASS rechaces/blocajes/contrapresión, 71 PASS física y cobertura, 248 PASS portero (20 saques, 7/10 largos con segunda trayectoria). 1223 comprobaciones finales (162+483+578); no escenarios independientes. JavaScript con DOM simulado/adaptador de lectura, no CI Node, Safari ni despliegue Pages verificado. Pendientes geometrías independientes, factorial completo, partidos completos, centros/remates discriminados y validación externa. Conservar 0.670 como comparación de conservación y 0.675/680 experimentales.
+
+## Próximo bloque 0.681–0.690
+
+Priorizar el equilibrio entre progresión y conservación tras cambio de orientación: salida de seguridad realmente visible y ejecutable antes de cierre rival, perfil del poseedor hacia apoyo, elección anticipada de pase frente a conducción cuando la presión converge, continuidad de un único apoyo sin reajustes repetidos. Comparar 0.670/675/680 frente a una política de riesgo adaptativo; exigir avance físico y conservación a 4 s, medir pérdidas atribuibles a episodios y no solo totales. Extender pruebas a geometrías no elegidas durante desarrollo. Desglosar centro raso, pase atrás, centro aéreo, remate real y ocupación del área, manteniendo referencias y equilibrio. Mantener MP1–MP11 y etapas A–C. No promover por aumento de avance que compromete conservación.
+
+---
+
 # Hoja de ruta vigente · auditoría 0.670 / motor principal 0.562
 
 10 de diciembre de 2026. HTML del laboratorio: blob `da9213f771ab68b2590c90fd13df12bf98c9af56`, commit [5d583a9](https://github.com/aanogom429-del/Fase-manager/commit/5d583a9ded1344c1cdb45ab270a99c9726b26845). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayos route665 = profile660 +351; route670 = route665 +352. No acumulan 340–347. Acceso directo motor=665/670 y selector.

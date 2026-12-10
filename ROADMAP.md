@@ -1,3 +1,45 @@
+# Hoja de ruta vigente · auditoría 0.670 / motor principal 0.562
+
+10 de diciembre de 2026. HTML del laboratorio: blob `da9213f771ab68b2590c90fd13df12bf98c9af56`, commit [5d583a9](https://github.com/aanogom429-del/Fase-manager/commit/5d583a9ded1344c1cdb45ab270a99c9726b26845). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayos route665 = profile660 +351; route670 = route665 +352. No acumulan 340–347. Acceso directo motor=665/670 y selector.
+
+## Bloque 0.661–0.670 · primer apoyo, permanencia del receptor ancho y circuito autónomo
+
+- 0.661–0.665: modo 351 compara los primeros apoyos que ya superan los filtros de pase de 348 según su conexión geométrica con un jugador ancho del lado opuesto, observado actualmente por el poseedor. Evalúa longitud 8–32, desplazamiento transversal >=8, profundidad -16 a +12, ángulo entre entrada y salida <=150 grados, riesgo <=3, separación >=3 y espacio >=6 actuales/proyectados. Prioriza geometría viable; si no la encuentra conserva la elección anterior. No usa percepción del futuro receptor ni impone segundo pase; tras recepción, se vuelve a evaluar. Cuenta candidaturas y solicitudes reales de ruta, no confunde consultas del selector con inicios.
+- 0.666–0.670: modo 352 conserva temporalmente la posición ancha observada al iniciar la ruta, solo mientras sigue cerca (<=4), permanece en sector opuesto, está en posición reglamentaria, percibe al enlace, mantiene distancia 12–32, espacio actual/proyectado >=5.5 y separación de destinos >=7. No sustituye órdenes de cobertura/equilibrio ni portero, no teletransporta, no acerca el jugador al balón; conserva un destino, sujeto a física normal. Libera al concluir cadena o invalidar condiciones.
+- Observador de continuidad: registra primer lanzamiento y contacto intencionado posterior, además de avance longitudinal >=5 mientras mantiene el balón dentro de dos segundos. Distingue disponibilidad de acción de realización efectiva. Mantiene el límite de tres pases y cinco segundos.
+
+### Validación y decisión
+
+[tests/lab_route_autonomous_670.cjs](tests/lab_route_autonomous_670.cjs), commit 2e464ec: 87+73 = 160 comprobaciones, 36 secuencias de ocho segundos, tres presets, ambos sentidos, dos semillas (13017 y 13028), situación abierta y dos contracasos. Geometría sintética escogida durante desarrollo mediante búsqueda de configuraciones; la segunda semilla no constituye escenario independiente. Tras inicializar posiciones, se ejecuta exclusivamente update() a 1/120 s: no se llama al selector directamente, no se fuerza pase ni contacto, no se siembra estado de cadena, no se manipula reloj.
+
+| Resultado en cuatro casos abiertos | 0.660 | 0.665 | 0.670 |
+|---|---:|---:|---:|
+| Inicios | 4 | 4 | 4 |
+| Contactos de enlaces | 4 | 4 | 7 |
+| Circuitos completos | 0 | 0 | 3 |
+| Continuidad a 2 s tras completar | 0 | 0 | 3 |
+| Continuidad a 4 s tras completar | 0 | 0 | 0 |
+
+Semilla 13017: dos cambios completos, avance longitudinal de -0.402/-0.349 unidades virtuales (circulación transversal, no progresión), seis pasos de conservación del destino por caso y ninguna pérdida en las secuencias abiertas de 0.670. Semilla 13028: uno de dos completo. En las 24 secuencias de contracasos (todos los presets, ambas semillas) cero inicios de cadena. Ninguna de las cadenas completas acredita avance posterior >=5 en conducción ni recepción de un nuevo pase dirigido dentro de la ventana observada. No generalizar a otros sistemas ni confundir circuitos completos con control consolidado.
+
+[tests/lab_route_670.cjs](tests/lab_route_670.cjs), commit 42b167a: 483 comprobaciones (3 x161), 60 secuencias de doce segundos, cinco sistemas y ambos sentidos. 0.660 vs 0.670: buildup/alto-recuperar semilla 13025; supportEscape/bajo-replegar 13026; flank/alto-recuperar 13027. No factorial independiente de escena, altura y actitud. No hay inicios de cadena del equipo inicial en ninguna de las comparaciones.
+
+| Indicador | 0.660 | 0.670 |
+|---|---:|---:|
+| Pases (ambos equipos) | 148 | 149 |
+| Pérdidas (ambos equipos) | 50 | 49 |
+| Contactos con cruce geométrico (equipo inicial) | 5 | 5 |
+| Continuidad a 2 s (equipo inicial) | 46 | 46 |
+| Continuidad a 4 s (equipo inicial) | 26 | 26 |
+
+No atribuir diferencias de pases/pérdidas al mecanismo sin evidencia causal. Regresiones: 259 PASS rechaces/blocajes/contrapresión, 71 PASS física y cobertura, 248 PASS portero (20 saques, 7/10 largos con segunda trayectoria). 1221 comprobaciones finales (160+483+578); no escenarios independientes. JavaScript con DOM simulado/adaptador de lectura, no CI Node, Safari ni despliegue Pages verificado. Dos exploraciones amplias agotaron tiempo de ejecución; no se contabilizan. Casos de centro específico, factorial completo, partidos completos y validación externa pendientes. Mantener experimental: primera evidencia de circuito completo autónomo desde geometría preparada, todavía no generalizable.
+
+## Próximo bloque 0.671–0.680
+
+Priorizar generalización fuera de la geometría elegida, ampliar casos positivos/no positivos, cruzar altura y actitud, revisar inhibición por prioridades (conducción, salida de presión y perfil). Comparar 0.660/665/670 y conservar anchura sin congelar funciones. Medir acciones reales tras cambio, crear casos de progresión por banda y centros/remates, verificar conservación a 4 s y efecto sobre organización ofensiva y equilibrio defensivo. Mantener MP1–MP11 y etapas A–C. No promover por tres circuitos seleccionados.
+
+---
+
 # Hoja de ruta vigente · auditoría 0.660 / motor principal 0.562
 
 9 de diciembre de 2026. HTML del laboratorio: blob `f8867019542ece487948933a01e837be2e4c48b7`, commit [96c4a2a](https://github.com/aanogom429-del/Fase-manager/commit/96c4a2a874cad75afa0802bfa2fa04becab3a025). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayos profile656 = recycle650 +349; profile660 = profile656 +350. No acumulan 340–347. Acceso directo motor=656/660 y selector.

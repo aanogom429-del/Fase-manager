@@ -34,7 +34,7 @@ for(const t of [0,1])for(const mode of ["open","blocked","steady"]){
  e.setBall(p.x,p.y);e.seedEpisode(p);e.observeTeammates(p);e.observeRivals(p);
  const view=e.perceivedOpposition(p),future=e.projectedOpposition(p,view),known=e.knownTeammates(p),risk=e.fm690Risk(p,view,future),q=e.fm680Action(p,known,view);
  check(risk.closing===(mode!=="steady"),"closing");
- if(mode==="open"){check(q?.kind==="safety"&&q.turn&&q.m.id===central.id,"safe diagonal turn");e.fm510ChooseAction(p);check(!!p.kickPreparation?.safe690,"full policy preparation");for(let i=0;i<480;i++)e.update(1/120);}
+ if(mode==="open"){check(q?.kind==="safety"&&q.turn&&q.m.id===central.id,"safe diagonal turn");e.fm510ChooseAction(p);check(!!p.kickPreparation?.safe690,"full policy preparation");for(let i=0;i<480;i++)e.update(1/120);const post=e.get().recycle[t];check(post.postPassLaunch===1&&post.postPassContact===1,"real safety contact");check(post.retention2===1&&post.episodeLost===0,"retained in observed window");}
  else if(mode==="blocked")check(q?.kind!=="safety","no blocked outlet");
  else check(q?.kind==="carry","carry if steady");
  check(!Object.values(e.get().jmStats).some(q=>q.errors),"errors");const r=e.get().recycle[t];results.push({t,mode,risk,kind:q?.kind,turn:q?.turn,post:{...r}});

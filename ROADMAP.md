@@ -1,3 +1,43 @@
+# Hoja de ruta vigente · auditoría 0.690 / motor principal 0.562
+
+11 de diciembre de 2026. HTML del laboratorio: blob `10872308076221eb56d9654a6b9b388e4fd02797`, commit [330666f](https://github.com/aanogom429-del/Fase-manager/commit/330666f738258c2d726d10a9b5856f79418595d2). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayos risk685 = exploit680 +355; risk690 = risk685 +356. No acumulan 340–347. Acceso directo motor=685/690 y selector.
+
+## Bloque 0.681–0.690 · anticipación de presión y conservación
+
+- 0.681–0.685: modo 355 identifica reducción del espacio percibido >=2 en proyección de .5 s y espacio futuro <=8. Ante cierre, prioriza descarga visible de 6–24 unidades, avance <=3, riesgo <=2.5, separación >=3 y espacio del receptor >=6 actual/proyectado, con ventaja futura >=1.5 sobre el poseedor. Permite preparación angular hasta 110 grados (máximo .4 s, espacio suficiente), revalidando receptor visible, seguridad y tiempo en cada paso. No autoriza pases ciegos. Si no hay descarga y conducción válida, reduce objetivo al 45% y reevalúa a .2 s cuando se verifica seguridad del trayecto corto. Si no hay solución, mantiene política previa; no bloquea toda decisión heredada.
+- 0.686–0.688: modo 356 favorece conservar destino del mismo apoyo interior hasta .65 s, si sigue superando filtros existentes de movimiento, función, espacio y separación. No fuerza permanencia cuando el apoyo deja de ser viable ni mueve jugadores de equilibrio. Registra pasos de destino conservado, no distancia física ahorrada.
+- 0.689–0.690: observador de episodio clasifica pérdida por cambio de equipo, censura por interrupción/estado sin poseedor ni vuelo, y continuidad a 4 s; una secuencia terminada antes de 4 s puede quedar pendiente. Desglosa servicio 263 en centro raso, pase atrás y aéreo, solicita/lanzamientos/contactos/intercepciones/otros receptores y tiro posterior del destinatario como primera acción de golpeo en ventana de 2 s. Identidad del vuelo y marca de contacto único; no mide todos los centros de las políticas alternativas, cabeceos que eluden capture, calidad de remate o goles. No cambia física ni selección de centros.
+
+### Validación y decisión
+
+[tests/lab_risk_autonomous_690.cjs](tests/lab_risk_autonomous_690.cjs), commit 02d5abf: 162 comprobaciones (89+73), 36 secuencias de 8 s, tres presets, ambos sentidos, semillas 13017 y 13028; geometría escogida en 0.670, no independiente. Solo update() tras preparar posiciones.
+
+| Indicador en cuatro casos abiertos | 0.670 | 0.680 | 0.690 |
+|---|---:|---:|---:|
+| Circuitos completos | 3 | 3 | 3 |
+| Avance del receptor >=5 en 2 s | 0 | 3 | 3 |
+| Avance máximo medio (3 completos) | 4.84 | 5.48 | 5.60 |
+| Continuidad a 2 s | 3 | 3 | 3 |
+| Continuidad a 4 s acreditada | 0 | 0 | 0 |
+| Pérdidas observadas dentro de episodio | 0 | 3 | 3 |
+| Pérdidas totales de ambos equipos | 0 | 4 | 3 |
+
+0.670: tres episodios pendientes al final de ventana de simulación, no acreditar continuidad a 4 s ni pérdida. 0.690: nueve detecciones de cierre, seis conducciones acortadas, dos pasos de apoyo retenido, cero solicitudes de descarga en estas cadenas. Incremento de avance modesto, no mejora demostrada de conservación respecto a 0.680.
+
+[tests/lab_risk_controlled_690.cjs](tests/lab_risk_controlled_690.cjs), commit 2b6bee5: 25 PASS, seis casos espejo con recepción post-cambio sembrada, no circuito completo. Presión de 10 a 7 unidades proyectadas: dos descargas seleccionadas por política completa con preparación real y contactos intencionados mediante update() durante 4 s, continuidad a 2 s, no pérdida registrada; continuidad a 4 s todavía no acreditada en la ventana (episodio pendiente). Rechaza dos apoyos bloqueados y mantiene conducción en dos casos sin cierre. No demuestra cancelación sobrevenida ni generalización.
+
+[tests/lab_risk_geometry_690.cjs](tests/lab_risk_geometry_690.cjs), commit 4d7fa98: 33 PASS, ocho secuencias de 8 s, dos perturbaciones geométricas nuevas, ambos sentidos, semilla 13036, 0.680/0.690. Cuatro inicios por motor, cero circuitos completados y cero pérdidas totales en esta muestra. No generaliza el circuito a las nuevas geometrías.
+
+[tests/lab_risk_690.cjs](tests/lab_risk_690.cjs), commit d55dbf7: 723 comprobaciones (3 x241), 60 secuencias de 8 s, cinco sistemas, ambos sentidos. flank/medio-auto 13032, buildup/bajo-auto 13033, supportEscape/medio-replegar 13034. No factorial independiente. Por motor: 103 pases y 8 pérdidas totales, cuatro contactos con cruce geométrico, 41 continuidad a 2 s, 22 a 4 s del equipo inicial, un inicio de circuito y ninguno completo. Servicios 263 por motor: 10 rasos (10 contactos, 8 tiros posteriores), 2 aéreos (1 contacto, 1 intercepción, 1 tiro posterior), 0 pases atrás. Misma distribución en 0.680/690. No se acredita superioridad en finalización.
+
+Regresiones HTML final: 259 PASS rechaces/blocajes/contrapresión, 71 PASS física y cobertura, 248 PASS portero (20 saques, 7/10 largos con segunda trayectoria). 1521 comprobaciones finales (162+25+33+723+578). JavaScript con DOM simulado/adaptador de lectura, no CI Node, Safari ni despliegue Pages verificado. Pendientes partidos completos, factorial completo, pases atrás específicos y validación externa. Conservar ensayos independientes; no promover 0.690 por avance sin conservación.
+
+## Próximo bloque 0.691–0.700
+
+Priorizar generalización y continuidad de circuitos antes de sumar mecanismos. Auditar fracaso de primera/segunda conexión en perturbaciones, apoyo de seguridad disponible antes de recepción ancha, dirección de perfil ante presión convergente y diferencia entre intención y ejecución. Probar cancelación sobrevenida de descarga, medir episodios completos con ventana suficiente para conservación a 4 s, separar pérdida de censura y pendiente. Contrastar 0.670/680/685/690; ampliar casos de pase atrás, remate real y ocupación del área, coordinación extremo-lateral y equilibrio defensivo. Mantener MP1–MP11 y etapas A–C. No promover hasta evidencia de eficacia colectiva.
+
+---
+
 # Hoja de ruta vigente · auditoría 0.680 / motor principal 0.562
 
 10 de diciembre de 2026. HTML del laboratorio: blob `fc370d243b0d3c73ecdbbe01a53d50b2003f672f`, commit [baf1418](https://github.com/aanogom429-del/Fase-manager/commit/baf14181638518e8dc8e5b53a86854f0b9da4fc9). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayos exploit675 = route670 +353; exploit680 = exploit675 +354. No acumulan 340–347. Acceso directo motor=675/680 y selector.

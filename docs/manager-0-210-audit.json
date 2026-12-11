@@ -1,0 +1,999 @@
+{
+  "version": "0.210 internal research candidate",
+  "engine": "9c7f0fb75ec4681c4f450eaa5b29ecdd6e766d82",
+  "diagnosticEngine": "6dfa15776376d000728a351aa8c5f3c320bf4fc1",
+  "publicEngine": "05710c526fe024a9a725a4a9195c5ca7dce6ce36",
+  "protocols": {
+    "directed": "tests/manager-0-210-directed.mjs: 5 scenarios x 2 mirrored starting sides x 4 arms x 15s; 40 runs; same 4-3-3; RNG streams keyed by player IDs, no exact mirror assumption.",
+    "free": "tests/manager-0-210-free.mjs: three new seeds x 4 one-sided arms x45s; 12 runs across five formations; selected side fixed per seed, not necessarily current holder.",
+    "refinements": "tests/manager-0-210-refinements.mjs: three new seeds x four arms x30s; 12 runs; 204/207 applied to both teams; 8 synthetic guard fixtures passed."
+  },
+  "total": {
+    "runs": 64,
+    "seconds": 1500
+  },
+  "summary": {
+    "directed": {
+      "reference": {
+        "runs": 10,
+        "seconds": 149.9999999999979,
+        "attacking": {
+          "passes": 73,
+          "shots": 6,
+          "receipts": 61,
+          "progressReceipts": 18,
+          "regains": 9,
+          "losses": 10,
+          "thirdEntries": 5,
+          "boxEntries": 1,
+          "chains": 33,
+          "forwardChains": 14,
+          "pressureEpisodes": 51,
+          "pressureReached": 13,
+          "pressureDelaySum": 3.158333333333272,
+          "pressureCensored": 38
+        },
+        "defending": {
+          "passes": 48,
+          "shots": 0,
+          "receipts": 40,
+          "progressReceipts": 16,
+          "regains": 10,
+          "losses": 9,
+          "thirdEntries": 0,
+          "boxEntries": 0,
+          "chains": 19,
+          "forwardChains": 6,
+          "pressureEpisodes": 81,
+          "pressureReached": 15,
+          "pressureDelaySum": 9.000000000000224,
+          "pressureCensored": 66
+        },
+        "proposals": {},
+        "metrics": {
+          "pressDistance": {
+            "n": 261,
+            "mean": 9.481707975398857
+          },
+          "pressETA": {
+            "n": 261,
+            "mean": 1.2057701990061076
+          },
+          "coverGap": {
+            "n": 261,
+            "mean": 12.9304987041394
+          },
+          "coverGoalSide": {
+            "n": 261,
+            "mean": 0.9233716475095786
+          },
+          "coverWithin11": {
+            "n": 261,
+            "mean": 0.1839080459770115
+          },
+          "centralLaneProtected": {
+            "n": 141,
+            "mean": 0.41737588652482277
+          },
+          "gapBackMid": {
+            "n": 262,
+            "mean": 9.016934857772574
+          },
+          "gapMidFront": {
+            "n": 262,
+            "mean": 12.992176676532983
+          },
+          "width": {
+            "n": 262,
+            "mean": 47.02136916915569
+          },
+          "securityAvailable": {
+            "n": 262,
+            "mean": 0.33587786259541985
+          },
+          "continuityAvailable": {
+            "n": 262,
+            "mean": 0.10305343511450382
+          },
+          "bothAvailable": {
+            "n": 262,
+            "mean": 0.007633587786259542
+          },
+          "assignedSupportGap": {
+            "n": 254,
+            "mean": 17.26244890697258
+          },
+          "boxOccupancy": {
+            "n": 262,
+            "mean": 0.16030534351145037
+          },
+          "boxLaneCount": {
+            "n": 262,
+            "mean": 0.15648854961832062
+          }
+        },
+        "errors": 0,
+        "accounting": true,
+        "restored": true
+      },
+      "defense": {
+        "runs": 10,
+        "seconds": 149.9999999999979,
+        "attacking": {
+          "passes": 70,
+          "shots": 6,
+          "receipts": 58,
+          "progressReceipts": 18,
+          "regains": 9,
+          "losses": 10,
+          "thirdEntries": 4,
+          "boxEntries": 2,
+          "chains": 29,
+          "forwardChains": 14,
+          "pressureEpisodes": 53,
+          "pressureReached": 13,
+          "pressureDelaySum": 2.8333333333332904,
+          "pressureCensored": 40
+        },
+        "defending": {
+          "passes": 50,
+          "shots": 0,
+          "receipts": 42,
+          "progressReceipts": 16,
+          "regains": 10,
+          "losses": 9,
+          "thirdEntries": 0,
+          "boxEntries": 0,
+          "chains": 20,
+          "forwardChains": 6,
+          "pressureEpisodes": 78,
+          "pressureReached": 16,
+          "pressureDelaySum": 9.000000000000224,
+          "pressureCensored": 62
+        },
+        "proposals": {
+          "194": {
+            "accepted": 100,
+            "sameStepApplied": 32,
+            "towardDestination": 32
+          },
+          "195": {
+            "accepted": 144,
+            "sameStepApplied": 3,
+            "towardDestination": 3
+          }
+        },
+        "metrics": {
+          "pressDistance": {
+            "n": 261,
+            "mean": 9.796922091283232
+          },
+          "pressETA": {
+            "n": 261,
+            "mean": 1.2385734970989495
+          },
+          "coverGap": {
+            "n": 261,
+            "mean": 12.604547876716785
+          },
+          "coverGoalSide": {
+            "n": 261,
+            "mean": 0.9195402298850575
+          },
+          "coverWithin11": {
+            "n": 261,
+            "mean": 0.16091954022988506
+          },
+          "centralLaneProtected": {
+            "n": 137,
+            "mean": 0.44902676399026764
+          },
+          "gapBackMid": {
+            "n": 262,
+            "mean": 9.024217086170188
+          },
+          "gapMidFront": {
+            "n": 262,
+            "mean": 13.10067696590957
+          },
+          "width": {
+            "n": 262,
+            "mean": 47.3424921591382
+          },
+          "securityAvailable": {
+            "n": 262,
+            "mean": 0.2900763358778626
+          },
+          "continuityAvailable": {
+            "n": 262,
+            "mean": 0.09923664122137404
+          },
+          "bothAvailable": {
+            "n": 262,
+            "mean": 0.007633587786259542
+          },
+          "assignedSupportGap": {
+            "n": 252,
+            "mean": 16.5906208443935
+          },
+          "boxOccupancy": {
+            "n": 262,
+            "mean": 0.1717557251908397
+          },
+          "boxLaneCount": {
+            "n": 262,
+            "mean": 0.16793893129770993
+          }
+        },
+        "errors": 0,
+        "accounting": true,
+        "restored": true
+      },
+      "attack": {
+        "runs": 10,
+        "seconds": 149.9999999999979,
+        "attacking": {
+          "passes": 71,
+          "shots": 6,
+          "receipts": 57,
+          "progressReceipts": 17,
+          "regains": 11,
+          "losses": 12,
+          "thirdEntries": 5,
+          "boxEntries": 1,
+          "chains": 30,
+          "forwardChains": 13,
+          "pressureEpisodes": 52,
+          "pressureReached": 15,
+          "pressureDelaySum": 3.158333333333272,
+          "pressureCensored": 37
+        },
+        "defending": {
+          "passes": 47,
+          "shots": 0,
+          "receipts": 38,
+          "progressReceipts": 15,
+          "regains": 12,
+          "losses": 11,
+          "thirdEntries": 0,
+          "boxEntries": 0,
+          "chains": 15,
+          "forwardChains": 5,
+          "pressureEpisodes": 79,
+          "pressureReached": 15,
+          "pressureDelaySum": 8.816666666666897,
+          "pressureCensored": 64
+        },
+        "proposals": {
+          "196": {
+            "accepted": 182,
+            "sameStepApplied": 103,
+            "towardDestination": 0
+          },
+          "197": {
+            "accepted": 8,
+            "sameStepApplied": 0,
+            "towardDestination": 0
+          }
+        },
+        "metrics": {
+          "pressDistance": {
+            "n": 249,
+            "mean": 9.120297780785691
+          },
+          "pressETA": {
+            "n": 249,
+            "mean": 1.1661533242894064
+          },
+          "coverGap": {
+            "n": 249,
+            "mean": 12.891490132350011
+          },
+          "coverGoalSide": {
+            "n": 249,
+            "mean": 0.9156626506024096
+          },
+          "coverWithin11": {
+            "n": 249,
+            "mean": 0.21686746987951808
+          },
+          "centralLaneProtected": {
+            "n": 132,
+            "mean": 0.40037878787878795
+          },
+          "gapBackMid": {
+            "n": 250,
+            "mean": 9.675250751671005
+          },
+          "gapMidFront": {
+            "n": 250,
+            "mean": 13.487139468156727
+          },
+          "width": {
+            "n": 250,
+            "mean": 46.78227316439341
+          },
+          "securityAvailable": {
+            "n": 250,
+            "mean": 0.328
+          },
+          "continuityAvailable": {
+            "n": 250,
+            "mean": 0.108
+          },
+          "bothAvailable": {
+            "n": 250,
+            "mean": 0.008
+          },
+          "assignedSupportGap": {
+            "n": 240,
+            "mean": 17.562558306530647
+          },
+          "boxOccupancy": {
+            "n": 250,
+            "mean": 0.168
+          },
+          "boxLaneCount": {
+            "n": 250,
+            "mean": 0.164
+          }
+        },
+        "errors": 0,
+        "accounting": true,
+        "restored": true
+      },
+      "both": {
+        "runs": 10,
+        "seconds": 149.9999999999979,
+        "attacking": {
+          "passes": 68,
+          "shots": 6,
+          "receipts": 54,
+          "progressReceipts": 17,
+          "regains": 11,
+          "losses": 12,
+          "thirdEntries": 4,
+          "boxEntries": 2,
+          "chains": 26,
+          "forwardChains": 13,
+          "pressureEpisodes": 54,
+          "pressureReached": 15,
+          "pressureDelaySum": 2.8333333333332904,
+          "pressureCensored": 39
+        },
+        "defending": {
+          "passes": 50,
+          "shots": 0,
+          "receipts": 40,
+          "progressReceipts": 14,
+          "regains": 12,
+          "losses": 11,
+          "thirdEntries": 0,
+          "boxEntries": 0,
+          "chains": 16,
+          "forwardChains": 5,
+          "pressureEpisodes": 76,
+          "pressureReached": 16,
+          "pressureDelaySum": 8.816666666666897,
+          "pressureCensored": 60
+        },
+        "proposals": {
+          "194": {
+            "accepted": 182,
+            "sameStepApplied": 75,
+            "towardDestination": 75
+          },
+          "195": {
+            "accepted": 145,
+            "sameStepApplied": 3,
+            "towardDestination": 3
+          },
+          "196": {
+            "accepted": 171,
+            "sameStepApplied": 103,
+            "towardDestination": 0
+          }
+        },
+        "metrics": {
+          "pressDistance": {
+            "n": 249,
+            "mean": 9.450204773568036
+          },
+          "pressETA": {
+            "n": 249,
+            "mean": 1.1997714150106866
+          },
+          "coverGap": {
+            "n": 249,
+            "mean": 12.551483951841035
+          },
+          "coverGoalSide": {
+            "n": 249,
+            "mean": 0.9116465863453815
+          },
+          "coverWithin11": {
+            "n": 249,
+            "mean": 0.1927710843373494
+          },
+          "centralLaneProtected": {
+            "n": 128,
+            "mean": 0.4337239583333333
+          },
+          "gapBackMid": {
+            "n": 250,
+            "mean": 9.688503597997588
+          },
+          "gapMidFront": {
+            "n": 250,
+            "mean": 13.598121733559685
+          },
+          "width": {
+            "n": 250,
+            "mean": 47.11885743304579
+          },
+          "securityAvailable": {
+            "n": 250,
+            "mean": 0.28
+          },
+          "continuityAvailable": {
+            "n": 250,
+            "mean": 0.104
+          },
+          "bothAvailable": {
+            "n": 250,
+            "mean": 0.008
+          },
+          "assignedSupportGap": {
+            "n": 238,
+            "mean": 16.853730380732483
+          },
+          "boxOccupancy": {
+            "n": 250,
+            "mean": 0.18
+          },
+          "boxLaneCount": {
+            "n": 250,
+            "mean": 0.176
+          }
+        },
+        "errors": 0,
+        "accounting": true,
+        "restored": true
+      }
+    },
+    "free": {
+      "reference": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "attacking": {
+          "passes": 60,
+          "shots": 0,
+          "receipts": 48,
+          "progressReceipts": 24,
+          "regains": 8,
+          "losses": 8,
+          "thirdEntries": 6,
+          "boxEntries": 0,
+          "chains": 30,
+          "forwardChains": 12,
+          "pressureEpisodes": 34,
+          "pressureReached": 14,
+          "pressureDelaySum": 5.37499999999973,
+          "pressureCensored": 20
+        },
+        "defending": {
+          "passes": 32,
+          "shots": 0,
+          "receipts": 24,
+          "progressReceipts": 10,
+          "regains": 8,
+          "losses": 8,
+          "thirdEntries": 0,
+          "boxEntries": 0,
+          "chains": 13,
+          "forwardChains": 4,
+          "pressureEpisodes": 64,
+          "pressureReached": 18,
+          "pressureDelaySum": 17.483333333332855,
+          "pressureCensored": 46
+        },
+        "proposals": {},
+        "metrics": {
+          "pressDistance": {
+            "n": 315,
+            "mean": 8.498580712278365
+          },
+          "pressETA": {
+            "n": 315,
+            "mean": 1.0316308680034059
+          },
+          "coverGap": {
+            "n": 315,
+            "mean": 11.513241070224128
+          },
+          "coverGoalSide": {
+            "n": 315,
+            "mean": 0.9301587301587302
+          },
+          "coverWithin11": {
+            "n": 315,
+            "mean": 0.33015873015873015
+          },
+          "centralLaneProtected": {
+            "n": 219,
+            "mean": 0.36605783866057834
+          },
+          "gapBackMid": {
+            "n": 315,
+            "mean": 12.230547770889476
+          },
+          "gapMidFront": {
+            "n": 315,
+            "mean": 9.88058032975278
+          },
+          "width": {
+            "n": 315,
+            "mean": 43.33827563287857
+          },
+          "securityAvailable": {
+            "n": 315,
+            "mean": 0.28888888888888886
+          },
+          "continuityAvailable": {
+            "n": 315,
+            "mean": 0.07301587301587302
+          },
+          "bothAvailable": {
+            "n": 315,
+            "mean": 0.009523809523809525
+          },
+          "assignedSupportGap": {
+            "n": 288,
+            "mean": 13.865568770970599
+          },
+          "boxOccupancy": {
+            "n": 315,
+            "mean": 0.009523809523809525
+          },
+          "boxLaneCount": {
+            "n": 315,
+            "mean": 0.009523809523809525
+          }
+        },
+        "errors": 0,
+        "accounting": true,
+        "restored": true
+      },
+      "defense": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "attacking": {
+          "passes": 79,
+          "shots": 0,
+          "receipts": 72,
+          "progressReceipts": 29,
+          "regains": 7,
+          "losses": 6,
+          "thirdEntries": 5,
+          "boxEntries": 0,
+          "chains": 48,
+          "forwardChains": 12,
+          "pressureEpisodes": 31,
+          "pressureReached": 11,
+          "pressureDelaySum": 3.1166666666665255,
+          "pressureCensored": 20
+        },
+        "defending": {
+          "passes": 30,
+          "shots": 0,
+          "receipts": 24,
+          "progressReceipts": 10,
+          "regains": 6,
+          "losses": 7,
+          "thirdEntries": 0,
+          "boxEntries": 0,
+          "chains": 15,
+          "forwardChains": 4,
+          "pressureEpisodes": 84,
+          "pressureReached": 18,
+          "pressureDelaySum": 14.191666666666377,
+          "pressureCensored": 66
+        },
+        "proposals": {
+          "194": {
+            "accepted": 247,
+            "sameStepApplied": 94,
+            "towardDestination": 94
+          },
+          "195": {
+            "accepted": 589,
+            "sameStepApplied": 12,
+            "towardDestination": 10
+          }
+        },
+        "metrics": {
+          "pressDistance": {
+            "n": 342,
+            "mean": 9.134064430062008
+          },
+          "pressETA": {
+            "n": 342,
+            "mean": 1.1520889597547381
+          },
+          "coverGap": {
+            "n": 342,
+            "mean": 11.42254612346871
+          },
+          "coverGoalSide": {
+            "n": 342,
+            "mean": 0.9649122807017544
+          },
+          "coverWithin11": {
+            "n": 342,
+            "mean": 0.24853801169590642
+          },
+          "centralLaneProtected": {
+            "n": 251,
+            "mean": 0.41998671978751656
+          },
+          "gapBackMid": {
+            "n": 342,
+            "mean": 11.222018584053503
+          },
+          "gapMidFront": {
+            "n": 342,
+            "mean": 9.948133487796651
+          },
+          "width": {
+            "n": 342,
+            "mean": 44.14526950424329
+          },
+          "securityAvailable": {
+            "n": 342,
+            "mean": 0.31871345029239767
+          },
+          "continuityAvailable": {
+            "n": 342,
+            "mean": 0.06140350877192982
+          },
+          "bothAvailable": {
+            "n": 342,
+            "mean": 0.005847953216374269
+          },
+          "assignedSupportGap": {
+            "n": 329,
+            "mean": 12.443747658772779
+          },
+          "boxOccupancy": {
+            "n": 342,
+            "mean": 0.008771929824561403
+          },
+          "boxLaneCount": {
+            "n": 342,
+            "mean": 0.008771929824561403
+          }
+        },
+        "errors": 0,
+        "accounting": true,
+        "restored": true
+      },
+      "attack": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "attacking": {
+          "passes": 56,
+          "shots": 0,
+          "receipts": 42,
+          "progressReceipts": 18,
+          "regains": 12,
+          "losses": 12,
+          "thirdEntries": 5,
+          "boxEntries": 0,
+          "chains": 25,
+          "forwardChains": 7,
+          "pressureEpisodes": 39,
+          "pressureReached": 14,
+          "pressureDelaySum": 5.2249999999997385,
+          "pressureCensored": 25
+        },
+        "defending": {
+          "passes": 36,
+          "shots": 0,
+          "receipts": 25,
+          "progressReceipts": 12,
+          "regains": 12,
+          "losses": 12,
+          "thirdEntries": 0,
+          "boxEntries": 0,
+          "chains": 14,
+          "forwardChains": 4,
+          "pressureEpisodes": 60,
+          "pressureReached": 21,
+          "pressureDelaySum": 18.549999999999457,
+          "pressureCensored": 39
+        },
+        "proposals": {
+          "196": {
+            "accepted": 196,
+            "sameStepApplied": 4,
+            "towardDestination": 3
+          },
+          "197": {
+            "accepted": 8,
+            "sameStepApplied": 1,
+            "towardDestination": 1
+          }
+        },
+        "metrics": {
+          "pressDistance": {
+            "n": 323,
+            "mean": 8.087763157696614
+          },
+          "pressETA": {
+            "n": 323,
+            "mean": 0.9749835816417884
+          },
+          "coverGap": {
+            "n": 323,
+            "mean": 12.195794983669336
+          },
+          "coverGoalSide": {
+            "n": 323,
+            "mean": 0.9442724458204335
+          },
+          "coverWithin11": {
+            "n": 323,
+            "mean": 0.33436532507739936
+          },
+          "centralLaneProtected": {
+            "n": 246,
+            "mean": 0.40020325203252033
+          },
+          "gapBackMid": {
+            "n": 323,
+            "mean": 11.941114222546071
+          },
+          "gapMidFront": {
+            "n": 323,
+            "mean": 8.563471309327879
+          },
+          "width": {
+            "n": 323,
+            "mean": 44.08438044650424
+          },
+          "securityAvailable": {
+            "n": 323,
+            "mean": 0.28173374613003094
+          },
+          "continuityAvailable": {
+            "n": 323,
+            "mean": 0.08668730650154799
+          },
+          "bothAvailable": {
+            "n": 323,
+            "mean": 0.0030959752321981426
+          },
+          "assignedSupportGap": {
+            "n": 302,
+            "mean": 14.20006960686373
+          },
+          "boxOccupancy": {
+            "n": 323,
+            "mean": 0.08359133126934984
+          },
+          "boxLaneCount": {
+            "n": 323,
+            "mean": 0.08359133126934984
+          }
+        },
+        "errors": 0,
+        "accounting": true,
+        "restored": true
+      },
+      "both": {
+        "runs": 3,
+        "seconds": 134.99999999999426,
+        "attacking": {
+          "passes": 69,
+          "shots": 0,
+          "receipts": 57,
+          "progressReceipts": 27,
+          "regains": 7,
+          "losses": 8,
+          "thirdEntries": 3,
+          "boxEntries": 0,
+          "chains": 34,
+          "forwardChains": 12,
+          "pressureEpisodes": 39,
+          "pressureReached": 13,
+          "pressureDelaySum": 3.1666666666665226,
+          "pressureCensored": 26
+        },
+        "defending": {
+          "passes": 37,
+          "shots": 0,
+          "receipts": 29,
+          "progressReceipts": 11,
+          "regains": 8,
+          "losses": 7,
+          "thirdEntries": 0,
+          "boxEntries": 0,
+          "chains": 17,
+          "forwardChains": 4,
+          "pressureEpisodes": 72,
+          "pressureReached": 17,
+          "pressureDelaySum": 14.2999999999997,
+          "pressureCensored": 55
+        },
+        "proposals": {
+          "194": {
+            "accepted": 414,
+            "sameStepApplied": 150,
+            "towardDestination": 150
+          },
+          "195": {
+            "accepted": 393,
+            "sameStepApplied": 8,
+            "towardDestination": 8
+          },
+          "196": {
+            "accepted": 148,
+            "sameStepApplied": 3,
+            "towardDestination": 3
+          },
+          "197": {
+            "accepted": 8,
+            "sameStepApplied": 1,
+            "towardDestination": 1
+          }
+        },
+        "metrics": {
+          "pressDistance": {
+            "n": 301,
+            "mean": 8.51402791407042
+          },
+          "pressETA": {
+            "n": 301,
+            "mean": 0.9993434144243131
+          },
+          "coverGap": {
+            "n": 301,
+            "mean": 11.362427358996484
+          },
+          "coverGoalSide": {
+            "n": 301,
+            "mean": 0.9667774086378738
+          },
+          "coverWithin11": {
+            "n": 301,
+            "mean": 0.29900332225913623
+          },
+          "centralLaneProtected": {
+            "n": 224,
+            "mean": 0.4203869047619048
+          },
+          "gapBackMid": {
+            "n": 301,
+            "mean": 12.046564936528972
+          },
+          "gapMidFront": {
+            "n": 301,
+            "mean": 9.036824433640579
+          },
+          "width": {
+            "n": 301,
+            "mean": 43.65705464262345
+          },
+          "securityAvailable": {
+            "n": 301,
+            "mean": 0.3089700996677741
+          },
+          "continuityAvailable": {
+            "n": 301,
+            "mean": 0.04983388704318937
+          },
+          "bothAvailable": {
+            "n": 301,
+            "mean": 0.0033222591362126247
+          },
+          "assignedSupportGap": {
+            "n": 290,
+            "mean": 14.763015971841378
+          },
+          "boxOccupancy": {
+            "n": 301,
+            "mean": 0.009966777408637873
+          },
+          "boxLaneCount": {
+            "n": 301,
+            "mean": 0.009966777408637873
+          }
+        },
+        "errors": 0,
+        "accounting": true,
+        "restored": true
+      }
+    },
+    "refinements": {
+      "global": {
+        "runs": 3,
+        "seconds": 89.99999999999682,
+        "passes": 60,
+        "shots": 0,
+        "losses": 9,
+        "thirdEntries": 4,
+        "boxEntries": 0,
+        "progress": 15,
+        "changes": {
+          "204": 0,
+          "207": 0
+        },
+        "errors": 0,
+        "restored": true
+      },
+      "coverage": {
+        "runs": 3,
+        "seconds": 89.99999999999682,
+        "passes": 63,
+        "shots": 1,
+        "losses": 9,
+        "thirdEntries": 2,
+        "boxEntries": 1,
+        "progress": 22,
+        "changes": {
+          "204": 1249,
+          "207": 0
+        },
+        "errors": 0,
+        "restored": true
+      },
+      "complement": {
+        "runs": 3,
+        "seconds": 89.99999999999682,
+        "passes": 63,
+        "shots": 0,
+        "losses": 11,
+        "thirdEntries": 2,
+        "boxEntries": 0,
+        "progress": 20,
+        "changes": {
+          "204": 0,
+          "207": 3
+        },
+        "errors": 0,
+        "restored": true
+      },
+      "both": {
+        "runs": 3,
+        "seconds": 89.99999999999682,
+        "passes": 63,
+        "shots": 1,
+        "losses": 10,
+        "thirdEntries": 2,
+        "boxEntries": 1,
+        "progress": 22,
+        "changes": {
+          "204": 1260,
+          "207": 3
+        },
+        "errors": 0,
+        "restored": true
+      }
+    }
+  },
+  "regression": {
+    "passiveDiagnosticParity": 30,
+    "disabledCandidateParity": 18,
+    "recorderSamples": 93,
+    "guardFixtures": 8,
+    "browser": "CI #134 success https://github.com/aanogom429-del/Fase-manager/actions/runs/46222255764"
+  },
+  "limitations": [
+    "Directed/free instrumentation is test-only; 120Hz bounds and finite checks, 5Hz geometry. Actual engine counters reconciled for passes/shots/turnovers (52/52 runs). Refinement checks at 5Hz only.",
+    "Designated attacking/defending sides fixed per trial; roles can change during play. The spatial metrics use frames with designated attack in possession. Pressure episode proximity threshold 2.8 internal units, not measured pressure intensity, right-censored on loss of control. Pressure delay mean among reached episodes only.",
+    "Same-step applied means current proposal equals destination passed to actual player integrator after delays and arbitration; does not attribute later cached targets, does not imply unique actions or causal benefit. Movement toward destination is one-step distance decrease only.",
+    "A-B-C chains are consecutive observed same-team ground-pass receipts within 3s, not proof of tactical intent; restart boundaries not separately excluded by chain counter.",
+    "Support availability is an operational proxy with front/back, local perception and lane/space thresholds, not expert-labelled phase spaces. No independent match validation. 0.205, 0.206, 0.208, 0.209 are diagnostic work, not new complete active policies."
+  ],
+  "decision": "Keep 204/207 experimental and disabled; no release or change to public simulator. Directed treatment shows no extra shots by designated attack, little defensive improvement; complementary support availability rare. 204 accepted repeatedly but 207 very rare and no robust offensive gain. Investigate persistent applied destinations, actual cover/press episodes, alternative support availability and context-specific outcomes before promotion. No new real data required for internal work; unseen matches and expert annotation still needed for external validation."
+}

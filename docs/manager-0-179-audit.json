@@ -1,0 +1,161 @@
+{
+  "version": "Manager 0.179 experimental / Tracking 1.81",
+  "source": "3e9b458b2c8a294742ef151c4d06f45a079cc20f",
+  "main": "474c0f28d14d19d6bcf9b26b287142b0543fe769",
+  "summary": {
+    "all": {
+      "runs": 26,
+      "seconds": 264,
+      "passes": 220,
+      "progressReceipts": 78,
+      "receipts": 178,
+      "intended": 149,
+      "waitDecisions": 278,
+      "closedWaitSeconds": 42.43333333333285,
+      "chains": 87,
+      "forwardChains": 41,
+      "shots": 18,
+      "goals": 2,
+      "saved": 11,
+      "out": 5,
+      "turnovers": 33,
+      "safe": true
+    },
+    "combined": {
+      "baseline": {
+        "runs": 5,
+        "seconds": 60,
+        "passes": 49,
+        "progressReceipts": 14,
+        "receipts": 41,
+        "intended": 34,
+        "waitDecisions": 72,
+        "closedWaitSeconds": 10.608333333333283,
+        "chains": 23,
+        "forwardChains": 9,
+        "shots": 3,
+        "goals": 1,
+        "saved": 1,
+        "out": 1,
+        "turnovers": 4,
+        "safe": true
+      },
+      "trial": {
+        "runs": 5,
+        "seconds": 60,
+        "passes": 54,
+        "progressReceipts": 19,
+        "receipts": 47,
+        "intended": 39,
+        "waitDecisions": 74,
+        "closedWaitSeconds": 10.925000000000004,
+        "chains": 25,
+        "forwardChains": 13,
+        "shots": 3,
+        "goals": 1,
+        "saved": 1,
+        "out": 1,
+        "turnovers": 4,
+        "safe": true
+      }
+    },
+    "continuity": {
+      "baseline": {
+        "runs": 4,
+        "seconds": 60,
+        "passes": 53,
+        "progressReceipts": 19,
+        "receipts": 39,
+        "intended": 32,
+        "waitDecisions": 57,
+        "closedWaitSeconds": 9.024999999999789,
+        "chains": 19,
+        "forwardChains": 8,
+        "shots": 2,
+        "goals": 0,
+        "saved": 1,
+        "out": 1,
+        "turnovers": 10,
+        "safe": true
+      },
+      "trial": {
+        "runs": 4,
+        "seconds": 60,
+        "passes": 48,
+        "progressReceipts": 18,
+        "receipts": 38,
+        "intended": 31,
+        "waitDecisions": 48,
+        "closedWaitSeconds": 7.599999999999789,
+        "chains": 20,
+        "forwardChains": 11,
+        "shots": 2,
+        "goals": 0,
+        "saved": 1,
+        "out": 1,
+        "turnovers": 8,
+        "safe": true
+      }
+    },
+    "shot": {
+      "baseline": {
+        "runs": 4,
+        "seconds": 12,
+        "passes": 8,
+        "progressReceipts": 4,
+        "receipts": 7,
+        "intended": 7,
+        "waitDecisions": 11,
+        "closedWaitSeconds": 1.7416666666666611,
+        "chains": 0,
+        "forwardChains": 0,
+        "shots": 4,
+        "goals": 0,
+        "saved": 3,
+        "out": 1,
+        "turnovers": 3,
+        "safe": true
+      },
+      "trial": {
+        "runs": 4,
+        "seconds": 12,
+        "passes": 8,
+        "progressReceipts": 4,
+        "receipts": 6,
+        "intended": 6,
+        "waitDecisions": 16,
+        "closedWaitSeconds": 2.533333333333325,
+        "chains": 0,
+        "forwardChains": 0,
+        "shots": 4,
+        "goals": 0,
+        "saved": 4,
+        "out": 0,
+        "turnovers": 4,
+        "safe": true
+      }
+    },
+    "combinedChanges": {
+      "172": 1,
+      "173": 7,
+      "174": 18,
+      "176": 0,
+      "177": 0
+    },
+    "continuityChanges": 5,
+    "shotChanges": 1
+  },
+  "method": "Five synthetic scenario pairs, 12s each; four new paired continuity replications, 15s each; four paired open-shot replications, 3s each. Separate pseudorandom streams by action family and actor in seeded laboratory. Repeated executions within one family remain context-dependent; not a fully coupled counterfactual. Normal play unseeded, guided preserves old RNG. Chain counts actual successive same-team ground-pass captures by three distinct players within 3s, not evidence of deliberate third-man intent. Wait duration counts closed intervals only; shot outcome recorded at legal goal or subsequent capture/exit/censor. Control angle acceptance counts may include unchanged angles. No independent real-match validation. Sixteen previously available scenarios/modes remain internal; no new active mode approved. Regression 4 scenarios x13 checkpoints exact parity on/off, pause and reset. Five specific unit checks passed.",
+  "gate": {
+    "active": [],
+    "reasons": {
+      "168": "one additional early shot in 4 new pairs; no goals in either arm, no improvement",
+      "172": "one accepted intervention in joint test",
+      "173": "five accepted isolated proposals across four new pairs; fewer progressive receipts; no shooting gain; no robust activation",
+      "174": "accepted receiving profile proposals may equal current target, no isolated gain established",
+      "176": "no accepted timed runs",
+      "177": "no accepted line-breaking alternative"
+    }
+  },
+  "limitations": "0.175 monitors A-B-C chains; no explicit active third-man coordination. 0.178 measures shot outcomes; no calibrated xG. 0.179 consolidates monitoring and seeded lab, not total active integration. Chromium updated, status pending at time of audit. Main unchanged."
+}

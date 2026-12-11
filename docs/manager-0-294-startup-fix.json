@@ -1,0 +1,33 @@
+{
+  "previous": {
+    "ok": false,
+    "error": "Cannot set properties of null (setting 'value')"
+  },
+  "fixed": {
+    "ok": true,
+    "scene": "trap",
+    "seed": "13001"
+  },
+  "frameMock": [
+    {
+      "preset": "coach292",
+      "seconds": 2.9833333333333254,
+      "movement": 14.699337779907603,
+      "running": true
+    },
+    {
+      "preset": "coach294",
+      "seconds": 2.9833333333333254,
+      "movement": 15.236493264894403,
+      "running": true
+    },
+    {
+      "preset": "position",
+      "seconds": 2.9833333333333254,
+      "movement": 46.17163140249987,
+      "running": true
+    }
+  ],
+  "commit": "666c5a212ec0232bf26cbb80386ad9dfeeeb9697",
+  "limitations": "Strict attached-node fixture for the actual layout fragment; frame loop tested in numerical mock DOM. Not full browser or deployed Pages verification."
+}

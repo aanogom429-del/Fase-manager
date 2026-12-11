@@ -1,0 +1,164 @@
+{
+  "version": "Manager 0.189 / Tracking 1.91",
+  "source": "77011b8bb3e5a2e618e1ab34fddcf23d28b88e45",
+  "stableBase": "474c0f28d14d19d6bcf9b26b287142b0543fe769",
+  "summary": {
+    "initial": {
+      "original": {
+        "runs": 3,
+        "seconds": 120,
+        "kin": 1.6674181180004612,
+        "spatial": 0.10398267244288911,
+        "width": 42.140709227208426,
+        "depth": 51.239883179980644,
+        "passes": 127,
+        "shots": 1,
+        "turnovers": 30,
+        "contacts": 126,
+        "intended": 87,
+        "changes": {
+          "153": 0,
+          "158": 0,
+          "173": 0
+        },
+        "safe": true
+      },
+      "global": {
+        "runs": 3,
+        "seconds": 120,
+        "kin": 0.5739860472086836,
+        "spatial": 0.1075686639350969,
+        "width": 45.071370535721634,
+        "depth": 48.71013913053124,
+        "passes": 77,
+        "shots": 1,
+        "turnovers": 12,
+        "contacts": 67,
+        "intended": 52,
+        "changes": {
+          "153": 0,
+          "158": 0,
+          "173": 0
+        },
+        "safe": true
+      },
+      "roles": {
+        "runs": 3,
+        "seconds": 120,
+        "kin": 0.5618710462091449,
+        "spatial": 0.10289813663647658,
+        "width": 43.02447551624888,
+        "depth": 58.86648494558492,
+        "passes": 84,
+        "shots": 0,
+        "turnovers": 19,
+        "contacts": 75,
+        "intended": 47,
+        "changes": {
+          "153": 0,
+          "158": 0,
+          "173": 0
+        },
+        "safe": true
+      },
+      "hybrid": {
+        "runs": 3,
+        "seconds": 120,
+        "kin": 0.576630790428704,
+        "spatial": 0.09377736559671894,
+        "width": 45.56615767590163,
+        "depth": 50.57991559326931,
+        "passes": 105,
+        "shots": 0,
+        "turnovers": 9,
+        "contacts": 101,
+        "intended": 71,
+        "changes": {
+          "153": 128,
+          "158": 0,
+          "173": 19
+        },
+        "safe": true
+      }
+    },
+    "replication": {
+      "global": {
+        "runs": 3,
+        "seconds": 135,
+        "kin": 0.5798296650094158,
+        "spatial": 0.1250092861567196,
+        "width": 44.06032309764436,
+        "depth": 46.91501968606273,
+        "passes": 114,
+        "shots": 1,
+        "turnovers": 15,
+        "contacts": 104,
+        "intended": 69,
+        "changes": {
+          "153": 0,
+          "158": 0,
+          "173": 0
+        },
+        "safe": true
+      },
+      "hybrid": {
+        "runs": 3,
+        "seconds": 135,
+        "kin": 0.577327134872556,
+        "spatial": 0.09779538902239902,
+        "width": 45.59374967177077,
+        "depth": 46.386821830317295,
+        "passes": 108,
+        "shots": 0,
+        "turnovers": 14,
+        "contacts": 102,
+        "intended": 75,
+        "changes": {
+          "153": 542,
+          "158": 0,
+          "173": 15
+        },
+        "safe": true
+      }
+    },
+    "all": {
+      "runs": 18,
+      "seconds": 750,
+      "kin": 0.7561771336214942,
+      "spatial": 0.10517191896505004,
+      "width": 44.24279762074929,
+      "depth": 50.44971072762436,
+      "passes": 615,
+      "shots": 3,
+      "turnovers": 99,
+      "contacts": 575,
+      "intended": 401,
+      "changes": {
+        "153": 670,
+        "158": 0,
+        "173": 34
+      },
+      "safe": true
+    }
+  },
+  "scope": {
+    "0.180": "Inventory and activation review of existing components",
+    "0.181": "6 ×40s original/global seeded free-play tests",
+    "0.182": "Width/depth comparison; no new width steering admitted",
+    "0.183": "Support and continuity assessment; prior lateral support remains optional; no new pair steering admitted",
+    "0.184": "Reuse existing bounded rupture 0.153 in explicit optional trial",
+    "0.185": "Causal access 0.158: zero intervention in extended combined trials, not promoted",
+    "0.186": "Receiver scoring remains shadow; no new active policy",
+    "0.187": "Compare offensive production; no shot gain",
+    "0.188": "6 ×40s role/hybrid plus 6 ×45s replication of rupture+continuity without 158; original/global reference matched by seed",
+    "0.189": "Unified UI with general calibrated preset, explicit optional active 153+173 trial, default original; rollback tested"
+  },
+  "method": "18 free-play runs, five formations across seeds. Initial three seeds × four configurations ×40s and three additional seeds × two configurations ×45s. Seeded by action family and actor; not fully coupled counterfactual after divergence. Metrics are means of run losses against DFL distributions, not pooled. Proposal counts not distinct events. No independent real match or expert validation. Original-to-candidate exact parity, observer on/off, four scenarios ×13 checkpoints, pause/reset passed; four unified preset checks passed. Final browser CI pending.",
+  "release": {
+    "default": "original",
+    "available": "general calibration and observers; role calibration and lateral support optional as before; active 153+173 opt-in explicitly experimental",
+    "blocked": "other unvalidated tactical modes, including causal interception, active receiver prediction and shot policies",
+    "neural": "local trained JSON import for observation only",
+    "decision": "No claim of full active or scientific validation; optional combined trial improves some aggregate indicators but does not increase shots."
+  }
+}

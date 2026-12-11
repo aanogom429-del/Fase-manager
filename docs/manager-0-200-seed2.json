@@ -1,0 +1,698 @@
+[
+  {
+    "seed": 8231,
+    "mode": "global",
+    "seconds": 59.999999999997236,
+    "samples": 300,
+    "eligible": 197,
+    "box": 9,
+    "zones": {
+      "defensive": {
+        "frames": 41,
+        "widthPoss": {
+          "n": 41,
+          "sum": 1540.0627863470609
+        },
+        "depthPoss": {
+          "n": 41,
+          "sum": 846.5922236620863
+        },
+        "widthDef": {
+          "n": 41,
+          "sum": 1698.6914458827055
+        },
+        "depthDef": {
+          "n": 41,
+          "sum": 1311.5304623827558
+        },
+        "nearestMate": {
+          "n": 820,
+          "sum": 6945.1542948461865
+        },
+        "nearestRival": {
+          "n": 820,
+          "sum": 8824.688765869145
+        },
+        "carrierPressure": {
+          "n": 41,
+          "sum": 410.2024523784804
+        },
+        "supportAngle": {
+          "n": 41,
+          "sum": 3650.5642036726995
+        },
+        "supportDistance": {
+          "n": 41,
+          "sum": 450.8909414989845
+        }
+      },
+      "middle": {
+        "frames": 127,
+        "widthPoss": {
+          "n": 127,
+          "sum": 5468.011289516668
+        },
+        "depthPoss": {
+          "n": 127,
+          "sum": 4415.893808307788
+        },
+        "widthDef": {
+          "n": 127,
+          "sum": 5148.614754030503
+        },
+        "depthDef": {
+          "n": 127,
+          "sum": 3784.477745207574
+        },
+        "nearestMate": {
+          "n": 2540,
+          "sum": 24590.879677112218
+        },
+        "nearestRival": {
+          "n": 2540,
+          "sum": 31527.285309970528
+        },
+        "carrierPressure": {
+          "n": 127,
+          "sum": 895.4052382601412
+        },
+        "supportAngle": {
+          "n": 127,
+          "sum": 9633.622852714292
+        },
+        "supportDistance": {
+          "n": 127,
+          "sum": 1610.7158998951277
+        }
+      },
+      "attacking": {
+        "frames": 29,
+        "widthPoss": {
+          "n": 29,
+          "sum": 1285.5975548342883
+        },
+        "depthPoss": {
+          "n": 29,
+          "sum": 893.3748522091221
+        },
+        "widthDef": {
+          "n": 29,
+          "sum": 1154.6531206189989
+        },
+        "depthDef": {
+          "n": 29,
+          "sum": 637.2634957847506
+        },
+        "nearestMate": {
+          "n": 580,
+          "sum": 5241.085972405388
+        },
+        "nearestRival": {
+          "n": 580,
+          "sum": 5743.543588722259
+        },
+        "carrierPressure": {
+          "n": 29,
+          "sum": 210.97835632792726
+        },
+        "supportAngle": {
+          "n": 29,
+          "sum": 2420.5169217544344
+        },
+        "supportDistance": {
+          "n": 29,
+          "sum": 420.2881068868311
+        }
+      }
+    },
+    "shots": 2,
+    "passes": 43,
+    "turnovers": 11,
+    "progress": 13,
+    "thirdEntries": 2,
+    "boxEntries": 1,
+    "joint": {
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "194": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "195": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "196": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "197": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "invalid": 0,
+    "errors": 0,
+    "restored": true
+  },
+  {
+    "seed": 8231,
+    "mode": "pressure",
+    "seconds": 59.999999999997236,
+    "samples": 300,
+    "eligible": 206,
+    "box": 1,
+    "zones": {
+      "defensive": {
+        "frames": 99,
+        "widthPoss": {
+          "n": 99,
+          "sum": 4670.0797103174045
+        },
+        "depthPoss": {
+          "n": 99,
+          "sum": 2868.6785667926883
+        },
+        "widthDef": {
+          "n": 99,
+          "sum": 3725.723030364488
+        },
+        "depthDef": {
+          "n": 99,
+          "sum": 2611.215553230762
+        },
+        "nearestMate": {
+          "n": 1980,
+          "sum": 17641.02076233939
+        },
+        "nearestRival": {
+          "n": 1980,
+          "sum": 19183.78440685421
+        },
+        "carrierPressure": {
+          "n": 99,
+          "sum": 836.7287059906258
+        },
+        "supportAngle": {
+          "n": 99,
+          "sum": 6940.953021906618
+        },
+        "supportDistance": {
+          "n": 99,
+          "sum": 911.7100383520401
+        }
+      },
+      "middle": {
+        "frames": 101,
+        "widthPoss": {
+          "n": 101,
+          "sum": 4266.002684484298
+        },
+        "depthPoss": {
+          "n": 101,
+          "sum": 3659.401145306871
+        },
+        "widthDef": {
+          "n": 101,
+          "sum": 4042.6341306838017
+        },
+        "depthDef": {
+          "n": 101,
+          "sum": 3006.3691335668855
+        },
+        "nearestMate": {
+          "n": 2020,
+          "sum": 20596.264516707248
+        },
+        "nearestRival": {
+          "n": 2020,
+          "sum": 26858.39308872712
+        },
+        "carrierPressure": {
+          "n": 101,
+          "sum": 701.0723375850098
+        },
+        "supportAngle": {
+          "n": 101,
+          "sum": 6246.303026036806
+        },
+        "supportDistance": {
+          "n": 101,
+          "sum": 1441.5467544151543
+        }
+      },
+      "attacking": {
+        "frames": 6,
+        "widthPoss": {
+          "n": 6,
+          "sum": 226.85189344422434
+        },
+        "depthPoss": {
+          "n": 6,
+          "sum": 173.8094705710965
+        },
+        "widthDef": {
+          "n": 6,
+          "sum": 288.2822573111813
+        },
+        "depthDef": {
+          "n": 6,
+          "sum": 206.74962693787876
+        },
+        "nearestMate": {
+          "n": 120,
+          "sum": 1088.5803503850157
+        },
+        "nearestRival": {
+          "n": 120,
+          "sum": 1011.6874484414055
+        },
+        "carrierPressure": {
+          "n": 6,
+          "sum": 18.85611365434112
+        },
+        "supportAngle": {
+          "n": 6,
+          "sum": 582.9897341084443
+        },
+        "supportDistance": {
+          "n": 6,
+          "sum": 82.17240742027182
+        }
+      }
+    },
+    "shots": 1,
+    "passes": 48,
+    "turnovers": 5,
+    "progress": 16,
+    "thirdEntries": 0,
+    "boxEntries": 0,
+    "joint": {
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "194": {
+        "checks": 3308,
+        "changes": 276,
+        "rejects": 3032,
+        "errors": 0
+      },
+      "195": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "196": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "197": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "invalid": 0,
+    "errors": 0,
+    "restored": true
+  },
+  {
+    "seed": 8231,
+    "mode": "cover",
+    "seconds": 59.999999999997236,
+    "samples": 300,
+    "eligible": 194,
+    "box": 0,
+    "zones": {
+      "defensive": {
+        "frames": 50,
+        "widthPoss": {
+          "n": 50,
+          "sum": 2058.3996745357713
+        },
+        "depthPoss": {
+          "n": 50,
+          "sum": 1268.3914023555938
+        },
+        "widthDef": {
+          "n": 50,
+          "sum": 1957.07880177471
+        },
+        "depthDef": {
+          "n": 50,
+          "sum": 1493.6523064971987
+        },
+        "nearestMate": {
+          "n": 1000,
+          "sum": 8049.48920679733
+        },
+        "nearestRival": {
+          "n": 1000,
+          "sum": 11120.812387055017
+        },
+        "carrierPressure": {
+          "n": 50,
+          "sum": 481.5425659466788
+        },
+        "supportAngle": {
+          "n": 50,
+          "sum": 2917.8649295810865
+        },
+        "supportDistance": {
+          "n": 50,
+          "sum": 413.4583601413923
+        }
+      },
+      "middle": {
+        "frames": 79,
+        "widthPoss": {
+          "n": 79,
+          "sum": 3817.1335003676854
+        },
+        "depthPoss": {
+          "n": 79,
+          "sum": 3001.8613274697573
+        },
+        "widthDef": {
+          "n": 79,
+          "sum": 3223.2368744163637
+        },
+        "depthDef": {
+          "n": 79,
+          "sum": 2218.340116631403
+        },
+        "nearestMate": {
+          "n": 1580,
+          "sum": 16797.295102903186
+        },
+        "nearestRival": {
+          "n": 1580,
+          "sum": 21189.751898314382
+        },
+        "carrierPressure": {
+          "n": 79,
+          "sum": 755.3367142837977
+        },
+        "supportAngle": {
+          "n": 79,
+          "sum": 4909.623254277658
+        },
+        "supportDistance": {
+          "n": 79,
+          "sum": 1125.3050661348843
+        }
+      },
+      "attacking": {
+        "frames": 65,
+        "widthPoss": {
+          "n": 65,
+          "sum": 3044.5459219407803
+        },
+        "depthPoss": {
+          "n": 65,
+          "sum": 2246.2148513377733
+        },
+        "widthDef": {
+          "n": 65,
+          "sum": 2404.544588282724
+        },
+        "depthDef": {
+          "n": 65,
+          "sum": 1559.7063244493456
+        },
+        "nearestMate": {
+          "n": 1300,
+          "sum": 11913.625214851394
+        },
+        "nearestRival": {
+          "n": 1300,
+          "sum": 16714.07260343356
+        },
+        "carrierPressure": {
+          "n": 65,
+          "sum": 465.0155219295452
+        },
+        "supportAngle": {
+          "n": 65,
+          "sum": 4489.758997694862
+        },
+        "supportDistance": {
+          "n": 65,
+          "sum": 1169.3084133700618
+        }
+      }
+    },
+    "shots": 2,
+    "passes": 43,
+    "turnovers": 7,
+    "progress": 17,
+    "thirdEntries": 5,
+    "boxEntries": 0,
+    "joint": {
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "194": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "195": {
+        "checks": 4433,
+        "changes": 38,
+        "rejects": 4395,
+        "errors": 0
+      },
+      "196": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "197": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "invalid": 0,
+    "errors": 0,
+    "restored": true
+  },
+  {
+    "seed": 8231,
+    "mode": "combined",
+    "seconds": 59.999999999997236,
+    "samples": 300,
+    "eligible": 212,
+    "box": 0,
+    "zones": {
+      "defensive": {
+        "frames": 88,
+        "widthPoss": {
+          "n": 88,
+          "sum": 3469.1987691157883
+        },
+        "depthPoss": {
+          "n": 88,
+          "sum": 2475.70376529761
+        },
+        "widthDef": {
+          "n": 88,
+          "sum": 3325.3895911368004
+        },
+        "depthDef": {
+          "n": 88,
+          "sum": 2575.964113985243
+        },
+        "nearestMate": {
+          "n": 1760,
+          "sum": 14344.094768090215
+        },
+        "nearestRival": {
+          "n": 1760,
+          "sum": 15845.882591119163
+        },
+        "carrierPressure": {
+          "n": 88,
+          "sum": 867.1470064467942
+        },
+        "supportAngle": {
+          "n": 88,
+          "sum": 6332.829064018346
+        },
+        "supportDistance": {
+          "n": 88,
+          "sum": 765.7786518760244
+        }
+      },
+      "middle": {
+        "frames": 105,
+        "widthPoss": {
+          "n": 105,
+          "sum": 4656.9962294275065
+        },
+        "depthPoss": {
+          "n": 105,
+          "sum": 3441.885548454531
+        },
+        "widthDef": {
+          "n": 105,
+          "sum": 4310.870872720233
+        },
+        "depthDef": {
+          "n": 105,
+          "sum": 3169.4793516745117
+        },
+        "nearestMate": {
+          "n": 2100,
+          "sum": 21084.654461583195
+        },
+        "nearestRival": {
+          "n": 2100,
+          "sum": 26320.2424804838
+        },
+        "carrierPressure": {
+          "n": 105,
+          "sum": 758.722505821175
+        },
+        "supportAngle": {
+          "n": 105,
+          "sum": 7289.332866012596
+        },
+        "supportDistance": {
+          "n": 105,
+          "sum": 1461.597405939238
+        }
+      },
+      "attacking": {
+        "frames": 19,
+        "widthPoss": {
+          "n": 19,
+          "sum": 765.7848807413826
+        },
+        "depthPoss": {
+          "n": 19,
+          "sum": 488.6239950623349
+        },
+        "widthDef": {
+          "n": 19,
+          "sum": 798.0694036586401
+        },
+        "depthDef": {
+          "n": 19,
+          "sum": 534.6942183687534
+        },
+        "nearestMate": {
+          "n": 380,
+          "sum": 3175.547499277208
+        },
+        "nearestRival": {
+          "n": 380,
+          "sum": 2752.520836324785
+        },
+        "carrierPressure": {
+          "n": 19,
+          "sum": 86.29906174224591
+        },
+        "supportAngle": {
+          "n": 19,
+          "sum": 1570.8837020938365
+        },
+        "supportDistance": {
+          "n": 19,
+          "sum": 208.26126093975813
+        }
+      }
+    },
+    "shots": 1,
+    "passes": 52,
+    "turnovers": 9,
+    "progress": 15,
+    "thirdEntries": 0,
+    "boxEntries": 0,
+    "joint": {
+      "176": {
+        "checks": 141,
+        "changes": 0,
+        "rejects": 141,
+        "errors": 0
+      },
+      "177": {
+        "checks": 27,
+        "changes": 0,
+        "rejects": 27,
+        "errors": 0
+      },
+      "194": {
+        "checks": 3589,
+        "changes": 65,
+        "rejects": 3524,
+        "errors": 0
+      },
+      "195": {
+        "checks": 5891,
+        "changes": 192,
+        "rejects": 5699,
+        "errors": 0
+      },
+      "196": {
+        "checks": 8624,
+        "changes": 40,
+        "rejects": 8584,
+        "errors": 0
+      },
+      "197": {
+        "checks": 2309,
+        "changes": 11,
+        "rejects": 2298,
+        "errors": 0
+      }
+    },
+    "invalid": 0,
+    "errors": 0,
+    "restored": true
+  }
+]

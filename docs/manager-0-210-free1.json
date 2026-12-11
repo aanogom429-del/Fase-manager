@@ -1,0 +1,3007 @@
+[
+  {
+    "case": "free",
+    "blue": "4-4-2",
+    "red": "3-4-3",
+    "side": 1,
+    "mode": "reference",
+    "seed": 9311,
+    "seconds": 44.99999999999809,
+    "score": [
+      0,
+      0
+    ],
+    "teams": [
+      {
+        "passes": 10,
+        "shots": 0,
+        "receipts": 6,
+        "progressReceipts": 4,
+        "regains": 3,
+        "losses": 4,
+        "thirdEntries": 0,
+        "boxEntries": 0,
+        "chains": 4,
+        "forwardChains": 2,
+        "pressureEpisodes": 30,
+        "pressureReached": 9,
+        "pressureDelaySum": 4.84166666666653,
+        "pressureCensored": 21
+      },
+      {
+        "passes": 28,
+        "shots": 0,
+        "receipts": 24,
+        "progressReceipts": 11,
+        "regains": 4,
+        "losses": 3,
+        "thirdEntries": 2,
+        "boxEntries": 0,
+        "chains": 16,
+        "forwardChains": 6,
+        "pressureEpisodes": 10,
+        "pressureReached": 5,
+        "pressureDelaySum": 1.8499999999999308,
+        "pressureCensored": 5
+      }
+    ],
+    "players": {
+      "1": {
+        "team": 0,
+        "role": "fullback",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "2": {
+        "team": 0,
+        "role": "centreBack",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "4": {
+        "team": 0,
+        "role": "fullback",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 2,
+        "losses": 0
+      },
+      "5": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "6": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "7": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 1,
+        "losses": 0
+      },
+      "9": {
+        "team": 0,
+        "role": "striker",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "10": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "12": {
+        "team": 1,
+        "role": "centreBack",
+        "formation": "3-4-3",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "13": {
+        "team": 1,
+        "role": "centreBack",
+        "formation": "3-4-3",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "14": {
+        "team": 1,
+        "role": "centreBack",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      },
+      "15": {
+        "team": 1,
+        "role": "fullback",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      },
+      "16": {
+        "team": 1,
+        "role": "midfielder",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      },
+      "17": {
+        "team": 1,
+        "role": "midfielder",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      },
+      "18": {
+        "team": 1,
+        "role": "winger",
+        "formation": "3-4-3",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 1,
+        "losses": 0
+      },
+      "19": {
+        "team": 1,
+        "role": "winger",
+        "formation": "3-4-3",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "20": {
+        "team": 1,
+        "role": "striker",
+        "formation": "3-4-3",
+        "passes": 5,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 2,
+        "losses": 1
+      },
+      "21": {
+        "team": 1,
+        "role": "fullback",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 1,
+        "losses": 0
+      }
+    },
+    "proposals": {},
+    "zones": {
+      "0:middle:pressDistance": {
+        "n": 31,
+        "sum": 271.3094436709062
+      },
+      "0:middle:pressETA": {
+        "n": 31,
+        "sum": 26.535401863011188
+      },
+      "0:middle:pressGoalSide": {
+        "n": 31,
+        "sum": 18
+      },
+      "0:middle:coverGap": {
+        "n": 31,
+        "sum": 358.0637185369708
+      },
+      "0:middle:coverGoalSide": {
+        "n": 31,
+        "sum": 28
+      },
+      "0:middle:coverWithin11": {
+        "n": 31,
+        "sum": 8
+      },
+      "0:middle:centralLaneProtected": {
+        "n": 17,
+        "sum": 9.333333333333334
+      },
+      "0:middle:gapBackMid": {
+        "n": 31,
+        "sum": 423.30782911017644
+      },
+      "0:middle:gapMidFront": {
+        "n": 31,
+        "sum": 417.5365691633825
+      },
+      "0:middle:blockLateralOffset": {
+        "n": 31,
+        "sum": -191.84905696414367
+      },
+      "0:middle:width": {
+        "n": 31,
+        "sum": 1301.3787498193674
+      },
+      "0:middle:boxOccupancy": {
+        "n": 31,
+        "sum": 0
+      },
+      "0:middle:boxLaneCount": {
+        "n": 31,
+        "sum": 0
+      },
+      "0:middle:4-4-2:fullback:exterior": {
+        "n": 55,
+        "sum": 31
+      },
+      "0:middle:4-4-2:fullback:distanceBall": {
+        "n": 55,
+        "sum": 1817.3739799412008
+      },
+      "0:middle:4-4-2:centreBack:exterior": {
+        "n": 56,
+        "sum": 0
+      },
+      "0:middle:4-4-2:centreBack:distanceBall": {
+        "n": 56,
+        "sum": 1694.3325509861374
+      },
+      "0:middle:4-4-2:midfielder:exterior": {
+        "n": 111,
+        "sum": 20
+      },
+      "0:middle:4-4-2:midfielder:distanceBall": {
+        "n": 111,
+        "sum": 2245.0983787625432
+      },
+      "0:middle:4-4-2:striker:exterior": {
+        "n": 57,
+        "sum": 0
+      },
+      "0:middle:4-4-2:striker:distanceBall": {
+        "n": 57,
+        "sum": 976.2641800883913
+      },
+      "0:middle:securityAvailable": {
+        "n": 31,
+        "sum": 10
+      },
+      "0:middle:continuityAvailable": {
+        "n": 31,
+        "sum": 1
+      },
+      "0:middle:bothAvailable": {
+        "n": 31,
+        "sum": 0
+      },
+      "0:middle:assignedSupportGap": {
+        "n": 30,
+        "sum": 582.1821413094523
+      },
+      "1:middle:pressDistance": {
+        "n": 107,
+        "sum": 886.5824805981475
+      },
+      "1:middle:pressETA": {
+        "n": 107,
+        "sum": 107.22443423548037
+      },
+      "1:middle:pressGoalSide": {
+        "n": 107,
+        "sum": 79
+      },
+      "1:middle:coverGap": {
+        "n": 107,
+        "sum": 1219.3197470933646
+      },
+      "1:middle:coverGoalSide": {
+        "n": 107,
+        "sum": 107
+      },
+      "1:middle:coverWithin11": {
+        "n": 107,
+        "sum": 37
+      },
+      "1:middle:centralLaneProtected": {
+        "n": 78,
+        "sum": 33.499999999999986
+      },
+      "1:middle:gapBackMid": {
+        "n": 107,
+        "sum": 905.7120499543289
+      },
+      "1:middle:gapMidFront": {
+        "n": 107,
+        "sum": 1183.6316584427577
+      },
+      "1:middle:blockLateralOffset": {
+        "n": 107,
+        "sum": 230.7199484574997
+      },
+      "1:middle:width": {
+        "n": 107,
+        "sum": 4310.991576819527
+      },
+      "1:middle:boxOccupancy": {
+        "n": 107,
+        "sum": 0
+      },
+      "1:middle:boxLaneCount": {
+        "n": 107,
+        "sum": 0
+      },
+      "1:middle:3-4-3:centreBack:exterior": {
+        "n": 304,
+        "sum": 27
+      },
+      "1:middle:3-4-3:centreBack:distanceBall": {
+        "n": 304,
+        "sum": 7157.640307511135
+      },
+      "1:middle:3-4-3:fullback:exterior": {
+        "n": 190,
+        "sum": 61
+      },
+      "1:middle:3-4-3:fullback:distanceBall": {
+        "n": 190,
+        "sum": 4444.690340406383
+      },
+      "1:middle:3-4-3:midfielder:exterior": {
+        "n": 186,
+        "sum": 12
+      },
+      "1:middle:3-4-3:midfielder:distanceBall": {
+        "n": 186,
+        "sum": 4278.554036695112
+      },
+      "1:middle:3-4-3:winger:exterior": {
+        "n": 202,
+        "sum": 5
+      },
+      "1:middle:3-4-3:winger:distanceBall": {
+        "n": 202,
+        "sum": 3761.2652446038096
+      },
+      "1:middle:3-4-3:striker:exterior": {
+        "n": 81,
+        "sum": 0
+      },
+      "1:middle:3-4-3:striker:distanceBall": {
+        "n": 81,
+        "sum": 1756.9189220024064
+      },
+      "1:middle:securityAvailable": {
+        "n": 107,
+        "sum": 40
+      },
+      "1:middle:continuityAvailable": {
+        "n": 107,
+        "sum": 15
+      },
+      "1:middle:bothAvailable": {
+        "n": 107,
+        "sum": 2
+      },
+      "1:middle:assignedSupportGap": {
+        "n": 98,
+        "sum": 1338.931552322262
+      },
+      "1:defense:pressDistance": {
+        "n": 11,
+        "sum": 103.46879751364293
+      },
+      "1:defense:pressETA": {
+        "n": 11,
+        "sum": 10.633663890942175
+      },
+      "1:defense:pressGoalSide": {
+        "n": 11,
+        "sum": 7
+      },
+      "1:defense:coverGap": {
+        "n": 11,
+        "sum": 127.81799249806284
+      },
+      "1:defense:coverGoalSide": {
+        "n": 11,
+        "sum": 11
+      },
+      "1:defense:coverWithin11": {
+        "n": 11,
+        "sum": 4
+      },
+      "1:defense:centralLaneProtected": {
+        "n": 11,
+        "sum": 2.6666666666666665
+      },
+      "1:defense:gapBackMid": {
+        "n": 11,
+        "sum": 175.14699512764318
+      },
+      "1:defense:gapMidFront": {
+        "n": 11,
+        "sum": 145.28658494188934
+      },
+      "1:defense:blockLateralOffset": {
+        "n": 11,
+        "sum": -30.877815694255222
+      },
+      "1:defense:width": {
+        "n": 11,
+        "sum": 454.9649209241132
+      },
+      "1:defense:boxOccupancy": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:boxLaneCount": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:3-4-3:centreBack:exterior": {
+        "n": 33,
+        "sum": 0
+      },
+      "1:defense:3-4-3:centreBack:distanceBall": {
+        "n": 33,
+        "sum": 509.9177735839244
+      },
+      "1:defense:3-4-3:midfielder:exterior": {
+        "n": 18,
+        "sum": 0
+      },
+      "1:defense:3-4-3:midfielder:distanceBall": {
+        "n": 18,
+        "sum": 235.0217609044984
+      },
+      "1:defense:3-4-3:winger:exterior": {
+        "n": 22,
+        "sum": 0
+      },
+      "1:defense:3-4-3:winger:distanceBall": {
+        "n": 22,
+        "sum": 304.4680055802299
+      },
+      "1:defense:3-4-3:striker:exterior": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:3-4-3:striker:distanceBall": {
+        "n": 11,
+        "sum": 147.29254129722392
+      },
+      "1:defense:3-4-3:fullback:exterior": {
+        "n": 15,
+        "sum": 6
+      },
+      "1:defense:3-4-3:fullback:distanceBall": {
+        "n": 15,
+        "sum": 382.26950460577916
+      },
+      "1:defense:securityAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:continuityAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:bothAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:assignedSupportGap": {
+        "n": 11,
+        "sum": 165.17086729085625
+      },
+      "1:attack:pressDistance": {
+        "n": 5,
+        "sum": 31.313011016361255
+      },
+      "1:attack:pressETA": {
+        "n": 5,
+        "sum": 9.027682844102316
+      },
+      "1:attack:pressGoalSide": {
+        "n": 5,
+        "sum": 4
+      },
+      "1:attack:coverGap": {
+        "n": 5,
+        "sum": 53.25936477066923
+      },
+      "1:attack:coverGoalSide": {
+        "n": 5,
+        "sum": 4
+      },
+      "1:attack:coverWithin11": {
+        "n": 5,
+        "sum": 2
+      },
+      "1:attack:gapBackMid": {
+        "n": 5,
+        "sum": 20.871880425238277
+      },
+      "1:attack:gapMidFront": {
+        "n": 5,
+        "sum": 51.824089547842306
+      },
+      "1:attack:blockLateralOffset": {
+        "n": 5,
+        "sum": 9.952940034728847
+      },
+      "1:attack:width": {
+        "n": 5,
+        "sum": 140.8650314108849
+      },
+      "1:attack:boxOccupancy": {
+        "n": 5,
+        "sum": 0
+      },
+      "1:attack:boxLaneCount": {
+        "n": 5,
+        "sum": 0
+      },
+      "1:attack:3-4-3:centreBack:exterior": {
+        "n": 15,
+        "sum": 0
+      },
+      "1:attack:3-4-3:centreBack:distanceBall": {
+        "n": 15,
+        "sum": 542.0770187433345
+      },
+      "1:attack:3-4-3:fullback:exterior": {
+        "n": 10,
+        "sum": 1
+      },
+      "1:attack:3-4-3:fullback:distanceBall": {
+        "n": 10,
+        "sum": 274.39905080268005
+      },
+      "1:attack:3-4-3:midfielder:exterior": {
+        "n": 10,
+        "sum": 0
+      },
+      "1:attack:3-4-3:midfielder:distanceBall": {
+        "n": 10,
+        "sum": 299.7034236606084
+      },
+      "1:attack:3-4-3:winger:exterior": {
+        "n": 9,
+        "sum": 0
+      },
+      "1:attack:3-4-3:winger:distanceBall": {
+        "n": 9,
+        "sum": 148.37944490642505
+      },
+      "1:attack:3-4-3:striker:exterior": {
+        "n": 1,
+        "sum": 0
+      },
+      "1:attack:3-4-3:striker:distanceBall": {
+        "n": 1,
+        "sum": 11.289288078474968
+      },
+      "1:attack:securityAvailable": {
+        "n": 5,
+        "sum": 1
+      },
+      "1:attack:continuityAvailable": {
+        "n": 5,
+        "sum": 0
+      },
+      "1:attack:bothAvailable": {
+        "n": 5,
+        "sum": 0
+      },
+      "1:attack:assignedSupportGap": {
+        "n": 1,
+        "sum": 4.432687651472083
+      },
+      "0:defense:pressDistance": {
+        "n": 4,
+        "sum": 64.88694927465114
+      },
+      "0:defense:pressETA": {
+        "n": 4,
+        "sum": 6.36708197688781
+      },
+      "0:defense:pressGoalSide": {
+        "n": 4,
+        "sum": 4
+      },
+      "0:defense:coverGap": {
+        "n": 4,
+        "sum": 30.92414310911278
+      },
+      "0:defense:coverGoalSide": {
+        "n": 4,
+        "sum": 4
+      },
+      "0:defense:coverWithin11": {
+        "n": 4,
+        "sum": 0
+      },
+      "0:defense:centralLaneProtected": {
+        "n": 4,
+        "sum": 1.3333333333333333
+      },
+      "0:defense:gapBackMid": {
+        "n": 4,
+        "sum": 30.93826722893391
+      },
+      "0:defense:gapMidFront": {
+        "n": 4,
+        "sum": 54.725034249762736
+      },
+      "0:defense:blockLateralOffset": {
+        "n": 4,
+        "sum": 76.41053666553557
+      },
+      "0:defense:width": {
+        "n": 4,
+        "sum": 156.04287388413155
+      },
+      "0:defense:boxOccupancy": {
+        "n": 4,
+        "sum": 0
+      },
+      "0:defense:boxLaneCount": {
+        "n": 4,
+        "sum": 0
+      },
+      "0:defense:4-4-2:centreBack:exterior": {
+        "n": 8,
+        "sum": 0
+      },
+      "0:defense:4-4-2:centreBack:distanceBall": {
+        "n": 8,
+        "sum": 189.59640421897444
+      },
+      "0:defense:4-4-2:fullback:exterior": {
+        "n": 7,
+        "sum": 3
+      },
+      "0:defense:4-4-2:fullback:distanceBall": {
+        "n": 7,
+        "sum": 152.2030126136675
+      },
+      "0:defense:4-4-2:midfielder:exterior": {
+        "n": 13,
+        "sum": 1
+      },
+      "0:defense:4-4-2:midfielder:distanceBall": {
+        "n": 13,
+        "sum": 328.39062764405526
+      },
+      "0:defense:4-4-2:striker:exterior": {
+        "n": 8,
+        "sum": 0
+      },
+      "0:defense:4-4-2:striker:distanceBall": {
+        "n": 8,
+        "sum": 177.66655485121865
+      },
+      "0:defense:securityAvailable": {
+        "n": 4,
+        "sum": 3
+      },
+      "0:defense:continuityAvailable": {
+        "n": 4,
+        "sum": 1
+      },
+      "0:defense:bothAvailable": {
+        "n": 4,
+        "sum": 0
+      },
+      "0:defense:assignedSupportGap": {
+        "n": 4,
+        "sum": 85.60680477559005
+      }
+    },
+    "invalid": 0,
+    "bounds": 0,
+    "frames": 158,
+    "checks": {
+      "pass": true,
+      "shot": true,
+      "regains": true
+    },
+    "errors": 0,
+    "restored": true
+  },
+  {
+    "case": "free",
+    "blue": "4-4-2",
+    "red": "3-4-3",
+    "side": 1,
+    "mode": "defense",
+    "seed": 9311,
+    "seconds": 44.99999999999809,
+    "score": [
+      0,
+      0
+    ],
+    "teams": [
+      {
+        "passes": 8,
+        "shots": 0,
+        "receipts": 6,
+        "progressReceipts": 2,
+        "regains": 1,
+        "losses": 2,
+        "thirdEntries": 0,
+        "boxEntries": 0,
+        "chains": 4,
+        "forwardChains": 1,
+        "pressureEpisodes": 35,
+        "pressureReached": 8,
+        "pressureDelaySum": 4.791666666666533,
+        "pressureCensored": 27
+      },
+      {
+        "passes": 34,
+        "shots": 0,
+        "receipts": 32,
+        "progressReceipts": 12,
+        "regains": 2,
+        "losses": 1,
+        "thirdEntries": 2,
+        "boxEntries": 0,
+        "chains": 20,
+        "forwardChains": 4,
+        "pressureEpisodes": 8,
+        "pressureReached": 4,
+        "pressureDelaySum": 0.6749999999999976,
+        "pressureCensored": 4
+      }
+    ],
+    "players": {
+      "4": {
+        "team": 0,
+        "role": "fullback",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 1,
+        "losses": 0
+      },
+      "6": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 0,
+        "losses": 0
+      },
+      "7": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "9": {
+        "team": 0,
+        "role": "striker",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "10": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "12": {
+        "team": 1,
+        "role": "centreBack",
+        "formation": "3-4-3",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "13": {
+        "team": 1,
+        "role": "centreBack",
+        "formation": "3-4-3",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "15": {
+        "team": 1,
+        "role": "fullback",
+        "formation": "3-4-3",
+        "passes": 5,
+        "shots": 0,
+        "receipts": 5,
+        "regains": 0,
+        "losses": 0
+      },
+      "16": {
+        "team": 1,
+        "role": "midfielder",
+        "formation": "3-4-3",
+        "passes": 8,
+        "shots": 0,
+        "receipts": 9,
+        "regains": 0,
+        "losses": 0
+      },
+      "17": {
+        "team": 1,
+        "role": "midfielder",
+        "formation": "3-4-3",
+        "passes": 7,
+        "shots": 0,
+        "receipts": 7,
+        "regains": 0,
+        "losses": 0
+      },
+      "18": {
+        "team": 1,
+        "role": "winger",
+        "formation": "3-4-3",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 1,
+        "losses": 0
+      },
+      "19": {
+        "team": 1,
+        "role": "winger",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 1,
+        "losses": 0
+      },
+      "20": {
+        "team": 1,
+        "role": "striker",
+        "formation": "3-4-3",
+        "passes": 4,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      },
+      "21": {
+        "team": 1,
+        "role": "fullback",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      }
+    },
+    "proposals": {
+      "195:0:midfielder": {
+        "accepted": 186,
+        "sameStepApplied": 2,
+        "towardDestination": 2
+      },
+      "195:0:striker": {
+        "accepted": 138,
+        "sameStepApplied": 4,
+        "towardDestination": 2
+      },
+      "194:0:centreBack": {
+        "accepted": 116,
+        "sameStepApplied": 92,
+        "towardDestination": 92
+      }
+    },
+    "zones": {
+      "0:middle:pressDistance": {
+        "n": 17,
+        "sum": 204.5090017419161
+      },
+      "0:middle:pressETA": {
+        "n": 17,
+        "sum": 21.288492952814323
+      },
+      "0:middle:pressGoalSide": {
+        "n": 17,
+        "sum": 4
+      },
+      "0:middle:coverGap": {
+        "n": 17,
+        "sum": 191.19615881541716
+      },
+      "0:middle:coverGoalSide": {
+        "n": 17,
+        "sum": 14
+      },
+      "0:middle:coverWithin11": {
+        "n": 17,
+        "sum": 5
+      },
+      "0:middle:centralLaneProtected": {
+        "n": 12,
+        "sum": 8
+      },
+      "0:middle:gapBackMid": {
+        "n": 17,
+        "sum": 309.88473863728615
+      },
+      "0:middle:gapMidFront": {
+        "n": 17,
+        "sum": 223.87235504985262
+      },
+      "0:middle:blockLateralOffset": {
+        "n": 17,
+        "sum": -211.90574835527792
+      },
+      "0:middle:width": {
+        "n": 17,
+        "sum": 730.4002968693444
+      },
+      "0:middle:boxOccupancy": {
+        "n": 17,
+        "sum": 0
+      },
+      "0:middle:boxLaneCount": {
+        "n": 17,
+        "sum": 0
+      },
+      "0:middle:4-4-2:fullback:exterior": {
+        "n": 33,
+        "sum": 22
+      },
+      "0:middle:4-4-2:fullback:distanceBall": {
+        "n": 33,
+        "sum": 1241.7052283126939
+      },
+      "0:middle:4-4-2:centreBack:exterior": {
+        "n": 34,
+        "sum": 0
+      },
+      "0:middle:4-4-2:centreBack:distanceBall": {
+        "n": 34,
+        "sum": 1242.0378977902542
+      },
+      "0:middle:4-4-2:midfielder:exterior": {
+        "n": 59,
+        "sum": 6
+      },
+      "0:middle:4-4-2:midfielder:distanceBall": {
+        "n": 59,
+        "sum": 1299.9085775206042
+      },
+      "0:middle:4-4-2:striker:exterior": {
+        "n": 27,
+        "sum": 0
+      },
+      "0:middle:4-4-2:striker:distanceBall": {
+        "n": 27,
+        "sum": 660.820825212779
+      },
+      "0:middle:securityAvailable": {
+        "n": 17,
+        "sum": 9
+      },
+      "0:middle:continuityAvailable": {
+        "n": 17,
+        "sum": 0
+      },
+      "0:middle:bothAvailable": {
+        "n": 17,
+        "sum": 0
+      },
+      "0:middle:assignedSupportGap": {
+        "n": 16,
+        "sum": 338.7093436745599
+      },
+      "1:middle:pressDistance": {
+        "n": 106,
+        "sum": 968.6104415585253
+      },
+      "1:middle:pressETA": {
+        "n": 106,
+        "sum": 131.25126511552145
+      },
+      "1:middle:pressGoalSide": {
+        "n": 106,
+        "sum": 81
+      },
+      "1:middle:coverGap": {
+        "n": 106,
+        "sum": 1272.8121359589022
+      },
+      "1:middle:coverGoalSide": {
+        "n": 106,
+        "sum": 105
+      },
+      "1:middle:coverWithin11": {
+        "n": 106,
+        "sum": 28
+      },
+      "1:middle:centralLaneProtected": {
+        "n": 76,
+        "sum": 38.416666666666664
+      },
+      "1:middle:gapBackMid": {
+        "n": 106,
+        "sum": 886.4121765327126
+      },
+      "1:middle:gapMidFront": {
+        "n": 106,
+        "sum": 1037.6166135182127
+      },
+      "1:middle:blockLateralOffset": {
+        "n": 106,
+        "sum": -293.30609132279056
+      },
+      "1:middle:width": {
+        "n": 106,
+        "sum": 4571.900002907451
+      },
+      "1:middle:boxOccupancy": {
+        "n": 106,
+        "sum": 0
+      },
+      "1:middle:boxLaneCount": {
+        "n": 106,
+        "sum": 0
+      },
+      "1:middle:3-4-3:centreBack:exterior": {
+        "n": 313,
+        "sum": 17
+      },
+      "1:middle:3-4-3:centreBack:distanceBall": {
+        "n": 313,
+        "sum": 6739.300226232586
+      },
+      "1:middle:3-4-3:fullback:exterior": {
+        "n": 191,
+        "sum": 41
+      },
+      "1:middle:3-4-3:fullback:distanceBall": {
+        "n": 191,
+        "sum": 4645.837119295966
+      },
+      "1:middle:3-4-3:midfielder:exterior": {
+        "n": 152,
+        "sum": 4
+      },
+      "1:middle:3-4-3:midfielder:distanceBall": {
+        "n": 152,
+        "sum": 2591.32602835827
+      },
+      "1:middle:3-4-3:winger:exterior": {
+        "n": 206,
+        "sum": 48
+      },
+      "1:middle:3-4-3:winger:distanceBall": {
+        "n": 206,
+        "sum": 4830.53033245581
+      },
+      "1:middle:3-4-3:striker:exterior": {
+        "n": 92,
+        "sum": 0
+      },
+      "1:middle:3-4-3:striker:distanceBall": {
+        "n": 92,
+        "sum": 2090.10971589287
+      },
+      "1:middle:securityAvailable": {
+        "n": 106,
+        "sum": 42
+      },
+      "1:middle:continuityAvailable": {
+        "n": 106,
+        "sum": 4
+      },
+      "1:middle:bothAvailable": {
+        "n": 106,
+        "sum": 1
+      },
+      "1:middle:assignedSupportGap": {
+        "n": 102,
+        "sum": 1170.4030781998383
+      },
+      "1:defense:pressDistance": {
+        "n": 11,
+        "sum": 103.46879751364293
+      },
+      "1:defense:pressETA": {
+        "n": 11,
+        "sum": 10.633663890942175
+      },
+      "1:defense:pressGoalSide": {
+        "n": 11,
+        "sum": 7
+      },
+      "1:defense:coverGap": {
+        "n": 11,
+        "sum": 127.81799249806284
+      },
+      "1:defense:coverGoalSide": {
+        "n": 11,
+        "sum": 11
+      },
+      "1:defense:coverWithin11": {
+        "n": 11,
+        "sum": 4
+      },
+      "1:defense:centralLaneProtected": {
+        "n": 11,
+        "sum": 2.6666666666666665
+      },
+      "1:defense:gapBackMid": {
+        "n": 11,
+        "sum": 175.14699512764318
+      },
+      "1:defense:gapMidFront": {
+        "n": 11,
+        "sum": 145.28658494188934
+      },
+      "1:defense:blockLateralOffset": {
+        "n": 11,
+        "sum": -30.877815694255222
+      },
+      "1:defense:width": {
+        "n": 11,
+        "sum": 454.9649209241132
+      },
+      "1:defense:boxOccupancy": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:boxLaneCount": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:3-4-3:centreBack:exterior": {
+        "n": 33,
+        "sum": 0
+      },
+      "1:defense:3-4-3:centreBack:distanceBall": {
+        "n": 33,
+        "sum": 509.9177735839244
+      },
+      "1:defense:3-4-3:midfielder:exterior": {
+        "n": 18,
+        "sum": 0
+      },
+      "1:defense:3-4-3:midfielder:distanceBall": {
+        "n": 18,
+        "sum": 235.0217609044984
+      },
+      "1:defense:3-4-3:winger:exterior": {
+        "n": 22,
+        "sum": 0
+      },
+      "1:defense:3-4-3:winger:distanceBall": {
+        "n": 22,
+        "sum": 304.4680055802299
+      },
+      "1:defense:3-4-3:striker:exterior": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:3-4-3:striker:distanceBall": {
+        "n": 11,
+        "sum": 147.29254129722392
+      },
+      "1:defense:3-4-3:fullback:exterior": {
+        "n": 15,
+        "sum": 6
+      },
+      "1:defense:3-4-3:fullback:distanceBall": {
+        "n": 15,
+        "sum": 382.26950460577916
+      },
+      "1:defense:securityAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:continuityAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:bothAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:assignedSupportGap": {
+        "n": 11,
+        "sum": 165.17086729085625
+      },
+      "0:defense:pressDistance": {
+        "n": 21,
+        "sum": 228.0459392394439
+      },
+      "0:defense:pressETA": {
+        "n": 21,
+        "sum": 21.466950961564017
+      },
+      "0:defense:pressGoalSide": {
+        "n": 21,
+        "sum": 21
+      },
+      "0:defense:coverGap": {
+        "n": 21,
+        "sum": 218.33957204228238
+      },
+      "0:defense:coverGoalSide": {
+        "n": 21,
+        "sum": 21
+      },
+      "0:defense:coverWithin11": {
+        "n": 21,
+        "sum": 0
+      },
+      "0:defense:centralLaneProtected": {
+        "n": 21,
+        "sum": 6
+      },
+      "0:defense:gapBackMid": {
+        "n": 21,
+        "sum": 179.3234677712945
+      },
+      "0:defense:gapMidFront": {
+        "n": 21,
+        "sum": 331.3781468727867
+      },
+      "0:defense:blockLateralOffset": {
+        "n": 21,
+        "sum": -283.7249813358245
+      },
+      "0:defense:width": {
+        "n": 21,
+        "sum": 839.8734237265068
+      },
+      "0:defense:boxOccupancy": {
+        "n": 21,
+        "sum": 0
+      },
+      "0:defense:boxLaneCount": {
+        "n": 21,
+        "sum": 0
+      },
+      "0:defense:4-4-2:fullback:exterior": {
+        "n": 40,
+        "sum": 8
+      },
+      "0:defense:4-4-2:fullback:distanceBall": {
+        "n": 40,
+        "sum": 803.618160627942
+      },
+      "0:defense:4-4-2:centreBack:exterior": {
+        "n": 42,
+        "sum": 0
+      },
+      "0:defense:4-4-2:centreBack:distanceBall": {
+        "n": 42,
+        "sum": 828.945993985993
+      },
+      "0:defense:4-4-2:midfielder:exterior": {
+        "n": 65,
+        "sum": 0
+      },
+      "0:defense:4-4-2:midfielder:distanceBall": {
+        "n": 65,
+        "sum": 1389.7354333021115
+      },
+      "0:defense:4-4-2:striker:exterior": {
+        "n": 42,
+        "sum": 10
+      },
+      "0:defense:4-4-2:striker:distanceBall": {
+        "n": 42,
+        "sum": 1194.425793130126
+      },
+      "0:defense:securityAvailable": {
+        "n": 21,
+        "sum": 0
+      },
+      "0:defense:continuityAvailable": {
+        "n": 21,
+        "sum": 0
+      },
+      "0:defense:bothAvailable": {
+        "n": 21,
+        "sum": 0
+      },
+      "0:defense:assignedSupportGap": {
+        "n": 21,
+        "sum": 303.8418193821062
+      },
+      "1:attack:pressDistance": {
+        "n": 9,
+        "sum": 47.98783636310573
+      },
+      "1:attack:pressETA": {
+        "n": 9,
+        "sum": 4.620690636500006
+      },
+      "1:attack:pressGoalSide": {
+        "n": 9,
+        "sum": 9
+      },
+      "1:attack:coverGap": {
+        "n": 9,
+        "sum": 98.86404683158355
+      },
+      "1:attack:coverGoalSide": {
+        "n": 9,
+        "sum": 9
+      },
+      "1:attack:coverWithin11": {
+        "n": 9,
+        "sum": 5
+      },
+      "1:attack:gapBackMid": {
+        "n": 9,
+        "sum": 32.92108483737336
+      },
+      "1:attack:gapMidFront": {
+        "n": 9,
+        "sum": 162.93870589606396
+      },
+      "1:attack:blockLateralOffset": {
+        "n": 9,
+        "sum": -97.57898941737324
+      },
+      "1:attack:width": {
+        "n": 9,
+        "sum": 348.9543026132923
+      },
+      "1:attack:boxOccupancy": {
+        "n": 9,
+        "sum": 0
+      },
+      "1:attack:boxLaneCount": {
+        "n": 9,
+        "sum": 0
+      },
+      "1:attack:3-4-3:centreBack:exterior": {
+        "n": 27,
+        "sum": 0
+      },
+      "1:attack:3-4-3:centreBack:distanceBall": {
+        "n": 27,
+        "sum": 762.9850135877788
+      },
+      "1:attack:3-4-3:fullback:exterior": {
+        "n": 18,
+        "sum": 2
+      },
+      "1:attack:3-4-3:fullback:distanceBall": {
+        "n": 18,
+        "sum": 527.7453869239122
+      },
+      "1:attack:3-4-3:midfielder:exterior": {
+        "n": 18,
+        "sum": 0
+      },
+      "1:attack:3-4-3:midfielder:distanceBall": {
+        "n": 18,
+        "sum": 296.6576247637748
+      },
+      "1:attack:3-4-3:winger:exterior": {
+        "n": 11,
+        "sum": 2
+      },
+      "1:attack:3-4-3:winger:distanceBall": {
+        "n": 11,
+        "sum": 127.99694730546533
+      },
+      "1:attack:3-4-3:striker:exterior": {
+        "n": 7,
+        "sum": 0
+      },
+      "1:attack:3-4-3:striker:distanceBall": {
+        "n": 7,
+        "sum": 78.12098092622321
+      },
+      "1:attack:securityAvailable": {
+        "n": 9,
+        "sum": 0
+      },
+      "1:attack:continuityAvailable": {
+        "n": 9,
+        "sum": 0
+      },
+      "1:attack:bothAvailable": {
+        "n": 9,
+        "sum": 0
+      },
+      "1:attack:assignedSupportGap": {
+        "n": 9,
+        "sum": 92.44014939658234
+      },
+      "1:attack:centralLaneProtected": {
+        "n": 2,
+        "sum": 1
+      }
+    },
+    "invalid": 0,
+    "bounds": 0,
+    "frames": 164,
+    "checks": {
+      "pass": true,
+      "shot": true,
+      "regains": true
+    },
+    "errors": 0,
+    "restored": true
+  },
+  {
+    "case": "free",
+    "blue": "4-4-2",
+    "red": "3-4-3",
+    "side": 1,
+    "mode": "attack",
+    "seed": 9311,
+    "seconds": 44.99999999999809,
+    "score": [
+      0,
+      0
+    ],
+    "teams": [
+      {
+        "passes": 14,
+        "shots": 0,
+        "receipts": 9,
+        "progressReceipts": 4,
+        "regains": 5,
+        "losses": 5,
+        "thirdEntries": 0,
+        "boxEntries": 0,
+        "chains": 5,
+        "forwardChains": 1,
+        "pressureEpisodes": 16,
+        "pressureReached": 11,
+        "pressureDelaySum": 7.091666666666402,
+        "pressureCensored": 5
+      },
+      {
+        "passes": 14,
+        "shots": 0,
+        "receipts": 10,
+        "progressReceipts": 4,
+        "regains": 5,
+        "losses": 5,
+        "thirdEntries": 1,
+        "boxEntries": 0,
+        "chains": 5,
+        "forwardChains": 2,
+        "pressureEpisodes": 16,
+        "pressureReached": 7,
+        "pressureDelaySum": 3.2416666666665184,
+        "pressureCensored": 9
+      }
+    ],
+    "players": {
+      "0": {
+        "team": 0,
+        "role": "keeper",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "1": {
+        "team": 0,
+        "role": "fullback",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "2": {
+        "team": 0,
+        "role": "centreBack",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 0,
+        "losses": 0
+      },
+      "3": {
+        "team": 0,
+        "role": "centreBack",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "4": {
+        "team": 0,
+        "role": "fullback",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 2,
+        "losses": 0
+      },
+      "5": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 1,
+        "losses": 0
+      },
+      "6": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "8": {
+        "team": 0,
+        "role": "striker",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 2,
+        "losses": 1
+      },
+      "9": {
+        "team": 0,
+        "role": "striker",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "10": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "15": {
+        "team": 1,
+        "role": "fullback",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      },
+      "16": {
+        "team": 1,
+        "role": "midfielder",
+        "formation": "3-4-3",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "17": {
+        "team": 1,
+        "role": "midfielder",
+        "formation": "3-4-3",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "18": {
+        "team": 1,
+        "role": "winger",
+        "formation": "3-4-3",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 1,
+        "losses": 0
+      },
+      "19": {
+        "team": 1,
+        "role": "winger",
+        "formation": "3-4-3",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "20": {
+        "team": 1,
+        "role": "striker",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 2,
+        "losses": 1
+      },
+      "21": {
+        "team": 1,
+        "role": "fullback",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 2,
+        "losses": 1
+      }
+    },
+    "proposals": {
+      "196:1:fullback": {
+        "accepted": 90,
+        "sameStepApplied": 1,
+        "towardDestination": 1
+      }
+    },
+    "zones": {
+      "0:middle:pressDistance": {
+        "n": 49,
+        "sum": 360.71555379013705
+      },
+      "0:middle:pressETA": {
+        "n": 49,
+        "sum": 39.658966590129026
+      },
+      "0:middle:pressGoalSide": {
+        "n": 49,
+        "sum": 18
+      },
+      "0:middle:coverGap": {
+        "n": 49,
+        "sum": 571.0137911605025
+      },
+      "0:middle:coverGoalSide": {
+        "n": 49,
+        "sum": 29
+      },
+      "0:middle:coverWithin11": {
+        "n": 49,
+        "sum": 15
+      },
+      "0:middle:centralLaneProtected": {
+        "n": 13,
+        "sum": 9
+      },
+      "0:middle:gapBackMid": {
+        "n": 50,
+        "sum": 540.7592029531046
+      },
+      "0:middle:gapMidFront": {
+        "n": 50,
+        "sum": 576.5239347591622
+      },
+      "0:middle:blockLateralOffset": {
+        "n": 50,
+        "sum": 298.90176177765835
+      },
+      "0:middle:width": {
+        "n": 50,
+        "sum": 2153.2501736689405
+      },
+      "0:middle:boxOccupancy": {
+        "n": 50,
+        "sum": 0
+      },
+      "0:middle:boxLaneCount": {
+        "n": 50,
+        "sum": 0
+      },
+      "0:middle:4-4-2:fullback:exterior": {
+        "n": 93,
+        "sum": 38
+      },
+      "0:middle:4-4-2:fullback:distanceBall": {
+        "n": 93,
+        "sum": 3431.7050712300606
+      },
+      "0:middle:4-4-2:centreBack:exterior": {
+        "n": 100,
+        "sum": 0
+      },
+      "0:middle:4-4-2:centreBack:distanceBall": {
+        "n": 100,
+        "sum": 3469.0302862551894
+      },
+      "0:middle:4-4-2:midfielder:exterior": {
+        "n": 187,
+        "sum": 21
+      },
+      "0:middle:4-4-2:midfielder:distanceBall": {
+        "n": 187,
+        "sum": 5395.7329551763
+      },
+      "0:middle:4-4-2:striker:exterior": {
+        "n": 70,
+        "sum": 4
+      },
+      "0:middle:4-4-2:striker:distanceBall": {
+        "n": 70,
+        "sum": 1507.6511009110604
+      },
+      "0:middle:securityAvailable": {
+        "n": 50,
+        "sum": 12
+      },
+      "0:middle:continuityAvailable": {
+        "n": 50,
+        "sum": 0
+      },
+      "0:middle:bothAvailable": {
+        "n": 50,
+        "sum": 0
+      },
+      "0:middle:assignedSupportGap": {
+        "n": 32,
+        "sum": 608.7771614572841
+      },
+      "1:middle:pressDistance": {
+        "n": 80,
+        "sum": 506.06336580074765
+      },
+      "1:middle:pressETA": {
+        "n": 80,
+        "sum": 54.97577914798943
+      },
+      "1:middle:pressGoalSide": {
+        "n": 80,
+        "sum": 54
+      },
+      "1:middle:coverGap": {
+        "n": 80,
+        "sum": 940.3284808562618
+      },
+      "1:middle:coverGoalSide": {
+        "n": 80,
+        "sum": 80
+      },
+      "1:middle:coverWithin11": {
+        "n": 80,
+        "sum": 35
+      },
+      "1:middle:centralLaneProtected": {
+        "n": 54,
+        "sum": 22.5
+      },
+      "1:middle:gapBackMid": {
+        "n": 80,
+        "sum": 735.1969865276795
+      },
+      "1:middle:gapMidFront": {
+        "n": 80,
+        "sum": 802.5513067654581
+      },
+      "1:middle:blockLateralOffset": {
+        "n": 80,
+        "sum": 483.1332563048295
+      },
+      "1:middle:width": {
+        "n": 80,
+        "sum": 3582.1516733960475
+      },
+      "1:middle:boxOccupancy": {
+        "n": 80,
+        "sum": 0
+      },
+      "1:middle:boxLaneCount": {
+        "n": 80,
+        "sum": 0
+      },
+      "1:middle:3-4-3:centreBack:exterior": {
+        "n": 240,
+        "sum": 32
+      },
+      "1:middle:3-4-3:centreBack:distanceBall": {
+        "n": 240,
+        "sum": 5948.903583641596
+      },
+      "1:middle:3-4-3:fullback:exterior": {
+        "n": 121,
+        "sum": 43
+      },
+      "1:middle:3-4-3:fullback:distanceBall": {
+        "n": 121,
+        "sum": 3243.101332399918
+      },
+      "1:middle:3-4-3:midfielder:exterior": {
+        "n": 142,
+        "sum": 15
+      },
+      "1:middle:3-4-3:midfielder:distanceBall": {
+        "n": 142,
+        "sum": 3944.3366711815256
+      },
+      "1:middle:3-4-3:winger:exterior": {
+        "n": 158,
+        "sum": 9
+      },
+      "1:middle:3-4-3:winger:distanceBall": {
+        "n": 158,
+        "sum": 3181.4760365893376
+      },
+      "1:middle:3-4-3:striker:exterior": {
+        "n": 59,
+        "sum": 0
+      },
+      "1:middle:3-4-3:striker:distanceBall": {
+        "n": 59,
+        "sum": 1280.365305342424
+      },
+      "1:middle:securityAvailable": {
+        "n": 80,
+        "sum": 17
+      },
+      "1:middle:continuityAvailable": {
+        "n": 80,
+        "sum": 10
+      },
+      "1:middle:bothAvailable": {
+        "n": 80,
+        "sum": 0
+      },
+      "1:middle:assignedSupportGap": {
+        "n": 71,
+        "sum": 975.3823606971056
+      },
+      "1:defense:pressDistance": {
+        "n": 11,
+        "sum": 103.46879751364293
+      },
+      "1:defense:pressETA": {
+        "n": 11,
+        "sum": 10.633663890942175
+      },
+      "1:defense:pressGoalSide": {
+        "n": 11,
+        "sum": 7
+      },
+      "1:defense:coverGap": {
+        "n": 11,
+        "sum": 127.81799249806284
+      },
+      "1:defense:coverGoalSide": {
+        "n": 11,
+        "sum": 11
+      },
+      "1:defense:coverWithin11": {
+        "n": 11,
+        "sum": 4
+      },
+      "1:defense:centralLaneProtected": {
+        "n": 11,
+        "sum": 2.6666666666666665
+      },
+      "1:defense:gapBackMid": {
+        "n": 11,
+        "sum": 175.14699512764318
+      },
+      "1:defense:gapMidFront": {
+        "n": 11,
+        "sum": 145.28658494188934
+      },
+      "1:defense:blockLateralOffset": {
+        "n": 11,
+        "sum": -30.877815694255222
+      },
+      "1:defense:width": {
+        "n": 11,
+        "sum": 454.9649209241132
+      },
+      "1:defense:boxOccupancy": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:boxLaneCount": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:3-4-3:centreBack:exterior": {
+        "n": 33,
+        "sum": 0
+      },
+      "1:defense:3-4-3:centreBack:distanceBall": {
+        "n": 33,
+        "sum": 509.9177735839244
+      },
+      "1:defense:3-4-3:midfielder:exterior": {
+        "n": 18,
+        "sum": 0
+      },
+      "1:defense:3-4-3:midfielder:distanceBall": {
+        "n": 18,
+        "sum": 235.0217609044984
+      },
+      "1:defense:3-4-3:winger:exterior": {
+        "n": 22,
+        "sum": 0
+      },
+      "1:defense:3-4-3:winger:distanceBall": {
+        "n": 22,
+        "sum": 304.4680055802299
+      },
+      "1:defense:3-4-3:striker:exterior": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:3-4-3:striker:distanceBall": {
+        "n": 11,
+        "sum": 147.29254129722392
+      },
+      "1:defense:3-4-3:fullback:exterior": {
+        "n": 15,
+        "sum": 6
+      },
+      "1:defense:3-4-3:fullback:distanceBall": {
+        "n": 15,
+        "sum": 382.26950460577916
+      },
+      "1:defense:securityAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:continuityAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:bothAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:assignedSupportGap": {
+        "n": 11,
+        "sum": 165.17086729085625
+      },
+      "1:attack:pressDistance": {
+        "n": 1,
+        "sum": 4.755999717027943
+      },
+      "1:attack:pressETA": {
+        "n": 1,
+        "sum": 0.610934965802554
+      },
+      "1:attack:pressGoalSide": {
+        "n": 1,
+        "sum": 0
+      },
+      "1:attack:coverGap": {
+        "n": 1,
+        "sum": 7.098473946939902
+      },
+      "1:attack:coverGoalSide": {
+        "n": 1,
+        "sum": 1
+      },
+      "1:attack:coverWithin11": {
+        "n": 1,
+        "sum": 1
+      },
+      "1:attack:gapBackMid": {
+        "n": 1,
+        "sum": 0.41206253906105883
+      },
+      "1:attack:gapMidFront": {
+        "n": 1,
+        "sum": 10.254459298669532
+      },
+      "1:attack:blockLateralOffset": {
+        "n": 1,
+        "sum": 12.31747417224652
+      },
+      "1:attack:width": {
+        "n": 1,
+        "sum": 32.846934012236424
+      },
+      "1:attack:boxOccupancy": {
+        "n": 1,
+        "sum": 0
+      },
+      "1:attack:boxLaneCount": {
+        "n": 1,
+        "sum": 0
+      },
+      "1:attack:3-4-3:centreBack:exterior": {
+        "n": 3,
+        "sum": 0
+      },
+      "1:attack:3-4-3:centreBack:distanceBall": {
+        "n": 3,
+        "sum": 98.31161970229908
+      },
+      "1:attack:3-4-3:fullback:exterior": {
+        "n": 2,
+        "sum": 1
+      },
+      "1:attack:3-4-3:fullback:distanceBall": {
+        "n": 2,
+        "sum": 35.51117105506543
+      },
+      "1:attack:3-4-3:midfielder:exterior": {
+        "n": 2,
+        "sum": 0
+      },
+      "1:attack:3-4-3:midfielder:distanceBall": {
+        "n": 2,
+        "sum": 72.13377220172654
+      },
+      "1:attack:3-4-3:winger:exterior": {
+        "n": 1,
+        "sum": 0
+      },
+      "1:attack:3-4-3:winger:distanceBall": {
+        "n": 1,
+        "sum": 20.004887625721288
+      },
+      "1:attack:3-4-3:striker:exterior": {
+        "n": 1,
+        "sum": 0
+      },
+      "1:attack:3-4-3:striker:distanceBall": {
+        "n": 1,
+        "sum": 11.202798000628635
+      },
+      "1:attack:securityAvailable": {
+        "n": 1,
+        "sum": 1
+      },
+      "1:attack:continuityAvailable": {
+        "n": 1,
+        "sum": 0
+      },
+      "1:attack:bothAvailable": {
+        "n": 1,
+        "sum": 0
+      },
+      "1:attack:assignedSupportGap": {
+        "n": 1,
+        "sum": 5.755137862977306
+      },
+      "0:defense:pressDistance": {
+        "n": 26,
+        "sum": 298.0315559403348
+      },
+      "0:defense:pressETA": {
+        "n": 26,
+        "sum": 32.8261550765421
+      },
+      "0:defense:pressGoalSide": {
+        "n": 26,
+        "sum": 26
+      },
+      "0:defense:coverGap": {
+        "n": 26,
+        "sum": 251.8532287645864
+      },
+      "0:defense:coverGoalSide": {
+        "n": 26,
+        "sum": 25
+      },
+      "0:defense:coverWithin11": {
+        "n": 26,
+        "sum": 10
+      },
+      "0:defense:centralLaneProtected": {
+        "n": 26,
+        "sum": 5.435714285714287
+      },
+      "0:defense:gapBackMid": {
+        "n": 26,
+        "sum": 258.0370176999404
+      },
+      "0:defense:gapMidFront": {
+        "n": 26,
+        "sum": 276.66255260866524
+      },
+      "0:defense:blockLateralOffset": {
+        "n": 26,
+        "sum": 114.97024823031032
+      },
+      "0:defense:width": {
+        "n": 26,
+        "sum": 1004.0242222772838
+      },
+      "0:defense:boxOccupancy": {
+        "n": 26,
+        "sum": 0
+      },
+      "0:defense:boxLaneCount": {
+        "n": 26,
+        "sum": 0
+      },
+      "0:defense:4-4-2:centreBack:exterior": {
+        "n": 46,
+        "sum": 2
+      },
+      "0:defense:4-4-2:centreBack:distanceBall": {
+        "n": 46,
+        "sum": 555.2347648672398
+      },
+      "0:defense:4-4-2:fullback:exterior": {
+        "n": 46,
+        "sum": 12
+      },
+      "0:defense:4-4-2:fullback:distanceBall": {
+        "n": 46,
+        "sum": 943.0900997247886
+      },
+      "0:defense:4-4-2:midfielder:exterior": {
+        "n": 96,
+        "sum": 8
+      },
+      "0:defense:4-4-2:midfielder:distanceBall": {
+        "n": 96,
+        "sum": 1286.2087243181643
+      },
+      "0:defense:4-4-2:striker:exterior": {
+        "n": 52,
+        "sum": 6
+      },
+      "0:defense:4-4-2:striker:distanceBall": {
+        "n": 52,
+        "sum": 1285.028775601732
+      },
+      "0:defense:securityAvailable": {
+        "n": 26,
+        "sum": 6
+      },
+      "0:defense:continuityAvailable": {
+        "n": 26,
+        "sum": 8
+      },
+      "0:defense:bothAvailable": {
+        "n": 26,
+        "sum": 0
+      },
+      "0:defense:assignedSupportGap": {
+        "n": 26,
+        "sum": 213.10132831884872
+      }
+    },
+    "invalid": 0,
+    "bounds": 0,
+    "frames": 168,
+    "checks": {
+      "pass": true,
+      "shot": true,
+      "regains": true
+    },
+    "errors": 0,
+    "restored": true
+  },
+  {
+    "case": "free",
+    "blue": "4-4-2",
+    "red": "3-4-3",
+    "side": 1,
+    "mode": "both",
+    "seed": 9311,
+    "seconds": 44.99999999999809,
+    "score": [
+      0,
+      0
+    ],
+    "teams": [
+      {
+        "passes": 12,
+        "shots": 0,
+        "receipts": 8,
+        "progressReceipts": 2,
+        "regains": 2,
+        "losses": 2,
+        "thirdEntries": 0,
+        "boxEntries": 0,
+        "chains": 5,
+        "forwardChains": 1,
+        "pressureEpisodes": 22,
+        "pressureReached": 8,
+        "pressureDelaySum": 5.816666666666475,
+        "pressureCensored": 14
+      },
+      {
+        "passes": 22,
+        "shots": 0,
+        "receipts": 16,
+        "progressReceipts": 8,
+        "regains": 2,
+        "losses": 2,
+        "thirdEntries": 1,
+        "boxEntries": 0,
+        "chains": 7,
+        "forwardChains": 4,
+        "pressureEpisodes": 12,
+        "pressureReached": 5,
+        "pressureDelaySum": 0.6749999999999976,
+        "pressureCensored": 7
+      }
+    ],
+    "players": {
+      "3": {
+        "team": 0,
+        "role": "centreBack",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "4": {
+        "team": 0,
+        "role": "fullback",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 1,
+        "losses": 0
+      },
+      "6": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 1,
+        "losses": 0
+      },
+      "7": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      },
+      "9": {
+        "team": 0,
+        "role": "striker",
+        "formation": "4-4-2",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      },
+      "10": {
+        "team": 0,
+        "role": "midfielder",
+        "formation": "4-4-2",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "15": {
+        "team": 1,
+        "role": "fullback",
+        "formation": "3-4-3",
+        "passes": 3,
+        "shots": 0,
+        "receipts": 2,
+        "regains": 0,
+        "losses": 0
+      },
+      "16": {
+        "team": 1,
+        "role": "midfielder",
+        "formation": "3-4-3",
+        "passes": 5,
+        "shots": 0,
+        "receipts": 4,
+        "regains": 0,
+        "losses": 0
+      },
+      "17": {
+        "team": 1,
+        "role": "midfielder",
+        "formation": "3-4-3",
+        "passes": 5,
+        "shots": 0,
+        "receipts": 5,
+        "regains": 0,
+        "losses": 0
+      },
+      "18": {
+        "team": 1,
+        "role": "winger",
+        "formation": "3-4-3",
+        "passes": 1,
+        "shots": 0,
+        "receipts": 0,
+        "regains": 1,
+        "losses": 0
+      },
+      "19": {
+        "team": 1,
+        "role": "winger",
+        "formation": "3-4-3",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 1,
+        "losses": 0
+      },
+      "20": {
+        "team": 1,
+        "role": "striker",
+        "formation": "3-4-3",
+        "passes": 4,
+        "shots": 0,
+        "receipts": 3,
+        "regains": 0,
+        "losses": 0
+      },
+      "21": {
+        "team": 1,
+        "role": "fullback",
+        "formation": "3-4-3",
+        "passes": 2,
+        "shots": 0,
+        "receipts": 1,
+        "regains": 0,
+        "losses": 0
+      }
+    },
+    "proposals": {
+      "195:0:midfielder": {
+        "accepted": 52,
+        "sameStepApplied": 0,
+        "towardDestination": 0
+      },
+      "195:0:striker": {
+        "accepted": 95,
+        "sameStepApplied": 2,
+        "towardDestination": 2
+      },
+      "196:1:fullback": {
+        "accepted": 50,
+        "sameStepApplied": 1,
+        "towardDestination": 1
+      },
+      "194:0:centreBack": {
+        "accepted": 113,
+        "sameStepApplied": 89,
+        "towardDestination": 89
+      },
+      "194:0:striker": {
+        "accepted": 94,
+        "sameStepApplied": 28,
+        "towardDestination": 28
+      },
+      "194:0:midfielder": {
+        "accepted": 167,
+        "sameStepApplied": 3,
+        "towardDestination": 3
+      }
+    },
+    "zones": {
+      "0:middle:pressDistance": {
+        "n": 18,
+        "sum": 205.33103175834162
+      },
+      "0:middle:pressETA": {
+        "n": 18,
+        "sum": 21.288492952814323
+      },
+      "0:middle:pressGoalSide": {
+        "n": 18,
+        "sum": 5
+      },
+      "0:middle:coverGap": {
+        "n": 18,
+        "sum": 209.50486571602002
+      },
+      "0:middle:coverGoalSide": {
+        "n": 18,
+        "sum": 15
+      },
+      "0:middle:coverWithin11": {
+        "n": 18,
+        "sum": 5
+      },
+      "0:middle:centralLaneProtected": {
+        "n": 13,
+        "sum": 8.333333333333334
+      },
+      "0:middle:gapBackMid": {
+        "n": 18,
+        "sum": 314.29340833027914
+      },
+      "0:middle:gapMidFront": {
+        "n": 18,
+        "sum": 239.41404993516127
+      },
+      "0:middle:blockLateralOffset": {
+        "n": 18,
+        "sum": -210.66345440379712
+      },
+      "0:middle:width": {
+        "n": 18,
+        "sum": 765.8171956778086
+      },
+      "0:middle:boxOccupancy": {
+        "n": 18,
+        "sum": 0
+      },
+      "0:middle:boxLaneCount": {
+        "n": 18,
+        "sum": 0
+      },
+      "0:middle:4-4-2:fullback:exterior": {
+        "n": 35,
+        "sum": 22
+      },
+      "0:middle:4-4-2:fullback:distanceBall": {
+        "n": 35,
+        "sum": 1286.1887635340154
+      },
+      "0:middle:4-4-2:centreBack:exterior": {
+        "n": 36,
+        "sum": 0
+      },
+      "0:middle:4-4-2:centreBack:distanceBall": {
+        "n": 36,
+        "sum": 1270.0001643603941
+      },
+      "0:middle:4-4-2:midfielder:exterior": {
+        "n": 62,
+        "sum": 6
+      },
+      "0:middle:4-4-2:midfielder:distanceBall": {
+        "n": 62,
+        "sum": 1343.9544516621363
+      },
+      "0:middle:4-4-2:striker:exterior": {
+        "n": 29,
+        "sum": 0
+      },
+      "0:middle:4-4-2:striker:distanceBall": {
+        "n": 29,
+        "sum": 682.2768458908031
+      },
+      "0:middle:securityAvailable": {
+        "n": 18,
+        "sum": 10
+      },
+      "0:middle:continuityAvailable": {
+        "n": 18,
+        "sum": 0
+      },
+      "0:middle:bothAvailable": {
+        "n": 18,
+        "sum": 0
+      },
+      "0:middle:assignedSupportGap": {
+        "n": 17,
+        "sum": 355.91589026647813
+      },
+      "1:middle:pressDistance": {
+        "n": 81,
+        "sum": 629.9756933483707
+      },
+      "1:middle:pressETA": {
+        "n": 81,
+        "sum": 73.78704035531563
+      },
+      "1:middle:pressGoalSide": {
+        "n": 81,
+        "sum": 38
+      },
+      "1:middle:coverGap": {
+        "n": 81,
+        "sum": 963.9998811858708
+      },
+      "1:middle:coverGoalSide": {
+        "n": 81,
+        "sum": 80
+      },
+      "1:middle:coverWithin11": {
+        "n": 81,
+        "sum": 38
+      },
+      "1:middle:centralLaneProtected": {
+        "n": 46,
+        "sum": 21.666666666666668
+      },
+      "1:middle:gapBackMid": {
+        "n": 81,
+        "sum": 769.2968617639946
+      },
+      "1:middle:gapMidFront": {
+        "n": 81,
+        "sum": 849.6963788155105
+      },
+      "1:middle:blockLateralOffset": {
+        "n": 81,
+        "sum": -269.06100500539395
+      },
+      "1:middle:width": {
+        "n": 81,
+        "sum": 3385.75580058975
+      },
+      "1:middle:boxOccupancy": {
+        "n": 81,
+        "sum": 0
+      },
+      "1:middle:boxLaneCount": {
+        "n": 81,
+        "sum": 0
+      },
+      "1:middle:3-4-3:centreBack:exterior": {
+        "n": 243,
+        "sum": 17
+      },
+      "1:middle:3-4-3:centreBack:distanceBall": {
+        "n": 243,
+        "sum": 5554.212824828498
+      },
+      "1:middle:3-4-3:fullback:exterior": {
+        "n": 153,
+        "sum": 33
+      },
+      "1:middle:3-4-3:fullback:distanceBall": {
+        "n": 153,
+        "sum": 3972.436854720706
+      },
+      "1:middle:3-4-3:midfielder:exterior": {
+        "n": 117,
+        "sum": 0
+      },
+      "1:middle:3-4-3:midfielder:distanceBall": {
+        "n": 117,
+        "sum": 1820.1405348200628
+      },
+      "1:middle:3-4-3:winger:exterior": {
+        "n": 160,
+        "sum": 21
+      },
+      "1:middle:3-4-3:winger:distanceBall": {
+        "n": 160,
+        "sum": 3133.481149199953
+      },
+      "1:middle:3-4-3:striker:exterior": {
+        "n": 56,
+        "sum": 0
+      },
+      "1:middle:3-4-3:striker:distanceBall": {
+        "n": 56,
+        "sum": 1031.9084994664572
+      },
+      "1:middle:securityAvailable": {
+        "n": 81,
+        "sum": 18
+      },
+      "1:middle:continuityAvailable": {
+        "n": 81,
+        "sum": 3
+      },
+      "1:middle:bothAvailable": {
+        "n": 81,
+        "sum": 0
+      },
+      "1:middle:assignedSupportGap": {
+        "n": 79,
+        "sum": 1145.3929070439979
+      },
+      "1:defense:pressDistance": {
+        "n": 11,
+        "sum": 103.46879751364293
+      },
+      "1:defense:pressETA": {
+        "n": 11,
+        "sum": 10.633663890942175
+      },
+      "1:defense:pressGoalSide": {
+        "n": 11,
+        "sum": 7
+      },
+      "1:defense:coverGap": {
+        "n": 11,
+        "sum": 127.81799249806284
+      },
+      "1:defense:coverGoalSide": {
+        "n": 11,
+        "sum": 11
+      },
+      "1:defense:coverWithin11": {
+        "n": 11,
+        "sum": 4
+      },
+      "1:defense:centralLaneProtected": {
+        "n": 11,
+        "sum": 2.6666666666666665
+      },
+      "1:defense:gapBackMid": {
+        "n": 11,
+        "sum": 175.14699512764318
+      },
+      "1:defense:gapMidFront": {
+        "n": 11,
+        "sum": 145.28658494188934
+      },
+      "1:defense:blockLateralOffset": {
+        "n": 11,
+        "sum": -30.877815694255222
+      },
+      "1:defense:width": {
+        "n": 11,
+        "sum": 454.9649209241132
+      },
+      "1:defense:boxOccupancy": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:boxLaneCount": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:3-4-3:centreBack:exterior": {
+        "n": 33,
+        "sum": 0
+      },
+      "1:defense:3-4-3:centreBack:distanceBall": {
+        "n": 33,
+        "sum": 509.9177735839244
+      },
+      "1:defense:3-4-3:midfielder:exterior": {
+        "n": 18,
+        "sum": 0
+      },
+      "1:defense:3-4-3:midfielder:distanceBall": {
+        "n": 18,
+        "sum": 235.0217609044984
+      },
+      "1:defense:3-4-3:winger:exterior": {
+        "n": 22,
+        "sum": 0
+      },
+      "1:defense:3-4-3:winger:distanceBall": {
+        "n": 22,
+        "sum": 304.4680055802299
+      },
+      "1:defense:3-4-3:striker:exterior": {
+        "n": 11,
+        "sum": 0
+      },
+      "1:defense:3-4-3:striker:distanceBall": {
+        "n": 11,
+        "sum": 147.29254129722392
+      },
+      "1:defense:3-4-3:fullback:exterior": {
+        "n": 15,
+        "sum": 6
+      },
+      "1:defense:3-4-3:fullback:distanceBall": {
+        "n": 15,
+        "sum": 382.26950460577916
+      },
+      "1:defense:securityAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:continuityAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:bothAvailable": {
+        "n": 11,
+        "sum": 1
+      },
+      "1:defense:assignedSupportGap": {
+        "n": 11,
+        "sum": 165.17086729085625
+      },
+      "0:defense:pressDistance": {
+        "n": 34,
+        "sum": 306.60691256254376
+      },
+      "0:defense:pressETA": {
+        "n": 34,
+        "sum": 31.481750718303125
+      },
+      "0:defense:pressGoalSide": {
+        "n": 34,
+        "sum": 34
+      },
+      "0:defense:coverGap": {
+        "n": 34,
+        "sum": 349.58301446677956
+      },
+      "0:defense:coverGoalSide": {
+        "n": 34,
+        "sum": 34
+      },
+      "0:defense:coverWithin11": {
+        "n": 34,
+        "sum": 11
+      },
+      "0:defense:centralLaneProtected": {
+        "n": 33,
+        "sum": 12.166666666666666
+      },
+      "0:defense:gapBackMid": {
+        "n": 34,
+        "sum": 316.6773444062276
+      },
+      "0:defense:gapMidFront": {
+        "n": 34,
+        "sum": 526.7580587298139
+      },
+      "0:defense:blockLateralOffset": {
+        "n": 34,
+        "sum": -357.18830391022897
+      },
+      "0:defense:width": {
+        "n": 34,
+        "sum": 1370.2753970873873
+      },
+      "0:defense:boxOccupancy": {
+        "n": 34,
+        "sum": 0
+      },
+      "0:defense:boxLaneCount": {
+        "n": 34,
+        "sum": 0
+      },
+      "0:defense:4-4-2:fullback:exterior": {
+        "n": 66,
+        "sum": 12
+      },
+      "0:defense:4-4-2:fullback:distanceBall": {
+        "n": 66,
+        "sum": 1339.5546106709025
+      },
+      "0:defense:4-4-2:centreBack:exterior": {
+        "n": 63,
+        "sum": 0
+      },
+      "0:defense:4-4-2:centreBack:distanceBall": {
+        "n": 63,
+        "sum": 1197.256110954957
+      },
+      "0:defense:4-4-2:midfielder:exterior": {
+        "n": 115,
+        "sum": 5
+      },
+      "0:defense:4-4-2:midfielder:distanceBall": {
+        "n": 115,
+        "sum": 2187.2785032688407
+      },
+      "0:defense:4-4-2:striker:exterior": {
+        "n": 62,
+        "sum": 10
+      },
+      "0:defense:4-4-2:striker:distanceBall": {
+        "n": 62,
+        "sum": 1422.3821164343497
+      },
+      "0:defense:securityAvailable": {
+        "n": 34,
+        "sum": 5
+      },
+      "0:defense:continuityAvailable": {
+        "n": 34,
+        "sum": 0
+      },
+      "0:defense:bothAvailable": {
+        "n": 34,
+        "sum": 0
+      },
+      "0:defense:assignedSupportGap": {
+        "n": 34,
+        "sum": 497.65299716574975
+      },
+      "1:attack:pressDistance": {
+        "n": 7,
+        "sum": 39.69752328604341
+      },
+      "1:attack:pressETA": {
+        "n": 7,
+        "sum": 4.0580459257782895
+      },
+      "1:attack:pressGoalSide": {
+        "n": 7,
+        "sum": 7
+      },
+      "1:attack:coverGap": {
+        "n": 7,
+        "sum": 84.59902553011243
+      },
+      "1:attack:coverGoalSide": {
+        "n": 7,
+        "sum": 7
+      },
+      "1:attack:coverWithin11": {
+        "n": 7,
+        "sum": 3
+      },
+      "1:attack:gapBackMid": {
+        "n": 7,
+        "sum": 36.41298799805346
+      },
+      "1:attack:gapMidFront": {
+        "n": 7,
+        "sum": 151.1087819261063
+      },
+      "1:attack:blockLateralOffset": {
+        "n": 7,
+        "sum": -108.12355338657306
+      },
+      "1:attack:width": {
+        "n": 7,
+        "sum": 245.34066271321234
+      },
+      "1:attack:boxOccupancy": {
+        "n": 7,
+        "sum": 0
+      },
+      "1:attack:boxLaneCount": {
+        "n": 7,
+        "sum": 0
+      },
+      "1:attack:3-4-3:centreBack:exterior": {
+        "n": 21,
+        "sum": 0
+      },
+      "1:attack:3-4-3:centreBack:distanceBall": {
+        "n": 21,
+        "sum": 597.4302936207253
+      },
+      "1:attack:3-4-3:fullback:exterior": {
+        "n": 14,
+        "sum": 0
+      },
+      "1:attack:3-4-3:fullback:distanceBall": {
+        "n": 14,
+        "sum": 416.60928963014595
+      },
+      "1:attack:3-4-3:midfielder:exterior": {
+        "n": 14,
+        "sum": 0
+      },
+      "1:attack:3-4-3:midfielder:distanceBall": {
+        "n": 14,
+        "sum": 236.31138440560994
+      },
+      "1:attack:3-4-3:winger:exterior": {
+        "n": 7,
+        "sum": 0
+      },
+      "1:attack:3-4-3:winger:distanceBall": {
+        "n": 7,
+        "sum": 44.28087180535471
+      },
+      "1:attack:3-4-3:striker:exterior": {
+        "n": 7,
+        "sum": 0
+      },
+      "1:attack:3-4-3:striker:distanceBall": {
+        "n": 7,
+        "sum": 78.12098092622321
+      },
+      "1:attack:securityAvailable": {
+        "n": 7,
+        "sum": 0
+      },
+      "1:attack:continuityAvailable": {
+        "n": 7,
+        "sum": 0
+      },
+      "1:attack:bothAvailable": {
+        "n": 7,
+        "sum": 0
+      },
+      "1:attack:assignedSupportGap": {
+        "n": 7,
+        "sum": 71.05978422619435
+      }
+    },
+    "invalid": 0,
+    "bounds": 0,
+    "frames": 151,
+    "checks": {
+      "pass": true,
+      "shot": true,
+      "regains": true
+    },
+    "errors": 0,
+    "restored": true
+  }
+]

@@ -1,3 +1,13 @@
+# Hoja de ruta vigente · auditoría 0.700 / motor principal 0.562
+
+11 de diciembre de 2026. Motor de laboratorio: commit [9ee78d7](https://github.com/aanogom429-del/Fase-manager/commit/9ee78d72d7dfc39210e2ba2141525a104672049f). Consultar [auditoría de estado 0.700](docs/AUDITORIA_ESTADO_0700.md) para mapa de versiones, validación, límites y criterios de consolidación.
+
+0.695/700 introducen apoyo anticipado y perfil corporal del receptor ancho, con diagnóstico de primera/segunda recepción y episodios pendientes. Candidato 0.700 = 0.690 +357+358, no unión de todas las ramas. 1545 comprobaciones, 104 secuencias comparativas, 10 casos locales y regresiones. En tres circuitos completos de doce segundos por preset, 0.670 conserva 4 s en 3/3; 0.690 y 0.700 en 0/3, con pérdidas observadas 3/3. No promover 0.700. En nuevas geometrías falla segundo enlace (4/4 por preset); dos descargas locales sí conservan 4 s y cuatro preparaciones inválidas se cancelan. Servicios 263: 10 rasos y 5 aéreos por motor en comparativa, sin pases atrás. No validación de goles, partido completo, navegador ni tracking real.
+
+**Siguiente bloque 0.701–0.710:** resolver segundo enlace y conservación con comparación de ablación sobre 0.670, no sumar mecanismos sin demostrar utilidad. A1–A7, MP1–MP11, etapas A–C conservan sus criterios abiertos. Revisar despliegue y Simplificar presets antes de promover. Botones principal 0.562 y verde 0.610 intactos; referencia experimental de conservación 0.670 y candidato 0.700 accesibles por URL.
+
+---
+
 # Hoja de ruta vigente · auditoría 0.690 / motor principal 0.562
 
 11 de diciembre de 2026. HTML del laboratorio: blob `10872308076221eb56d9654a6b9b388e4fd02797`, commit [330666f](https://github.com/aanogom429-del/Fase-manager/commit/330666f738258c2d726d10a9b5856f79418595d2). Principal 0.562 y botón verde 0.610 conservados; entradas públicas históricas intactas. Ensayos risk685 = exploit680 +355; risk690 = risk685 +356. No acumulan 340–347. Acceso directo motor=685/690 y selector.

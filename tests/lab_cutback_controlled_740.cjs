@@ -18,8 +18,8 @@ const {e,logs,nodes}=env(),results=[];
 
 
 // Seeded final-third state, not a full build-up. Only update after the normal decision.
-for(const t of [0,1])for(const mode of ["open","blocked","hidden"]){
- e.jlStartScenario("flank",t,e.ftLabPresets.attack740,13051);
+for(const preset of ["cutback738","attack740"])for(const t of [0,1])for(const mode of ["open","blocked","hidden"]){
+ e.jlStartScenario("flank",t,e.ftLabPresets[preset],13051);
  const a=e.get(),p=a.owner,mirror=(x,y)=>({x:t?100-x:x,y:t?64-y:y}),mates=a.players.filter(q=>q.t===t&&q!==p);
  const receiver=mates.find(q=>q.role==="midfielder"&&!e.fm599Wide(q));
  Object.assign(p,mirror(94,54),{bodyAngle:Math.atan2(t?19:-19,t?12:-12),controlUntil:0,recoveryUntil:0,scanUntil:0,vx:0,vy:0,receivedAt:0});
@@ -40,6 +40,6 @@ for(const t of [0,1])for(const mode of ["open","blocked","hidden"]){
   after={service,mode:z.jmStats[364],passes:z.passes,losses:z.turnovers};
  }else check(!q,"reject blocked or hidden target");
  check(!Object.values(e.get().jmStats).some(q=>q.errors),"errors");
- results.push({t,mode,kind:q?.kind,target:q?.m.id,expected:receiver.id,after});
+ results.push({preset,t,mode,kind:q?.kind,target:q?.m.id,expected:receiver.id,after});
 }
 check(!logs.length,"logs");console.log(JSON.stringify({checks:count,results}));

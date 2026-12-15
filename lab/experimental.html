@@ -5693,7 +5693,7 @@ function pos264Plan(p,mates,view){
   const a=(m.x-p.x)*dir;if(a<-3||a>11||Math.abs(m.y-p.y)<4)continue;
   if(jmOn(366)&&(!jlVisiblePass(p,m,view,5,15)||Math.abs(angleDelta(Math.atan2(m.y-p.y,m.x-p.x),p.bodyAngle))>Math.PI/3||perceivedLane(p,m,future).risk>2.8||perceivedSpace(m,future)<5))continue;
   for(const dy of [Math.sign(32-p.y)*4,0,-Math.sign(m.y-p.y)*4]){
-   const q={x:clamp(p.x+dir*Math.min(12,gd-5),4,96),y:clamp(p.y+dy,14,50)};
+   const q={x:clamp(p.x+dir*Math.min(jmOn(366)?9:12,gd-5),4,96),y:clamp(p.y+dy,14,50)};
    if((q.x-p.x)*dir<7||d(q,m)<5||d(q,m)>22||!perceives(p,q)||perceivedSpace(q,view)<4.2||perceivedLane(m,q,view).risk>3.5)continue;
    if(mates.some(v=>v.id!==m.id&&v.memoryAge===0&&d(v,q)<4))continue;
    if(jmOn(267)&&!jlTrial(267,()=>pos267Run(p,q,view)))continue;

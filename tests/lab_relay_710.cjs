@@ -15,13 +15,15 @@ function env(){
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const {e,logs,nodes}=env(),results=[];
+const ablation=process.argv[3]==="ablation";
+if(ablation)e.ftLabPresets={...e.ftLabPresets,...Object.fromEntries([353,354,355,356,357,358].map(m=>["only"+m,[...e.ftLabPresets.route670,m]]))};
 
 
 // Development-selected synthetic initial geometry, not an independent holdout.
 // Every step after setup uses the normal game clock and autonomous update.
-for(const preset of ["route670","relay710"])for(const t of [0,1])for(const mode of (process.argv[3]==="geometry"?["wider","deeper"]:["openRoute","blockedLink","noLoad"])){
+for(const preset of (ablation?["only353","only354","only355","only356","only357","only358"]:["route670","relay710"]))for(const t of [0,1])for(const mode of (ablation?["openRoute"]:process.argv[3]==="geometry"?["wider","deeper"]:["openRoute","blockedLink","noLoad"])){
  e.jlStartScenario("supportEscape",t,e.ftLabPresets[preset],Number(process.argv[2]||13017));
- check(e.fmPhysicalLabel().startsWith(preset==="relay710"?"0.710":"0.670"),"active preset");
+ if(!ablation)check(e.fmPhysicalLabel().startsWith(preset==="relay710"?"0.710":"0.670"),"active preset");
  const a=e.get(),p=a.owner,mirror=(x,y)=>({x:t?100-x:x,y:t?64-y:y});
  const mates=a.players.filter(q=>q.t===t&&q!==p),wide=mates.find(q=>e.fm599Wide(q)&&(t?q.y<32:q.y>32)),central=mates.find(q=>q.role==="midfielder"&&!e.fm599Wide(q));
  Object.assign(p,mirror(42,14),{bodyAngle:t?-Math.PI/2:Math.PI/2,controlUntil:0,recoveryUntil:0,scanUntil:0});

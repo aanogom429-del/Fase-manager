@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../lab/experimental.html'),'utf8');
 const src=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(src);
 const marker='requestAnimationFrame(frame);\n})();';
-const expose="globalThis.__engine={ftLabPresets,jlStartScenario,update,get:()=>({owner,flight,players,bx,by,elapsed,passes,shots,turnovers,jmStats,restart,restartGuard,offsidePhase,roll:pos292Roll,loose,ballHeight,trace:[...destinationTrace.values()],handoff:fm580Rows,paths:fm590Rows}),fmPhysicalLabel,pos292Residual,pos292Step,pos292Advance,movement,setDestinationTrace,fm562Enforce,defensiveOrder,defensiveBlockTargets,fmValidSharedModes,fm520Shape,fm520Targets,fm520Policy,beginRestart,kickTo,capture,observeTeammates,observeRivals,perceivedOpposition,launchTest:(p,x,y,loft)=>{releaseKick(p,x,y,'pass');flight.loft=loft;},setBall:(x,y)=>{bx=x;by=y;}};\n})();";
+const expose="globalThis.__engine={ftLabPresets,jlStartScenario,update,get:()=>({owner,flight,players,bx,by,elapsed,passes,shots,turnovers,jmStats,restart,restartGuard,offsidePhase,roll:pos292Roll,loose,ballHeight,trace:[...destinationTrace.values()],handoff:fm580Rows,paths:fm590Rows,lossPending:fm760Loss}),fmPhysicalLabel,pos292Residual,pos292Step,pos292Advance,movement,setDestinationTrace,fm562Enforce,defensiveOrder,defensiveBlockTargets,fmValidSharedModes,fm520Shape,fm520Targets,fm520Policy,beginRestart,kickTo,capture,observeTeammates,observeRivals,perceivedOpposition,launchTest:(p,x,y,loft)=>{releaseKick(p,x,y,'pass');flight.loft=loft;},setBall:(x,y)=>{bx=x;by=y;}};\n})();";
 const instrument=src.replace(marker,expose);
 if(instrument===src)throw Error('instrumentation');
 function env(){
@@ -31,6 +31,6 @@ for(const preset of ["defense749","defense760"])for(const t of [0,1])for(const s
   if((lead.appliedX-c.appliedX)*dir<3.49){badCover++;const depth=def?100-lead.appliedX:lead.appliedX;if(depth>=5.5)feasibleBad++;else limitedBad++;}
   if(a.players.filter(q=>q.t===def&&q.role!=="keeper"&&Math.hypot(q.x-p.x,q.y-p.y)<3).length>1)actualDouble++;
  }
- const a=e.get();check(n>0,"observations");check(!Object.values(a.jmStats).some(q=>q.errors),"errors");check(a.players.every(p=>[p.x,p.y,p.vx,p.vy,p.bodyAngle].every(Number.isFinite)),"finite");results.push({preset,t,scene,height,n,changes,rapid,duplicate,badCover,feasibleBad,limitedBad,actualDouble,passes:a.passes,losses:a.turnovers,handoff:a.handoff[def],paths:a.paths[def]});
+ const a=e.get();check(n>0,"observations");for(let t=0;t<2;t++){const r=a.paths[t];check(r.lossEpisodes===r.lossRecovered2+r.lossRecovered5+r.lossExpired+r.lossCensored+Number(!!a.lossPending[t]),"loss accounting");}check(!Object.values(a.jmStats).some(q=>q.errors),"errors");check(a.players.every(p=>[p.x,p.y,p.vx,p.vy,p.bodyAngle].every(Number.isFinite)),"finite");results.push({preset,t,scene,height,n,changes,rapid,duplicate,badCover,feasibleBad,limitedBad,actualDouble,passes:a.passes,losses:a.turnovers,handoff:a.handoff[def],paths:a.paths[def],lossRows:a.paths,lossPending:a.lossPending});
 }
 check(!logs.length,"logs");console.log(JSON.stringify({checks:count,results}));

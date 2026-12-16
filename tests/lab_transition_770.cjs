@@ -15,7 +15,8 @@ function env(){
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
 const results=[];
-for(const preset of ["observe765","transition770"])for(const t of [0,1])for(const scene of [process.argv[2]||"trap"])for(const height of ["bajo","medio","alto"]){
+const pair=process.argv[5]==="observer"?["defense749","observe765"]:process.argv[5]==="repeat"?["observe765","observe765"]:["observe765","transition770"];
+for(const preset of pair)for(const t of [0,1])for(const scene of [process.argv[2]||"trap"])for(const height of ["bajo","medio","alto"]){
  const {e,logs,nodes}=env();e.jlStartScenario(scene,t,e.ftLabPresets[preset],Number(process.argv[3]||13002));const def=1-t;
  nodes["def-height-"+def].value=height;nodes["def-height-"+def].onchange();
  nodes["def-policy-"+def].value=height==="alto"?"recuperar":height==="bajo"?"replegar":"auto";nodes["def-policy-"+def].onchange();e.setDestinationTrace(true);
@@ -33,4 +34,5 @@ for(const preset of ["observe765","transition770"])for(const t of [0,1])for(cons
  }
  const a=e.get();check(!logs.length,"logs");check(n>0,"observations");for(let t=0;t<2;t++){const r=a.paths[t];check(r.lossEpisodes===r.lossRecovered2+r.lossRecovered5+r.lossExpired+r.lossCensored+Number(!!a.lossPending[t]),"loss accounting");}check(!Object.values(a.jmStats).some(q=>q.errors),"errors");check(a.players.every(p=>[p.x,p.y,p.vx,p.vy,p.bodyAngle].every(Number.isFinite)),"finite");results.push({preset,t,scene,height,n,changes,rapid,duplicate,badCover,feasibleBad,limitedBad,actualDouble,passes:a.passes,losses:a.turnovers,handoff:a.handoff[def],paths:{...a.paths[def]},lossRows:a.paths.map(r=>({...r})),lossPending:a.lossPending.map(b=>b?{...b}:null)});
 }
+if(process.argv[5]==="observer"||process.argv[5]==="repeat"){const keys=["n","rapid","duplicate","badCover","feasibleBad","limitedBad","actualDouble","losses","changes","passes"];for(let i=0;i<6;i++)check(keys.every(k=>results[i][k]===results[i+6][k]),"paired reproducibility / neutral observer");}
 console.log(JSON.stringify({checks:count,results}));

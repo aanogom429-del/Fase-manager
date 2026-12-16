@@ -20,7 +20,7 @@ for(const preset of ["defense749","defense760"])for(const t of [0,1])for(const s
  nodes["def-height-"+def].value=height;nodes["def-height-"+def].onchange();
  nodes["def-policy-"+def].value=height==="alto"?"recuperar":height==="bajo"?"replegar":"auto";nodes["def-policy-"+def].onchange();e.setDestinationTrace(true);
  let feasibleBad=0,limitedBad=0,n=0,changes=0,duplicate=0,badCover=0,actualDouble=0,prev=null,rapid=0,lastChange=-Infinity;
- for(let i=0;i<720;i++){const old=e.get().owner;e.update(1/120);const a=e.get(),p=a.owner;
+ for(let i=0;i<Number(process.argv[4]||720);i++){const old=e.get().owner;e.update(1/120);const a=e.get(),p=a.owner;
   if(!p||p!==old||p.t!==t||a.flight||a.restart){prev=null;lastChange=-Infinity;continue;}
   const press=a.players.find(q=>q.t===def&&q.defDuty==="press"),cover=a.players.find(q=>q.t===def&&q.defDuty==="cover");
   if(!press||!cover)continue;const trace=a.trace.filter(r=>r.team===def&&r.appliedX!==undefined);

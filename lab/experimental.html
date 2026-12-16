@@ -2944,9 +2944,11 @@ function defendingTarget(p,rank,ballPos){
 // layer, including cached intentions. Retain normal acceleration/braking.
 // 0.581–0.587: distinguish a feasible diagonal cover from a goal-line
 // constraint, and route non-pressers away from the carrier's local corridor.
-const fm590Row=()=>({readings:0,goalLimited:0,goalCover:0,pathChecks:0,pathChanges:0,exitChanges:0,unavoidable:0,pressSwitches:0,depthFeasible:0,depthLimited:0,depthPreserved:0});
-let fm590Rows=[fm590Row(),fm590Row()],fm590Previous=[null,null],fm590Exit=new Map();
-function fm590Reset(clear){fm590Previous=[null,null];fm590Exit.clear();if(clear)fm590Rows=[fm590Row(),fm590Row()];}
+const fm590Row=()=>({readings:0,goalLimited:0,goalCover:0,pathChecks:0,pathChanges:0,exitChanges:0,unavoidable:0,pressSwitches:0,depthFeasible:0,depthLimited:0,depthPreserved:0,lossEpisodes:0,lossRecovered2:0,lossRecovered5:0,lossExpired:0,lossCensored:0});
+let fm590Rows=[fm590Row(),fm590Row()],fm590Previous=[null,null],fm590Exit=new Map(),fm760Loss=[null,null];
+function fm590Reset(clear){for(const b of fm760Loss)if(b)fm590Rows[b.t].lossCensored++;fm760Loss=[null,null];fm590Previous=[null,null];fm590Exit.clear();if(clear)fm590Rows=[fm590Row(),fm590Row()];}
+function fm760Tick(){for(const b of fm760Loss){if(!b)continue;const r=fm590Rows[b.t];if(restart||guided||matchStopped||!jmModes.has(367)){r.lossCensored++;fm760Loss[b.t]=null;}else if(elapsed-b.at>=5){r.lossExpired++;fm760Loss[b.t]=null;}}}
+function fm760Contact(t,previous){if(!jmOn(367)||guided||restart||t===previous)return;const b=fm760Loss[t];if(b){const age=elapsed-b.at,r=fm590Rows[t];if(age<=2)r.lossRecovered2++;else if(age<=5)r.lossRecovered5++;else r.lossExpired++;fm760Loss[t]=null;}if(fm760Loss[previous])fm590Rows[previous].lossCensored++;fm760Loss[previous]={t:previous,at:elapsed};fm590Rows[previous].lossEpisodes++;}
 function fm590Enabled(){return jmOn(337)&&!guided&&!restart&&!!owner&&!flight;}
 function fm590GoalCover(p,press,lead,ball){
  const dir=direction(p.t),goal=p.t?100:0,depth=q=>(q.x-goal)*dir;
@@ -3004,7 +3006,7 @@ function fm590Coordinate(moves,t,order,ball){
    const leadDepth=t?100-pressTarget.x:pressTarget.x;
    if(leadDepth>=5.5)row.depthFeasible++;else row.depthLimited++;
    // Preserve the best possible longitudinal separation at the pitch boundary.
-   if((pressTarget.x-base.x)*dir>=Math.min(3.5,Math.max(0,leadDepth-2))-.01){row.depthPreserved++;continue;}
+   if((pressTarget.x-base.x)*dir>=Math.min(3.5,Math.max(0,leadDepth-2))-.01){row.depthPreserved++;if(leadDepth<5.5)continue;}
   }
   if(p===cover&&goalDepth<=25&&(pressTarget.x-base.x)*dir<3.49){
    row.goalLimited++;const q=fm590GoalCover(p,press,pressTarget,ball);
@@ -3064,7 +3066,7 @@ function fm610Contact(p,f){
  if(lines&&gain>=5){r.lineReceipts++;r.linesCrossed+=lines;}
  if(Math.abs(p.y-a.y)>=30&&(p.y-32)*(a.y-32)<0)r.switchReceipts++;
 }
-function fm610Tick(){fm614Tick();fm630Tick();fm640Observe();fm650Tick();
+function fm610Tick(){fm760Tick();fm614Tick();fm630Tick();fm640Observe();fm650Tick();
  fm620Episodes=fm620Episodes.filter(a=>{const r=fm610Rows[a.t],age=elapsed-a.at;if(restart||guided||matchStopped){r.retentionCensored++;return false;}if(owner&&owner.t!==a.t||flight&&flight.t!==a.t){r.retentionLost++;return false;}if(!owner&&!flight){r.retentionCensored++;return false;}if(age>=2&&!a.two){a.two=true;r.retention2++;}if(age>=4){r.retention4++;return false;}return true;});
  if(fm610Pending&&(restart||guided||matchStopped||!flight&&!pos292Roll)){fm610Rows[fm610Pending.t].censored++;fm610Pending=null;}
  if(!fm610Observed()||!owner||isKeeper(owner)||elapsed-fm610Last<.2)return;
@@ -4083,7 +4085,7 @@ function capture(p,why,rollingContact=null){
  if(firstTouch){p.controlUntil=elapsed;p.controlDuration=0;wall.returnMode='firstTouch';}else if(wall)wall.returnMode='control';
  fmAuditReceipt(p,flight||rollInput?.incoming,rollInput?.speed??pos306Speed(flight),!!rollInput,wall,firstTouch);
  if(pos264Wall&&!(p===pos264Wall.target&&flight?.from===pos264Wall.actor&&flight.target===p))pos264Wall=null;
- const previousTeam=owner?owner.t:flight?flight.t:lastTouchTeam;fm610Contact(p,flight||rollInput?.incoming);fm599Capture(p,flight||rollInput?.incoming,previousTeam);if(previousTeam!==p.t)fm610Plan=null;recordMeasurementTouch(p);if((owner?owner.t:flight?flight.t:lastTouchTeam)!==p.t)turnovers++;lastTouchTeam=p.t;owner=p;p.scanUntil=0;flight=null;loose=false;ballHeight=0;bx=p.x;by=p.y;decision=.15+jxDraw('receipt_delay',p.id)*.20;p.driveX=p.x;p.driveY=p.y;report((p.t?'Rojo':'Azul')+' #'+p.n+' '+why);if(previousTeam!==p.t){for(const q of players){delete q.attackOrigin;delete q.attackSupport;delete q.supportReturnUntil;delete q.attackBalance;clearMidConnection(q);clearFlankComplement(q);delete q.lineCoverFor;delete q.lineExitAt;delete q.defOrigin;delete q.defDuty;delete q.defSlotFor;}for(const q of players){delete q.markId;if(q.t===previousTeam)q.lossPressUntil=elapsed+2;else delete q.lossPressUntil;}startLossTrace(previousTeam);}if(guided&&stage==='resolve')resolution=why;}
+ const previousTeam=owner?owner.t:flight?flight.t:lastTouchTeam;if(previousTeam===0||previousTeam===1)fm760Contact(p.t,previousTeam);fm610Contact(p,flight||rollInput?.incoming);fm599Capture(p,flight||rollInput?.incoming,previousTeam);if(previousTeam!==p.t)fm610Plan=null;recordMeasurementTouch(p);if((owner?owner.t:flight?flight.t:lastTouchTeam)!==p.t)turnovers++;lastTouchTeam=p.t;owner=p;p.scanUntil=0;flight=null;loose=false;ballHeight=0;bx=p.x;by=p.y;decision=.15+jxDraw('receipt_delay',p.id)*.20;p.driveX=p.x;p.driveY=p.y;report((p.t?'Rojo':'Azul')+' #'+p.n+' '+why);if(previousTeam!==p.t){for(const q of players){delete q.attackOrigin;delete q.attackSupport;delete q.supportReturnUntil;delete q.attackBalance;clearMidConnection(q);clearFlankComplement(q);delete q.lineCoverFor;delete q.lineExitAt;delete q.defOrigin;delete q.defDuty;delete q.defSlotFor;}for(const q of players){delete q.markId;if(q.t===previousTeam)q.lossPressUntil=elapsed+2;else delete q.lossPressUntil;}startLossTrace(previousTeam);}if(guided&&stage==='resolve')resolution=why;}
 // 0.292: a missed ground pass keeps residual momentum. The old flight
 // speed is unchanged; residual speed is a provisional pass-length proxy.
 let pos292Roll=null;

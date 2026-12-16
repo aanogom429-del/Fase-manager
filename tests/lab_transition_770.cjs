@@ -14,9 +14,9 @@ function env(){
  return {e:globalThis.__engine,logs,nodes};
 }
 let count=0;function check(v,m){if(!v)throw Error(m);count++;}
-const {e,logs,nodes}=env(),results=[];
+const results=[];
 for(const preset of ["observe765","transition770"])for(const t of [0,1])for(const scene of [process.argv[2]||"trap"])for(const height of ["bajo","medio","alto"]){
- e.jlStartScenario(scene,t,e.ftLabPresets[preset],Number(process.argv[3]||13002));const def=1-t;
+ const {e,logs,nodes}=env();e.jlStartScenario(scene,t,e.ftLabPresets[preset],Number(process.argv[3]||13002));const def=1-t;
  nodes["def-height-"+def].value=height;nodes["def-height-"+def].onchange();
  nodes["def-policy-"+def].value=height==="alto"?"recuperar":height==="bajo"?"replegar":"auto";nodes["def-policy-"+def].onchange();e.setDestinationTrace(true);
  let feasibleBad=0,limitedBad=0,n=0,changes=0,duplicate=0,badCover=0,actualDouble=0,prev=null,rapid=0,lastChange=-Infinity;
@@ -31,6 +31,6 @@ for(const preset of ["observe765","transition770"])for(const t of [0,1])for(cons
   if((lead.appliedX-c.appliedX)*dir<3.49){badCover++;const depth=def?100-lead.appliedX:lead.appliedX;if(depth>=5.5)feasibleBad++;else limitedBad++;}
   if(a.players.filter(q=>q.t===def&&q.role!=="keeper"&&Math.hypot(q.x-p.x,q.y-p.y)<3).length>1)actualDouble++;
  }
- const a=e.get();check(n>0,"observations");for(let t=0;t<2;t++){const r=a.paths[t];check(r.lossEpisodes===r.lossRecovered2+r.lossRecovered5+r.lossExpired+r.lossCensored+Number(!!a.lossPending[t]),"loss accounting");}check(!Object.values(a.jmStats).some(q=>q.errors),"errors");check(a.players.every(p=>[p.x,p.y,p.vx,p.vy,p.bodyAngle].every(Number.isFinite)),"finite");results.push({preset,t,scene,height,n,changes,rapid,duplicate,badCover,feasibleBad,limitedBad,actualDouble,passes:a.passes,losses:a.turnovers,handoff:a.handoff[def],paths:{...a.paths[def]},lossRows:a.paths.map(r=>({...r})),lossPending:a.lossPending.map(b=>b?{...b}:null)});
+ const a=e.get();check(!logs.length,"logs");check(n>0,"observations");for(let t=0;t<2;t++){const r=a.paths[t];check(r.lossEpisodes===r.lossRecovered2+r.lossRecovered5+r.lossExpired+r.lossCensored+Number(!!a.lossPending[t]),"loss accounting");}check(!Object.values(a.jmStats).some(q=>q.errors),"errors");check(a.players.every(p=>[p.x,p.y,p.vx,p.vy,p.bodyAngle].every(Number.isFinite)),"finite");results.push({preset,t,scene,height,n,changes,rapid,duplicate,badCover,feasibleBad,limitedBad,actualDouble,passes:a.passes,losses:a.turnovers,handoff:a.handoff[def],paths:{...a.paths[def]},lossRows:a.paths.map(r=>({...r})),lossPending:a.lossPending.map(b=>b?{...b}:null)});
 }
-check(!logs.length,"logs");console.log(JSON.stringify({checks:count,results}));
+console.log(JSON.stringify({checks:count,results}));

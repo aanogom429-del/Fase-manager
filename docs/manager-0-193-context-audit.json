@@ -1,0 +1,143 @@
+{
+  "version": "0.193 exploratory comparison",
+  "engine": "05710c526fe024a9a725a4a9195c5ca7dce6ce36",
+  "test": "tests/manager-0-193-context.mjs",
+  "method": "Ten reruns of the same 0.190 seeds, not independent replications. Same 5 Hz, pitch dimensions, 11v11, carrier-nearest <=1.5m and second nearest >=nearest+0.5m, same longitudinal thirds. Simulator also requires actual owner and live status; Metrica uses event-based exclusions without observed ball state. Outfield width and depth, nearest distances, carrier-opponent distance and geometric support angle. Pooled frames, no causal inference or matched formations, possessions or opponent strategy. Real-provider data previously seen.",
+  "real": {
+    "defensive": {
+      "frames": 6171,
+      "widthPoss": 46.49617930643331,
+      "depthPoss": 36.7589013936153,
+      "widthDef": 38.908716593744934,
+      "depthDef": 35.5611192513369,
+      "nearestMate": 11.143610873440284,
+      "nearestRival": 6.732889061740398,
+      "carrierPressure": 9.222427191703128,
+      "supportAngle": 74.29406212931454,
+      "supportDistance": 15.243498168854316
+    },
+    "middle": {
+      "frames": 12459,
+      "widthPoss": 51.94478590577093,
+      "depthPoss": 33.148157925997275,
+      "widthDef": 37.83982092463279,
+      "depthDef": 28.256856810337908,
+      "nearestMate": 10.731477550365197,
+      "nearestRival": 6.995773601412633,
+      "carrierPressure": 6.30236413034754,
+      "supportAngle": 93.64070845172165,
+      "supportDistance": 16.618925218717393
+    },
+    "attacking": {
+      "frames": 4696,
+      "widthPoss": 45.208935626064736,
+      "depthPoss": 36.542423935264054,
+      "widthDef": 34.049926618398636,
+      "depthDef": 32.21334529386712,
+      "nearestMate": 9.744274318568996,
+      "nearestRival": 6.260323381601362,
+      "carrierPressure": 4.315753662691652,
+      "supportAngle": 76.65388057921636,
+      "supportDistance": 14.583648594548553
+    }
+  },
+  "sim": {
+    "global": {
+      "runs": 5,
+      "seconds": 450.00000000008845,
+      "samples": 2250,
+      "eligible": 1458,
+      "box": 18,
+      "errors": 0,
+      "invalid": 0,
+      "restored": true,
+      "zones": {
+        "defensive": {
+          "frames": 391,
+          "widthPoss": 46.887289197359124,
+          "depthPoss": 34.37167861075203,
+          "widthDef": 38.2848935821534,
+          "depthDef": 26.251312173140903,
+          "nearestMate": 9.092521026841492,
+          "nearestRival": 10.085341266331893,
+          "carrierPressure": 10.706295023827488,
+          "supportAngle": 82.7727457137553,
+          "supportDistance": 11.71410585871391
+        },
+        "middle": {
+          "frames": 974,
+          "widthPoss": 43.78206990035169,
+          "depthPoss": 34.664657049586786,
+          "widthDef": 37.72878014299681,
+          "depthDef": 27.66577076596973,
+          "nearestMate": 9.15316517617819,
+          "nearestRival": 11.204573581521084,
+          "carrierPressure": 8.374061583726375,
+          "supportAngle": 77.27296924695472,
+          "supportDistance": 14.463213131530994
+        },
+        "attacking": {
+          "frames": 93,
+          "widthPoss": 44.590342755551376,
+          "depthPoss": 37.59474781737966,
+          "widthDef": 39.1077678625052,
+          "depthDef": 23.868416423749384,
+          "nearestMate": 9.285425306352854,
+          "nearestRival": 12.30988666000439,
+          "carrierPressure": 5.6666543957940405,
+          "supportAngle": 80.91798946721319,
+          "supportDistance": 19.39539944428063
+        }
+      }
+    },
+    "combined": {
+      "runs": 5,
+      "seconds": 450.00000000008845,
+      "samples": 2250,
+      "eligible": 1527,
+      "box": 0,
+      "errors": 0,
+      "invalid": 0,
+      "restored": true,
+      "zones": {
+        "defensive": {
+          "frames": 321,
+          "widthPoss": 45.16087730381423,
+          "depthPoss": 33.27245550470762,
+          "widthDef": 37.47040816147396,
+          "depthDef": 28.42562850062463,
+          "nearestMate": 9.229957786451608,
+          "nearestRival": 10.356801998958233,
+          "carrierPressure": 9.661623362467783,
+          "supportAngle": 84.5851486782187,
+          "supportDistance": 11.603388777831631
+        },
+        "middle": {
+          "frames": 1113,
+          "widthPoss": 43.35439756213342,
+          "depthPoss": 35.1544557450147,
+          "widthDef": 38.705270686638166,
+          "depthDef": 27.931434416274172,
+          "nearestMate": 9.229757171971135,
+          "nearestRival": 11.513358849551931,
+          "carrierPressure": 8.470554686908171,
+          "supportAngle": 79.13650550579254,
+          "supportDistance": 13.841358668406965
+        },
+        "attacking": {
+          "frames": 93,
+          "widthPoss": 40.15430438000144,
+          "depthPoss": 37.53972219556887,
+          "widthDef": 36.641232616245006,
+          "depthDef": 24.31219234948776,
+          "nearestMate": 8.603914226508826,
+          "nearestRival": 13.81212049093348,
+          "carrierPressure": 4.565291783077338,
+          "supportAngle": 66.36980041766547,
+          "supportDistance": 16.82133614999138
+        }
+      }
+    }
+  },
+  "decision": "Descriptive discrepancies: nearest opponents farther away across all thirds, especially final third (global 12.31m vs Metrica 6.26m); middle-third possession width too narrow; near supports too close in defensive/middle thirds; final-third presence rare. Carrier-specific opponent distance is different from all-player nearest-opponent distance. Use as hypotheses for next defensive coordination/attack progression tests, not hard-coded targets. No engine change or scientific validation."
+}

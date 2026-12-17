@@ -1,0 +1,84 @@
+{
+  "sums": {
+    "baseline": {
+      "losses": {
+        "ground_pass": 16,
+        "shot_recovery": 7,
+        "aerial_pass": 3,
+        "possession_challenge": 4
+      },
+      "samples": 662,
+      "security": 165,
+      "continuity": 257,
+      "both": 48,
+      "nearestSum": 6160.264390891398,
+      "nearestN": 648,
+      "events": 30,
+      "noOutletLoss": 18,
+      "withContext": 30,
+      "passes": 128,
+      "shots": 13,
+      "turnovers": 30,
+      "boxEntries": 11,
+      "boxReceipts": 12,
+      "strikerBox": 30,
+      "strikerEligibleFrames": 68,
+      "errors": 0,
+      "bounds": 0
+    },
+    "candidate": {
+      "losses": {
+        "ground_pass": 26,
+        "aerial_pass": 9,
+        "possession_challenge": 3,
+        "shot_recovery": 8
+      },
+      "samples": 687,
+      "security": 212,
+      "continuity": 191,
+      "both": 54,
+      "nearestSum": 6455.1439248575625,
+      "nearestN": 637,
+      "events": 46,
+      "noOutletLoss": 18,
+      "withContext": 46,
+      "passes": 101,
+      "shots": 15,
+      "turnovers": 46,
+      "boxEntries": 20,
+      "boxReceipts": 13,
+      "strikerBox": 67,
+      "strikerEligibleFrames": 105,
+      "errors": 0,
+      "bounds": 0
+    },
+    "guarded": {
+      "losses": {
+        "ground_pass": 23,
+        "shot_recovery": 5,
+        "aerial_pass": 4,
+        "possession_challenge": 4
+      },
+      "samples": 670,
+      "security": 213,
+      "continuity": 238,
+      "both": 80,
+      "nearestSum": 6111.02889424181,
+      "nearestN": 629,
+      "events": 36,
+      "noOutletLoss": 17,
+      "withContext": 36,
+      "passes": 119,
+      "shots": 9,
+      "turnovers": 36,
+      "boxEntries": 14,
+      "boxReceipts": 12,
+      "strikerBox": 36,
+      "strikerEligibleFrames": 64,
+      "errors": 0,
+      "bounds": 0
+    }
+  },
+  "scope": "30 synthetic 20s trials; 10 reused seeds, three arms; observed loss mechanisms not causal attribution, both teams; pass error is numerical deviation not proof of cause",
+  "integrity": true
+}

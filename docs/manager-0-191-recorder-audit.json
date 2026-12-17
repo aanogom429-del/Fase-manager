@@ -1,0 +1,38 @@
+{
+  "version": "0.191 / 1.92",
+  "engine": "05710c526fe024a9a725a4a9195c5ca7dce6ce36",
+  "baseline": "3cb4be8ad7db73acbadc7db4061ba6c2f2a22db4",
+  "results": [
+    {
+      "seed": 7101,
+      "checkpoints": 6,
+      "samples": 31,
+      "parity": true,
+      "cadence": true,
+      "reset": true,
+      "guidedRejected": true,
+      "formationStop": true
+    },
+    {
+      "seed": 7103,
+      "checkpoints": 6,
+      "samples": 31,
+      "parity": true,
+      "cadence": true,
+      "reset": true,
+      "guidedRejected": true,
+      "formationStop": true
+    },
+    {
+      "seed": 7109,
+      "checkpoints": 6,
+      "samples": 31,
+      "parity": true,
+      "cadence": true,
+      "reset": true,
+      "guidedRejected": true,
+      "formationStop": true
+    }
+  ],
+  "scope": "Executed JavaScript with mock DOM; browser download tested separately by CI. Baseline HTML can be recovered via git show 8879966:index.html > baseline.html."
+}

@@ -1,0 +1,42 @@
+{
+  "parity": [
+    {
+      "seed": 12601,
+      "checkpoints": 15,
+      "exact": true
+    },
+    {
+      "seed": 12611,
+      "checkpoints": 15,
+      "exact": true
+    }
+  ],
+  "startup": {
+    "active": [
+      260,
+      261,
+      262,
+      263,
+      264,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      282,
+      283,
+      284,
+      291,
+      292,
+      293,
+      294,
+      306,
+      311
+    ],
+    "seconds": 2.9833333333333254,
+    "movement": 15.344878633699466,
+    "running": true
+  },
+  "limitations": "Numerical mock DOM, not browser; parity with prior 0.304 preset, not new 0.400 in every situation."
+}

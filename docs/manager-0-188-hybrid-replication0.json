@@ -1,0 +1,904 @@
+[
+  {
+    "mode": "global",
+    "seed": 5209,
+    "seconds": 45,
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "width": {
+      "checks": 0,
+      "changes": 0,
+      "guarded": 0,
+      "active": false
+    },
+    "attack": {
+      "decisions": 95,
+      "third": 8,
+      "box": 0,
+      "windows": 0,
+      "quality": 0,
+      "extraShots": 0,
+      "checks": 0,
+      "applied": 0,
+      "resolved": 0,
+      "advanced": 0,
+      "lost": 0,
+      "censored": 0,
+      "gain": 0,
+      "errors": 0
+    },
+    "policy": {
+      "opportunities": 0,
+      "alternatives": 0,
+      "changes": 0,
+      "marginGain": 0,
+      "errors": 0,
+      "launches": 0,
+      "contacts": 0,
+      "intended": 0,
+      "other": 0,
+      "rival": 0,
+      "censored": 0,
+      "active": false
+    },
+    "receiver": {
+      "decisions": 30,
+      "candidates": 196,
+      "passes": 29,
+      "unranked": 0,
+      "excluded": 1,
+      "contacts": 29,
+      "intended": 24,
+      "teammateOther": 3,
+      "rival": 2,
+      "censored": 0,
+      "errors": 0,
+      "groups": {
+        "security": {
+          "n": 14,
+          "success": 12
+        },
+        "continuity": {
+          "n": 2,
+          "success": 0
+        },
+        "progression": {
+          "n": 13,
+          "success": 12
+        }
+      },
+      "models": {
+        "nearest": {
+          "n": 29,
+          "top1": 7,
+          "top3": 17
+        },
+        "base": {
+          "n": 29,
+          "top1": 18,
+          "top3": 20
+        },
+        "enhanced": {
+          "n": 29,
+          "top1": 17,
+          "top3": 23
+        }
+      },
+      "margins": {
+        "negative": {
+          "n": 5,
+          "success": 4
+        },
+        "nonnegative": {
+          "n": 24,
+          "success": 20
+        }
+      },
+      "lead": 26
+    },
+    "space": {
+      "frames": 76,
+      "cells": 3648,
+      "disagree": 488,
+      "evaluated": 629,
+      "dynamicCorrect": 602,
+      "nearestCorrect": 577,
+      "dynamicDecisive": 610,
+      "nearestDecisive": 604,
+      "dynamicCoveredCorrect": 602,
+      "nearestCoveredCorrect": 577,
+      "censored": 32,
+      "errors": 0,
+      "zones": [
+        [
+          606,
+          0,
+          2,
+          0
+        ],
+        [
+          577,
+          12,
+          19,
+          0
+        ],
+        [
+          530,
+          39,
+          39,
+          0
+        ],
+        [
+          382,
+          154,
+          72,
+          0
+        ],
+        [
+          150,
+          400,
+          58,
+          0
+        ],
+        [
+          15,
+          577,
+          16,
+          0
+        ]
+      ]
+    },
+    "choices": {
+      "opportunities": 0,
+      "adjustments": 0,
+      "gain": 0
+    },
+    "hybrid": {
+      "active": true,
+      "support": 0,
+      "phase": {
+        "frames": 149,
+        "table": [
+          [
+            184,
+            2,
+            0
+          ],
+          [
+            17,
+            551,
+            359
+          ],
+          [
+            1,
+            396,
+            1768
+          ]
+        ]
+      },
+      "roles": false,
+      "collective": false,
+      "coord": {
+        "opportunities": 0,
+        "adjustments": 0
+      }
+    },
+    "restored": true,
+    "summary": {
+      "speed": {
+        "n": 2662,
+        "p50": 4.29142169422259,
+        "p90": 7.573767200803244,
+        "p95": 8.282679636989844,
+        "p99": 8.447274177483877
+      },
+      "acceleration": {
+        "n": 2178,
+        "p50": 3.961312488547362,
+        "p90": 4.944360326170602,
+        "p95": 4.977925861113363,
+        "p99": 4.999999999999893
+      },
+      "speed_gain": {
+        "n": 1159,
+        "p50": 2.5973230919283807,
+        "p90": 3.9300982286908597,
+        "p95": 3.971877319132253,
+        "p99": 4.000000000000092
+      },
+      "braking": {
+        "n": 940,
+        "p50": 2.2923673092888253,
+        "p90": 4.885223644645947,
+        "p95": 4.97391638507507,
+        "p99": 5.000000000000074
+      },
+      "width_possession": {
+        "n": 149,
+        "p50": 48.2648244809983,
+        "p90": 51.58615937980464,
+        "p95": 52.08433135733435,
+        "p99": 53.354416514384845
+      },
+      "depth_possession": {
+        "n": 149,
+        "p50": 50.89083558591977,
+        "p90": 76.7307406779684,
+        "p95": 84.09413377457923,
+        "p99": 90.76495805251949
+      },
+      "width_defense": {
+        "n": 149,
+        "p50": 38.81829766628115,
+        "p90": 44.43652061659993,
+        "p95": 46.43507130992297,
+        "p99": 50.00989751681638
+      },
+      "depth_defense": {
+        "n": 149,
+        "p50": 60.53579141742121,
+        "p90": 74.65228168845906,
+        "p95": 75.32584363910036,
+        "p99": 82.80272951975836
+      },
+      "dist_ball": {
+        "n": 3278,
+        "p50": 24.779977591797387,
+        "p90": 45.35415019006277,
+        "p95": 53.51245897362042,
+        "p99": 79.23892634807603
+      }
+    },
+    "total": 225,
+    "valid": 149,
+    "score": [
+      1,
+      0
+    ],
+    "passes": 31,
+    "shots": 1,
+    "turnovers": 4,
+    "shadow": {
+      "n": 198,
+      "ridge": 1.277583699921534,
+      "velocity": 1.649794058724778,
+      "errors": 0
+    },
+    "finite": true,
+    "kin": 0.586259006920658,
+    "spatial": 0.09509924986090354,
+    "widthMean": 47.04920158125896,
+    "depthMean": 51.00712099882222
+  },
+  {
+    "mode": "hybrid",
+    "seed": 5209,
+    "seconds": 45,
+    "joint": {
+      "150": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "151": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "152": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "153": {
+        "checks": 689,
+        "changes": 94,
+        "rejects": 595,
+        "errors": 0
+      },
+      "154": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "155": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "156": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "157": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "158": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "159": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "160": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "161": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "162": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "163": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "164": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "165": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "166": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "167": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "168": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "169": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "170": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "171": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "172": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 107,
+        "changes": 5,
+        "rejects": 102,
+        "errors": 0
+      },
+      "174": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "175": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "176": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "177": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "178": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "179": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "width": {
+      "checks": 0,
+      "changes": 0,
+      "guarded": 0,
+      "active": false
+    },
+    "attack": {
+      "decisions": 110,
+      "third": 3,
+      "box": 0,
+      "windows": 0,
+      "quality": 0,
+      "extraShots": 0,
+      "checks": 0,
+      "applied": 0,
+      "resolved": 0,
+      "advanced": 0,
+      "lost": 0,
+      "censored": 0,
+      "gain": 0,
+      "errors": 0
+    },
+    "policy": {
+      "opportunities": 0,
+      "alternatives": 0,
+      "changes": 0,
+      "marginGain": 0,
+      "errors": 0,
+      "launches": 0,
+      "contacts": 0,
+      "intended": 0,
+      "other": 0,
+      "rival": 0,
+      "censored": 0,
+      "active": false
+    },
+    "receiver": {
+      "decisions": 34,
+      "candidates": 235,
+      "passes": 34,
+      "unranked": 0,
+      "excluded": 0,
+      "contacts": 33,
+      "intended": 24,
+      "teammateOther": 7,
+      "rival": 2,
+      "censored": 1,
+      "errors": 0,
+      "groups": {
+        "security": {
+          "n": 18,
+          "success": 11
+        },
+        "continuity": {
+          "n": 3,
+          "success": 3
+        },
+        "progression": {
+          "n": 12,
+          "success": 10
+        }
+      },
+      "models": {
+        "nearest": {
+          "n": 33,
+          "top1": 9,
+          "top3": 18
+        },
+        "base": {
+          "n": 33,
+          "top1": 15,
+          "top3": 22
+        },
+        "enhanced": {
+          "n": 33,
+          "top1": 17,
+          "top3": 25
+        }
+      },
+      "margins": {
+        "negative": {
+          "n": 5,
+          "success": 4
+        },
+        "nonnegative": {
+          "n": 28,
+          "success": 20
+        }
+      },
+      "lead": 30
+    },
+    "space": {
+      "frames": 80,
+      "cells": 3840,
+      "disagree": 616,
+      "evaluated": 666,
+      "dynamicCorrect": 627,
+      "nearestCorrect": 617,
+      "dynamicDecisive": 641,
+      "nearestDecisive": 638,
+      "dynamicCoveredCorrect": 627,
+      "nearestCoveredCorrect": 617,
+      "censored": 35,
+      "errors": 0,
+      "zones": [
+        [
+          637,
+          0,
+          3,
+          0
+        ],
+        [
+          592,
+          26,
+          22,
+          0
+        ],
+        [
+          496,
+          77,
+          67,
+          0
+        ],
+        [
+          410,
+          144,
+          86,
+          0
+        ],
+        [
+          208,
+          343,
+          89,
+          0
+        ],
+        [
+          4,
+          625,
+          11,
+          0
+        ]
+      ]
+    },
+    "choices": {
+      "opportunities": 0,
+      "adjustments": 0,
+      "gain": 0
+    },
+    "hybrid": {
+      "active": true,
+      "support": 0,
+      "phase": {
+        "frames": 159,
+        "table": [
+          [
+            187,
+            1,
+            0
+          ],
+          [
+            48,
+            786,
+            418
+          ],
+          [
+            1,
+            402,
+            1655
+          ]
+        ]
+      },
+      "roles": false,
+      "collective": false,
+      "coord": {
+        "opportunities": 0,
+        "adjustments": 0
+      }
+    },
+    "restored": true,
+    "summary": {
+      "speed": {
+        "n": 2926,
+        "p50": 3.7190575349244632,
+        "p90": 6.918387616155464,
+        "p95": 7.99523089765665,
+        "p99": 8.444652980472503
+      },
+      "acceleration": {
+        "n": 2486,
+        "p50": 3.9649291679799514,
+        "p90": 4.940825023492524,
+        "p95": 4.971529946304522,
+        "p99": 4.999963153612881
+      },
+      "speed_gain": {
+        "n": 1321,
+        "p50": 2.6633664065428753,
+        "p90": 3.944444444444617,
+        "p95": 3.987320490751527,
+        "p99": 4.0000000000000036
+      },
+      "braking": {
+        "n": 1076,
+        "p50": 2.5122975682165793,
+        "p90": 4.880826229525422,
+        "p95": 4.963514477545869,
+        "p99": 5.000000000000071
+      },
+      "width_possession": {
+        "n": 160,
+        "p50": 46.546233721713534,
+        "p90": 49.983326303797945,
+        "p95": 51.05384635928687,
+        "p99": 53.3485876601668
+      },
+      "depth_possession": {
+        "n": 160,
+        "p50": 37.49354516116787,
+        "p90": 61.86352274717521,
+        "p95": 66.93490026702365,
+        "p99": 68.77255537996894
+      },
+      "width_defense": {
+        "n": 160,
+        "p50": 37.324539049915906,
+        "p90": 44.258649400282295,
+        "p95": 47.0601494711617,
+        "p99": 49.5561333697674
+      },
+      "depth_defense": {
+        "n": 160,
+        "p50": 72.8011509980573,
+        "p90": 80.78494248605956,
+        "p95": 82.440006824001,
+        "p99": 83.36848459627325
+      },
+      "dist_ball": {
+        "n": 3520,
+        "p50": 22.76206099889871,
+        "p90": 43.04229141537918,
+        "p95": 52.78235854963213,
+        "p99": 81.14312792018637
+      }
+    },
+    "total": 225,
+    "valid": 160,
+    "score": [
+      0,
+      0
+    ],
+    "passes": 34,
+    "shots": 0,
+    "turnovers": 3,
+    "shadow": {
+      "n": 132,
+      "ridge": 1.3161253624093785,
+      "velocity": 1.6334407782134672,
+      "errors": 0
+    },
+    "finite": true,
+    "kin": 0.576968631836843,
+    "spatial": 0.11985950438819623,
+    "widthMean": 44.552752100519356,
+    "depthMean": 40.10471541157413
+  }
+]

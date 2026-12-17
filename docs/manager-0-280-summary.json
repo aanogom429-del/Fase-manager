@@ -1,0 +1,70 @@
+{
+  "sums": {
+    "baseline": {
+      "losses": {
+        "shot_recovery": 7,
+        "ground_pass": 19,
+        "possession_challenge": 10,
+        "aerial_pass": 4
+      },
+      "samples": 727,
+      "security": 203,
+      "continuity": 220,
+      "both": 62,
+      "nearestSum": 6785.459953390093,
+      "nearestN": 685,
+      "events": 40,
+      "checks277": 0,
+      "changes277": 0,
+      "passes": 110,
+      "shots": 12,
+      "turnovers": 40,
+      "boxEntries": 4,
+      "boxReceipts": 10,
+      "strikerBox": 43,
+      "strikerEligibleFrames": 89,
+      "errors": 0,
+      "bounds": 0
+    },
+    "refined": {
+      "losses": {
+        "shot_recovery": 11,
+        "ground_pass": 16,
+        "possession_challenge": 8,
+        "aerial_pass": 6
+      },
+      "samples": 674,
+      "security": 202,
+      "continuity": 215,
+      "both": 66,
+      "nearestSum": 6573.868180099901,
+      "nearestN": 651,
+      "events": 41,
+      "checks277": 26,
+      "changes277": 0,
+      "passes": 112,
+      "shots": 15,
+      "turnovers": 41,
+      "boxEntries": 19,
+      "boxReceipts": 16,
+      "strikerBox": 62,
+      "strikerEligibleFrames": 101,
+      "errors": 0,
+      "bounds": 0
+    }
+  },
+  "parity": [
+    {
+      "seed": 12601,
+      "checkpoints": 15,
+      "exact": true
+    },
+    {
+      "seed": 12611,
+      "checkpoints": 15,
+      "exact": true
+    }
+  ],
+  "integrity": true,
+  "scope": "20 fresh-seed synthetic flank trials, both teams in turnover and shot totals; no browser test, no validation against real tracking"
+}

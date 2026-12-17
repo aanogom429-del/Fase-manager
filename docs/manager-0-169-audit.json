@@ -1,0 +1,292 @@
+{
+  "version": "Manager 0.169 experimental / Tracking 1.71",
+  "base": "0.159",
+  "source": "3eaec2179b5571d64d9c808322f1de1c6bfa8c76",
+  "main": "474c0f28d14d19d6bcf9b26b287142b0543fe769",
+  "summary": {
+    "baseline": {
+      "runs": 5,
+      "seconds": 60,
+      "decisions": 139,
+      "waitSupport": 61,
+      "passes": 53,
+      "auditedLaunches": 50,
+      "receipts": 38,
+      "intended": 32,
+      "progressReceipts": 18,
+      "thirdSamples": 34,
+      "boxSamples": 2,
+      "shotWindows": 3,
+      "shots": 3,
+      "goals": 0,
+      "attackingGoals": 0,
+      "turnovers": 7,
+      "safe": true
+    },
+    "combined": {
+      "runs": 5,
+      "seconds": 60,
+      "decisions": 129,
+      "waitSupport": 55,
+      "passes": 48,
+      "auditedLaunches": 45,
+      "receipts": 36,
+      "intended": 26,
+      "progressReceipts": 18,
+      "thirdSamples": 30,
+      "boxSamples": 0,
+      "shotWindows": 2,
+      "shots": 3,
+      "goals": 1,
+      "attackingGoals": 1,
+      "turnovers": 7,
+      "safe": true
+    },
+    "all": {
+      "runs": 44,
+      "seconds": 312,
+      "decisions": 643,
+      "waitSupport": 274,
+      "passes": 243,
+      "auditedLaunches": 231,
+      "receipts": 192,
+      "intended": 157,
+      "progressReceipts": 86,
+      "thirdSamples": 191,
+      "boxSamples": 12,
+      "shotWindows": 33,
+      "shots": 35,
+      "goals": 13,
+      "attackingGoals": 13,
+      "turnovers": 34,
+      "safe": true
+    },
+    "shotOpen": {
+      "baseline": {
+        "runs": 6,
+        "seconds": 18,
+        "decisions": 15,
+        "waitSupport": 0,
+        "passes": 12,
+        "auditedLaunches": 12,
+        "receipts": 12,
+        "intended": 12,
+        "progressReceipts": 6,
+        "thirdSamples": 21,
+        "boxSamples": 10,
+        "shotWindows": 9,
+        "shots": 6,
+        "goals": 5,
+        "attackingGoals": 5,
+        "turnovers": 0,
+        "safe": true
+      },
+      "trial": {
+        "runs": 6,
+        "seconds": 18,
+        "decisions": 50,
+        "waitSupport": 22,
+        "passes": 11,
+        "auditedLaunches": 10,
+        "receipts": 8,
+        "intended": 8,
+        "progressReceipts": 6,
+        "thirdSamples": 0,
+        "boxSamples": 0,
+        "shotWindows": 6,
+        "shots": 6,
+        "goals": 0,
+        "attackingGoals": 0,
+        "turnovers": 5,
+        "safe": true
+      }
+    },
+    "shotBlocked": {
+      "baseline": {
+        "runs": 6,
+        "seconds": 18,
+        "decisions": 22,
+        "waitSupport": 0,
+        "passes": 14,
+        "auditedLaunches": 14,
+        "receipts": 13,
+        "intended": 12,
+        "progressReceipts": 1,
+        "thirdSamples": 19,
+        "boxSamples": 0,
+        "shotWindows": 3,
+        "shots": 6,
+        "goals": 2,
+        "attackingGoals": 2,
+        "turnovers": 2,
+        "safe": true
+      },
+      "trial": {
+        "runs": 6,
+        "seconds": 18,
+        "decisions": 22,
+        "waitSupport": 0,
+        "passes": 14,
+        "auditedLaunches": 14,
+        "receipts": 13,
+        "intended": 12,
+        "progressReceipts": 1,
+        "thirdSamples": 19,
+        "boxSamples": 0,
+        "shotWindows": 3,
+        "shots": 6,
+        "goals": 2,
+        "attackingGoals": 2,
+        "turnovers": 2,
+        "safe": true
+      }
+    },
+    "earlyRelease": {
+      "baseline": {
+        "runs": 2,
+        "seconds": 24,
+        "decisions": 51,
+        "waitSupport": 27,
+        "passes": 19,
+        "auditedLaunches": 18,
+        "receipts": 17,
+        "intended": 14,
+        "progressReceipts": 7,
+        "thirdSamples": 7,
+        "boxSamples": 0,
+        "shotWindows": 2,
+        "shots": 1,
+        "goals": 1,
+        "attackingGoals": 1,
+        "turnovers": 1,
+        "safe": true
+      },
+      "trial": {
+        "runs": 2,
+        "seconds": 24,
+        "decisions": 51,
+        "waitSupport": 27,
+        "passes": 19,
+        "auditedLaunches": 18,
+        "receipts": 17,
+        "intended": 14,
+        "progressReceipts": 7,
+        "thirdSamples": 7,
+        "boxSamples": 0,
+        "shotWindows": 2,
+        "shots": 1,
+        "goals": 1,
+        "attackingGoals": 1,
+        "turnovers": 1,
+        "safe": true
+      }
+    },
+    "isolated": [
+      {
+        "case": "progression",
+        "mode": 163,
+        "stats": {
+          "checks": 85,
+          "changes": 48,
+          "rejects": 37,
+          "errors": 0
+        },
+        "passes": 5,
+        "shots": 0,
+        "goals": 0,
+        "progressReceipts": 1
+      },
+      {
+        "case": "flank",
+        "mode": 164,
+        "stats": {
+          "checks": 19,
+          "changes": 2,
+          "rejects": 17,
+          "errors": 0
+        },
+        "passes": 14,
+        "shots": 1,
+        "goals": 0,
+        "progressReceipts": 8
+      },
+      {
+        "case": "buildup",
+        "mode": 165,
+        "stats": {
+          "checks": 3,
+          "changes": 0,
+          "rejects": 3,
+          "errors": 0
+        },
+        "passes": 11,
+        "shots": 0,
+        "goals": 0,
+        "progressReceipts": 4
+      },
+      {
+        "case": "flank",
+        "mode": 166,
+        "stats": {
+          "checks": 1,
+          "changes": 0,
+          "rejects": 1,
+          "errors": 0
+        },
+        "passes": 11,
+        "shots": 1,
+        "goals": 0,
+        "progressReceipts": 6
+      },
+      {
+        "case": "progression",
+        "mode": 167,
+        "stats": {
+          "checks": 8,
+          "changes": 8,
+          "rejects": 0,
+          "errors": 0
+        },
+        "passes": 5,
+        "shots": 0,
+        "goals": 0,
+        "progressReceipts": 1
+      },
+      {
+        "case": "finish",
+        "mode": 168,
+        "stats": {
+          "checks": 1,
+          "changes": 1,
+          "rejects": 0,
+          "errors": 0
+        },
+        "passes": 7,
+        "shots": 1,
+        "goals": 1,
+        "progressReceipts": 2
+      }
+    ],
+    "combinedChanges": {
+      "163": 83,
+      "164": 2,
+      "165": 0,
+      "166": 0,
+      "167": 8,
+      "168": 1
+    }
+  },
+  "method": "Five deterministic synthetic 11v11 initial layouts, both directions, five formations used, 5 baseline and 5 combined 12-second runs, 6 isolated 12-second runs, 24 paired 3-second shot replications, 4 paired 12-second early-release replications. Same seed within pairs, not common random draws after divergence. All engine ticks checked for finite positions and bounds. Receipt audited at capture after rules checks (not necessarily settled possession). Goal counts for whole trial; some restart releases excluded from audit. Wait counters are decision evaluations, not unique receptions or elapsed seconds. Shot declines count original policy decisions, even if experiment overrides. Target proposals 163/167 counted at 120Hz, not actual runs. Scenario layouts are fixed by slot, not real match sequences or formation-specific tactical ground truth. Regression: 4 cases ×13 checkpoints observer off/on, pause and reset all passed. Six positive/negative synthetic candidate tests passed, plus mirrored scenario, invalid key, reset. Chromium 0.169 newly configured pending. No model changes to main.",
+  "gate": {
+    "enabled": [],
+    "reasons": {
+      "163": "accepted target proposals, no isolated progression gain",
+      "164": "2 changes in one flank seed, no changes in 2 further paired seeds; insufficient replication",
+      "165": "no accepted decisions",
+      "166": "no accepted decisions",
+      "167": "8 repeated accepted target proposals, no isolated shot gain",
+      "168": "1 initial goal improvement did not replicate: 6 new open-shot trials, 0 attacking goals vs 5 baseline; blocked controls no extra shots. Cannot promote."
+    }
+  },
+  "next": "Measure shot timing and separate per-action random streams for fairer comparison; design scenario-conditioned longer trials; revise support wait and progress alternatives without forcing shots; retain calibrated reference and user-accessible scenario bank."
+}

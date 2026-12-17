@@ -1,0 +1,1337 @@
+[
+  {
+    "seed": 6131,
+    "blue": "3-4-3",
+    "red": "3-5-2",
+    "mode": "original",
+    "seconds": 90.00000000001769,
+    "steps": 10800,
+    "counts": {
+      "controlled": 316,
+      "flight": 134,
+      "restart": 0,
+      "other": 0,
+      "stopped": 0,
+      "team": [
+        228,
+        88
+      ],
+      "third": [
+        10,
+        0
+      ],
+      "box": [
+        0,
+        0
+      ],
+      "radial": [
+        450,
+        2533,
+        3969
+      ],
+      "radialTransitions": 160,
+      "radialPairs": 4994,
+      "controlSwitches": 0,
+      "teamChangeSamples": 7,
+      "adjacentControlled": 234,
+      "orientationSamples": 6003,
+      "frontBall": 5976
+    },
+    "metrics": {
+      "widthPoss": {
+        "n": 316,
+        "mean": 39.511133080162374,
+        "p50": 39.13547159211055,
+        "p90": 50.12012850438333
+      },
+      "depthPoss": {
+        "n": 316,
+        "mean": 36.16667155034425,
+        "p50": 37.00597297212104,
+        "p90": 43.397169616495425
+      },
+      "widthDef": {
+        "n": 316,
+        "mean": 36.16941763259576,
+        "p50": 37.00893224275238,
+        "p90": 40.818953027118596
+      },
+      "depthDef": {
+        "n": 316,
+        "mean": 24.744836049408363,
+        "p50": 23.398897047152843,
+        "p90": 31.008445520455698
+      },
+      "nearestMate": {
+        "n": 6320,
+        "mean": 8.71632266301411,
+        "p50": 8.023435035488511,
+        "p90": 13.664358280393188
+      },
+      "nearestRival": {
+        "n": 6320,
+        "mean": 9.404172665214013,
+        "p50": 7.883774470290205,
+        "p90": 18.5606233595772
+      },
+      "supportAngle": {
+        "n": 316,
+        "mean": 83.99180678034,
+        "p50": 76.76685523625338,
+        "p90": 153.4782778791511
+      },
+      "supportDistance": {
+        "n": 316,
+        "mean": 13.83985914434845,
+        "p50": 12.135279020807541,
+        "p90": 25.013892671161145
+      },
+      "speed": {
+        "n": 4994,
+        "mean": 5.5613001859518825,
+        "p50": 6.216810186476759,
+        "p90": 8.784946656819239
+      },
+      "acceleration": {
+        "n": 3476,
+        "mean": 10.798706097207903,
+        "p50": 8.235152366330592,
+        "p90": 25.265846103688972
+      },
+      "speedGain": {
+        "n": 1687,
+        "mean": 6.991777664876517,
+        "p50": 4.595884779449824,
+        "p90": 17.93898637935415
+      },
+      "braking": {
+        "n": 1572,
+        "mean": 6.58853361368573,
+        "p50": 2.9508473722351214,
+        "p90": 20.234831068280496
+      }
+    },
+    "passes": 94,
+    "shots": 0,
+    "turnovers": 10,
+    "score": [
+      0,
+      0
+    ],
+    "lab": {
+      "decisions": 221,
+      "branches": {
+        "organizing_pass": 15,
+        "wait_support": 110,
+        "useful_forward": 31,
+        "carry": 14,
+        "scan": 1,
+        "fallback_pass": 3,
+        "useful_conserve": 15,
+        "circulation": 21,
+        "recovery_pass": 7,
+        "pressure_outlet": 1,
+        "recovery_scan": 2,
+        "remembered_pass": 1
+      },
+      "launches": 94,
+      "passForward": 35,
+      "passBack": 45,
+      "passLateral": 14,
+      "shots": 0,
+      "receipts": 85,
+      "intended": 62,
+      "progressReceipts": 28,
+      "thirdEntries": 2,
+      "boxEntries": 0,
+      "shotWindows": 0,
+      "shotBlocked": 0,
+      "shotOutside": 102,
+      "shotDeclined": 0,
+      "samples": 316,
+      "thirdSamples": 10,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 110,
+      "waitEpisodes": 45,
+      "waitSeconds": 17.10000000000437,
+      "decisionAgeSum": 122.25000000002206,
+      "decisionAges": 221,
+      "chains": 55,
+      "forwardChains": 8,
+      "wallChains": 19,
+      "shots": 0,
+      "shotGoals": 0,
+      "shotSaved": 0,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 0,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "phase": {
+      "frames": 314,
+      "relations": [
+        400,
+        2621,
+        3887
+      ],
+      "radial": [
+        447,
+        2517,
+        3944
+      ],
+      "table": [
+        [
+          395,
+          5,
+          0
+        ],
+        [
+          52,
+          1916,
+          653
+        ],
+        [
+          0,
+          596,
+          3291
+        ]
+      ],
+      "transition": [
+        [
+          267,
+          5,
+          0
+        ],
+        [
+          19,
+          1623,
+          115
+        ],
+        [
+          0,
+          104,
+          2641
+        ]
+      ],
+      "radialTransition": [
+        [
+          288,
+          10,
+          0
+        ],
+        [
+          24,
+          1624,
+          34
+        ],
+        [
+          0,
+          65,
+          2729
+        ]
+      ],
+      "pairFrames": 300,
+      "missingPair": 14,
+      "complementary": 95,
+      "crowded": 22,
+      "errors": 0
+    },
+    "shadow": {
+      "n": 176,
+      "errors": 0
+    },
+    "invalid": 0,
+    "violations": 0,
+    "stoppedEarly": false,
+    "restored": true,
+    "safe": true
+  },
+  {
+    "seed": 6131,
+    "blue": "3-4-3",
+    "red": "3-5-2",
+    "mode": "global",
+    "seconds": 90.00000000001769,
+    "steps": 10800,
+    "counts": {
+      "controlled": 288,
+      "flight": 125,
+      "restart": 0,
+      "other": 37,
+      "stopped": 0,
+      "team": [
+        169,
+        119
+      ],
+      "third": [
+        0,
+        7
+      ],
+      "box": [
+        0,
+        5
+      ],
+      "radial": [
+        431,
+        2315,
+        3590
+      ],
+      "radialTransitions": 123,
+      "radialPairs": 4708,
+      "controlSwitches": 0,
+      "teamChangeSamples": 6,
+      "adjacentControlled": 220,
+      "orientationSamples": 5475,
+      "frontBall": 5408
+    },
+    "metrics": {
+      "widthPoss": {
+        "n": 288,
+        "mean": 41.03041015483896,
+        "p50": 41.447045128049,
+        "p90": 50.48897208604279
+      },
+      "depthPoss": {
+        "n": 288,
+        "mean": 34.66065803278488,
+        "p50": 36.89842573702229,
+        "p90": 43.95272697929448
+      },
+      "widthDef": {
+        "n": 288,
+        "mean": 36.47539236807401,
+        "p50": 36.4173823859424,
+        "p90": 41.219209160333186
+      },
+      "depthDef": {
+        "n": 288,
+        "mean": 26.749005997079895,
+        "p50": 24.6540890589765,
+        "p90": 36.022983976637995
+      },
+      "nearestMate": {
+        "n": 5760,
+        "mean": 8.467117510461925,
+        "p50": 7.714598674388264,
+        "p90": 14.241696514310485
+      },
+      "nearestRival": {
+        "n": 5760,
+        "mean": 10.224304546968881,
+        "p50": 8.622508286648998,
+        "p90": 20.292275899898602
+      },
+      "supportAngle": {
+        "n": 288,
+        "mean": 76.92632807811265,
+        "p50": 68.01379152470193,
+        "p90": 147.9936594164139
+      },
+      "supportDistance": {
+        "n": 288,
+        "mean": 11.684808890144508,
+        "p50": 10.96321600345195,
+        "p90": 20.706401772994646
+      },
+      "speed": {
+        "n": 4708,
+        "mean": 3.4932827920133955,
+        "p50": 3.376987908415116,
+        "p90": 6.498993530645268
+      },
+      "acceleration": {
+        "n": 3476,
+        "mean": 3.653272608719146,
+        "p50": 3.9783779253170417,
+        "p90": 4.945743107106026
+      },
+      "speedGain": {
+        "n": 1876,
+        "mean": 2.3994857963381557,
+        "p50": 2.58468632714447,
+        "p90": 3.912865293756742
+      },
+      "braking": {
+        "n": 1391,
+        "mean": 2.7488458295998894,
+        "p50": 2.786345336334015,
+        "p90": 4.911589505839169
+      }
+    },
+    "passes": 86,
+    "shots": 0,
+    "turnovers": 9,
+    "score": [
+      0,
+      0
+    ],
+    "lab": {
+      "decisions": 236,
+      "branches": {
+        "organizing_pass": 9,
+        "wait_support": 133,
+        "useful_forward": 25,
+        "scan": 4,
+        "useful_conserve": 24,
+        "circulation": 8,
+        "fallback_pass": 10,
+        "pressure_outlet": 3,
+        "recovery_scan": 10,
+        "recovery_pass": 6,
+        "keeper": 2,
+        "carry": 2
+      },
+      "launches": 86,
+      "passForward": 28,
+      "passBack": 40,
+      "passLateral": 18,
+      "shots": 0,
+      "receipts": 75,
+      "intended": 65,
+      "progressReceipts": 23,
+      "thirdEntries": 1,
+      "boxEntries": 0,
+      "shotWindows": 0,
+      "shotBlocked": 0,
+      "shotOutside": 85,
+      "shotDeclined": 0,
+      "samples": 288,
+      "thirdSamples": 7,
+      "boxSamples": 5,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 133,
+      "waitEpisodes": 37,
+      "waitSeconds": 21.05833333333635,
+      "decisionAgeSum": 129.28333333335542,
+      "decisionAges": 236,
+      "chains": 48,
+      "forwardChains": 8,
+      "wallChains": 16,
+      "shots": 0,
+      "shotGoals": 0,
+      "shotSaved": 0,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 0,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "phase": {
+      "frames": 288,
+      "relations": [
+        314,
+        2142,
+        3880
+      ],
+      "radial": [
+        428,
+        2312,
+        3596
+      ],
+      "table": [
+        [
+          314,
+          0,
+          0
+        ],
+        [
+          107,
+          1343,
+          692
+        ],
+        [
+          7,
+          969,
+          2904
+        ]
+      ],
+      "transition": [
+        [
+          214,
+          4,
+          0
+        ],
+        [
+          6,
+          1420,
+          58
+        ],
+        [
+          0,
+          52,
+          2690
+        ]
+      ],
+      "radialTransition": [
+        [
+          285,
+          3,
+          0
+        ],
+        [
+          10,
+          1563,
+          17
+        ],
+        [
+          0,
+          43,
+          2523
+        ]
+      ],
+      "pairFrames": 278,
+      "missingPair": 10,
+      "complementary": 104,
+      "crowded": 44,
+      "errors": 0
+    },
+    "shadow": {
+      "n": 88,
+      "errors": 0
+    },
+    "invalid": 0,
+    "violations": 0,
+    "stoppedEarly": false,
+    "restored": true,
+    "safe": true
+  },
+  {
+    "seed": 6131,
+    "blue": "3-4-3",
+    "red": "3-5-2",
+    "mode": "rupture",
+    "seconds": 90.00000000001769,
+    "steps": 10800,
+    "counts": {
+      "controlled": 288,
+      "flight": 119,
+      "restart": 0,
+      "other": 43,
+      "stopped": 0,
+      "team": [
+        201,
+        87
+      ],
+      "third": [
+        0,
+        7
+      ],
+      "box": [
+        0,
+        5
+      ],
+      "radial": [
+        494,
+        2157,
+        3685
+      ],
+      "radialTransitions": 118,
+      "radialPairs": 4928,
+      "controlSwitches": 0,
+      "teamChangeSamples": 9,
+      "adjacentControlled": 233,
+      "orientationSamples": 5474,
+      "frontBall": 5404
+    },
+    "metrics": {
+      "widthPoss": {
+        "n": 288,
+        "mean": 40.03429188721007,
+        "p50": 38.22457199603125,
+        "p90": 50.30601513410616
+      },
+      "depthPoss": {
+        "n": 288,
+        "mean": 35.17914690558938,
+        "p50": 36.910735646823845,
+        "p90": 43.95272697929448
+      },
+      "widthDef": {
+        "n": 288,
+        "mean": 36.41456089481868,
+        "p50": 35.8686285625228,
+        "p90": 40.58216415542363
+      },
+      "depthDef": {
+        "n": 288,
+        "mean": 26.859796583257378,
+        "p50": 25.32686224141856,
+        "p90": 34.64563395912681
+      },
+      "nearestMate": {
+        "n": 5760,
+        "mean": 8.338873051731873,
+        "p50": 7.698785866526429,
+        "p90": 14.02183404108675
+      },
+      "nearestRival": {
+        "n": 5760,
+        "mean": 10.496532880257005,
+        "p50": 8.631556043462659,
+        "p90": 21.290126578711686
+      },
+      "supportAngle": {
+        "n": 288,
+        "mean": 80.45496350139665,
+        "p50": 73.24512509058741,
+        "p90": 155.52944055875017
+      },
+      "supportDistance": {
+        "n": 288,
+        "mean": 12.783603716637389,
+        "p50": 11.855460957730124,
+        "p90": 22.4059256402403
+      },
+      "speed": {
+        "n": 4928,
+        "mean": 3.7927344115447275,
+        "p50": 3.7052181725055133,
+        "p90": 6.850783460795379
+      },
+      "acceleration": {
+        "n": 3850,
+        "mean": 3.7276449046781854,
+        "p50": 3.9800981772020467,
+        "p90": 4.952219782751548
+      },
+      "speedGain": {
+        "n": 2095,
+        "mean": 2.43937327198312,
+        "p50": 2.639953110271638,
+        "p90": 3.9491324751189185
+      },
+      "braking": {
+        "n": 1597,
+        "mean": 2.74100103355627,
+        "p50": 2.8011432290218123,
+        "p90": 4.937084238158626
+      }
+    },
+    "passes": 75,
+    "shots": 0,
+    "turnovers": 12,
+    "score": [
+      0,
+      0
+    ],
+    "lab": {
+      "decisions": 227,
+      "branches": {
+        "organizing_pass": 8,
+        "wait_support": 125,
+        "useful_forward": 24,
+        "scan": 3,
+        "useful_conserve": 18,
+        "circulation": 5,
+        "fallback_pass": 6,
+        "pressure_outlet": 3,
+        "recovery_scan": 17,
+        "recovery_pass": 9,
+        "keeper": 2,
+        "carry": 6,
+        "clearance": 1
+      },
+      "launches": 75,
+      "passForward": 27,
+      "passBack": 36,
+      "passLateral": 12,
+      "shots": 0,
+      "receipts": 59,
+      "intended": 50,
+      "progressReceipts": 19,
+      "thirdEntries": 1,
+      "boxEntries": 0,
+      "shotWindows": 0,
+      "shotBlocked": 0,
+      "shotOutside": 74,
+      "shotDeclined": 0,
+      "samples": 288,
+      "thirdSamples": 7,
+      "boxSamples": 5,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 125,
+      "waitEpisodes": 33,
+      "waitSeconds": 19.791666666669755,
+      "decisionAgeSum": 139.58333333336634,
+      "decisionAges": 227,
+      "chains": 38,
+      "forwardChains": 6,
+      "wallChains": 11,
+      "shots": 0,
+      "shotGoals": 0,
+      "shotSaved": 0,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 0,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "153": {
+        "checks": 2536,
+        "changes": 135,
+        "rejects": 2401,
+        "errors": 0
+      },
+      "173": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "phase": {
+      "frames": 289,
+      "relations": [
+        333,
+        2124,
+        3901
+      ],
+      "radial": [
+        493,
+        2165,
+        3700
+      ],
+      "table": [
+        [
+          333,
+          0,
+          0
+        ],
+        [
+          142,
+          1265,
+          717
+        ],
+        [
+          18,
+          900,
+          2983
+        ]
+      ],
+      "transition": [
+        [
+          242,
+          5,
+          1
+        ],
+        [
+          10,
+          1478,
+          63
+        ],
+        [
+          0,
+          62,
+          2891
+        ]
+      ],
+      "radialTransition": [
+        [
+          353,
+          6,
+          0
+        ],
+        [
+          15,
+          1549,
+          15
+        ],
+        [
+          0,
+          51,
+          2763
+        ]
+      ],
+      "pairFrames": 280,
+      "missingPair": 9,
+      "complementary": 107,
+      "crowded": 53,
+      "errors": 0
+    },
+    "shadow": {
+      "n": 242,
+      "errors": 0
+    },
+    "invalid": 0,
+    "violations": 0,
+    "stoppedEarly": false,
+    "restored": true,
+    "safe": true
+  },
+  {
+    "seed": 6131,
+    "blue": "3-4-3",
+    "red": "3-5-2",
+    "mode": "continuity",
+    "seconds": 90.00000000001769,
+    "steps": 10800,
+    "counts": {
+      "controlled": 300,
+      "flight": 123,
+      "restart": 0,
+      "other": 27,
+      "stopped": 0,
+      "team": [
+        183,
+        117
+      ],
+      "third": [
+        0,
+        0
+      ],
+      "box": [
+        0,
+        0
+      ],
+      "radial": [
+        415,
+        2228,
+        3957
+      ],
+      "radialTransitions": 112,
+      "radialPairs": 4950,
+      "controlSwitches": 0,
+      "teamChangeSamples": 9,
+      "adjacentControlled": 234,
+      "orientationSamples": 5698,
+      "frontBall": 5671
+    },
+    "metrics": {
+      "widthPoss": {
+        "n": 300,
+        "mean": 41.220273329925,
+        "p50": 40.84721568361861,
+        "p90": 51.52627497850548
+      },
+      "depthPoss": {
+        "n": 300,
+        "mean": 35.55952414648282,
+        "p50": 37.359942578892856,
+        "p90": 45.078490402855465
+      },
+      "widthDef": {
+        "n": 300,
+        "mean": 35.9740154918078,
+        "p50": 35.93080357407649,
+        "p90": 41.344770045757286
+      },
+      "depthDef": {
+        "n": 300,
+        "mean": 26.85402810552272,
+        "p50": 25.33954445122015,
+        "p90": 36.83357171759203
+      },
+      "nearestMate": {
+        "n": 6000,
+        "mean": 8.745430651566721,
+        "p50": 8.076958243070141,
+        "p90": 14.03257844611848
+      },
+      "nearestRival": {
+        "n": 6000,
+        "mean": 10.399189482319864,
+        "p50": 8.86303598527616,
+        "p90": 20.386726831448467
+      },
+      "supportAngle": {
+        "n": 300,
+        "mean": 79.80498106590176,
+        "p50": 73.44124085016193,
+        "p90": 156.85424949766403
+      },
+      "supportDistance": {
+        "n": 300,
+        "mean": 12.652033183771712,
+        "p50": 12.186656779439799,
+        "p90": 20.00643487384551
+      },
+      "speed": {
+        "n": 4950,
+        "mean": 3.6663298409651626,
+        "p50": 3.626625463676586,
+        "p90": 6.572457891391128
+      },
+      "acceleration": {
+        "n": 3696,
+        "mean": 3.6222837852210112,
+        "p50": 3.9766340224776098,
+        "p90": 4.951182230024308
+      },
+      "speedGain": {
+        "n": 1987,
+        "mean": 2.42355521399638,
+        "p50": 2.6829731151804026,
+        "p90": 3.9543351957089254
+      },
+      "braking": {
+        "n": 1517,
+        "mean": 2.584649005631066,
+        "p50": 2.600633570086126,
+        "p90": 4.892800328306285
+      }
+    },
+    "passes": 79,
+    "shots": 0,
+    "turnovers": 10,
+    "score": [
+      0,
+      0
+    ],
+    "lab": {
+      "decisions": 231,
+      "branches": {
+        "organizing_pass": 12,
+        "continuity_forward": 11,
+        "wait_support": 129,
+        "carry": 12,
+        "circulation": 6,
+        "useful_conserve": 21,
+        "useful_forward": 11,
+        "fallback_pass": 10,
+        "recovery_scan": 9,
+        "recovery_pass": 8,
+        "scan": 2
+      },
+      "launches": 79,
+      "passForward": 29,
+      "passBack": 36,
+      "passLateral": 14,
+      "shots": 0,
+      "receipts": 66,
+      "intended": 57,
+      "progressReceipts": 24,
+      "thirdEntries": 0,
+      "boxEntries": 0,
+      "shotWindows": 0,
+      "shotBlocked": 0,
+      "shotOutside": 74,
+      "shotDeclined": 0,
+      "samples": 300,
+      "thirdSamples": 0,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 129,
+      "waitEpisodes": 40,
+      "waitSeconds": 20.425000000003177,
+      "decisionAgeSum": 139.72500000003322,
+      "decisionAges": 231,
+      "chains": 38,
+      "forwardChains": 7,
+      "wallChains": 16,
+      "shots": 0,
+      "shotGoals": 0,
+      "shotSaved": 0,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 0,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "153": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "173": {
+        "checks": 214,
+        "changes": 11,
+        "rejects": 203,
+        "errors": 0
+      }
+    },
+    "phase": {
+      "frames": 296,
+      "relations": [
+        333,
+        2086,
+        4093
+      ],
+      "radial": [
+        406,
+        2211,
+        3895
+      ],
+      "table": [
+        [
+          331,
+          2,
+          0
+        ],
+        [
+          71,
+          1324,
+          691
+        ],
+        [
+          4,
+          885,
+          3204
+        ]
+      ],
+      "transition": [
+        [
+          232,
+          4,
+          0
+        ],
+        [
+          7,
+          1415,
+          53
+        ],
+        [
+          0,
+          62,
+          2957
+        ]
+      ],
+      "radialTransition": [
+        [
+          280,
+          5,
+          0
+        ],
+        [
+          14,
+          1533,
+          13
+        ],
+        [
+          0,
+          49,
+          2836
+        ]
+      ],
+      "pairFrames": 288,
+      "missingPair": 8,
+      "complementary": 119,
+      "crowded": 29,
+      "errors": 0
+    },
+    "shadow": {
+      "n": 220,
+      "errors": 0
+    },
+    "invalid": 0,
+    "violations": 0,
+    "stoppedEarly": false,
+    "restored": true,
+    "safe": true
+  },
+  {
+    "seed": 6131,
+    "blue": "3-4-3",
+    "red": "3-5-2",
+    "mode": "combined",
+    "seconds": 90.00000000001769,
+    "steps": 10800,
+    "counts": {
+      "controlled": 310,
+      "flight": 111,
+      "restart": 0,
+      "other": 29,
+      "stopped": 0,
+      "team": [
+        188,
+        122
+      ],
+      "third": [
+        37,
+        0
+      ],
+      "box": [
+        0,
+        0
+      ],
+      "radial": [
+        399,
+        2805,
+        3616
+      ],
+      "radialTransitions": 122,
+      "radialPairs": 5170,
+      "controlSwitches": 0,
+      "teamChangeSamples": 6,
+      "adjacentControlled": 241,
+      "orientationSamples": 5902,
+      "frontBall": 5861
+    },
+    "metrics": {
+      "widthPoss": {
+        "n": 310,
+        "mean": 36.60876007225121,
+        "p50": 36.31945412543443,
+        "p90": 47.916500000000006
+      },
+      "depthPoss": {
+        "n": 310,
+        "mean": 33.97534557539042,
+        "p50": 34.156233278472506,
+        "p90": 44.03865980422696
+      },
+      "widthDef": {
+        "n": 310,
+        "mean": 34.956667873024415,
+        "p50": 35.589826164844986,
+        "p90": 40.09889441497055
+      },
+      "depthDef": {
+        "n": 310,
+        "mean": 27.861664542482696,
+        "p50": 25.648322549190226,
+        "p90": 38.493669537074084
+      },
+      "nearestMate": {
+        "n": 6200,
+        "mean": 8.248683308733707,
+        "p50": 7.842859380557114,
+        "p90": 12.755590745837706
+      },
+      "nearestRival": {
+        "n": 6200,
+        "mean": 9.759586024568112,
+        "p50": 7.760148190416768,
+        "p90": 20.066326189962222
+      },
+      "supportAngle": {
+        "n": 310,
+        "mean": 85.78409970362331,
+        "p50": 76.81158844969667,
+        "p90": 155.3584510041774
+      },
+      "supportDistance": {
+        "n": 310,
+        "mean": 13.053872748097273,
+        "p50": 11.706995678751163,
+        "p90": 21.383158624491266
+      },
+      "speed": {
+        "n": 5170,
+        "mean": 3.6846706293056335,
+        "p50": 3.640608407924487,
+        "p90": 6.688362718638058
+      },
+      "acceleration": {
+        "n": 3938,
+        "mean": 3.684120978936803,
+        "p50": 3.978192694995867,
+        "p90": 4.952162643266439
+      },
+      "speedGain": {
+        "n": 2157,
+        "mean": 2.4971639010768545,
+        "p50": 2.7772462514171314,
+        "p90": 3.9575758751022487
+      },
+      "braking": {
+        "n": 1595,
+        "mean": 2.7782762516885,
+        "p50": 2.866577238624628,
+        "p90": 4.917306417808749
+      }
+    },
+    "passes": 80,
+    "shots": 0,
+    "turnovers": 10,
+    "score": [
+      0,
+      0
+    ],
+    "lab": {
+      "decisions": 240,
+      "branches": {
+        "organizing_pass": 16,
+        "continuity_forward": 12,
+        "wait_support": 138,
+        "carry": 9,
+        "circulation": 6,
+        "useful_conserve": 12,
+        "useful_forward": 16,
+        "fallback_pass": 6,
+        "recovery_pass": 8,
+        "recovery_scan": 8,
+        "pressure_outlet": 1,
+        "keeper": 8
+      },
+      "launches": 80,
+      "passForward": 35,
+      "passBack": 35,
+      "passLateral": 10,
+      "shots": 0,
+      "receipts": 70,
+      "intended": 57,
+      "progressReceipts": 25,
+      "thirdEntries": 5,
+      "boxEntries": 0,
+      "shotWindows": 0,
+      "shotBlocked": 0,
+      "shotOutside": 66,
+      "shotDeclined": 0,
+      "samples": 310,
+      "thirdSamples": 37,
+      "boxSamples": 0,
+      "errors": 0
+    },
+    "sequence": {
+      "waitDecisions": 138,
+      "waitEpisodes": 37,
+      "waitSeconds": 20.90000000000369,
+      "decisionAgeSum": 145.52500000002624,
+      "decisionAges": 240,
+      "chains": 46,
+      "forwardChains": 9,
+      "wallChains": 10,
+      "shots": 0,
+      "shotGoals": 0,
+      "shotSaved": 0,
+      "shotBlocked": 0,
+      "shotOut": 0,
+      "shotOther": 0,
+      "shotCensored": 0,
+      "shotDistanceSum": 0,
+      "shotDelaySum": 0,
+      "errors": 0
+    },
+    "joint": {
+      "153": {
+        "checks": 2174,
+        "changes": 239,
+        "rejects": 1935,
+        "errors": 0
+      },
+      "173": {
+        "checks": 224,
+        "changes": 12,
+        "rejects": 212,
+        "errors": 0
+      }
+    },
+    "phase": {
+      "frames": 309,
+      "relations": [
+        341,
+        2321,
+        4136
+      ],
+      "radial": [
+        396,
+        2799,
+        3603
+      ],
+      "table": [
+        [
+          339,
+          2,
+          0
+        ],
+        [
+          53,
+          1676,
+          592
+        ],
+        [
+          4,
+          1121,
+          3011
+        ]
+      ],
+      "transition": [
+        [
+          247,
+          2,
+          0
+        ],
+        [
+          10,
+          1631,
+          68
+        ],
+        [
+          0,
+          70,
+          3032
+        ]
+      ],
+      "radialTransition": [
+        [
+          282,
+          4,
+          0
+        ],
+        [
+          13,
+          2030,
+          25
+        ],
+        [
+          0,
+          58,
+          2648
+        ]
+      ],
+      "pairFrames": 309,
+      "missingPair": 0,
+      "complementary": 117,
+      "crowded": 13,
+      "errors": 0
+    },
+    "shadow": {
+      "n": 154,
+      "errors": 0
+    },
+    "invalid": 0,
+    "violations": 0,
+    "stoppedEarly": false,
+    "restored": true,
+    "safe": true
+  }
+]

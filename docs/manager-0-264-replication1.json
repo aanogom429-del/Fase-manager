@@ -1,0 +1,130 @@
+[
+  {
+    "seed": 12511,
+    "side": 1,
+    "scene": "arrival",
+    "mode": "baseline",
+    "seconds": 19.999999999999506,
+    "passes": 8,
+    "shots": 1,
+    "turnovers": 2,
+    "branches": {
+      "positional_progress_carry": 13,
+      "cross": 2,
+      "recovery_scan": 1,
+      "recovery_pass": 2,
+      "wait_support": 7,
+      "positional_circulation": 2,
+      "carry": 1,
+      "fallback_pass": 1,
+      "scan": 1
+    },
+    "stats": {
+      "frames": 22,
+      "strikerEligibleFrames": 20,
+      "strikerBox": 0,
+      "strikerCount": 20,
+      "boxOccupants": 8,
+      "farOccupants": 8,
+      "boxEntries": 0,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 2,
+      "airCentres": 2,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "264": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      }
+    },
+    "restored": true
+  },
+  {
+    "seed": 12511,
+    "side": 1,
+    "scene": "arrival",
+    "mode": "finish",
+    "seconds": 19.999999999999506,
+    "passes": 11,
+    "shots": 1,
+    "turnovers": 4,
+    "branches": {
+      "positional_progress_carry": 8,
+      "cross": 1,
+      "recovery_scan": 1,
+      "recovery_pass": 4,
+      "useful_conserve": 1,
+      "wait_support": 7,
+      "useful_forward": 2,
+      "box_air": 1,
+      "positional_circulation": 1,
+      "scan": 1,
+      "carry": 5
+    },
+    "stats": {
+      "frames": 16,
+      "strikerEligibleFrames": 14,
+      "strikerBox": 3,
+      "strikerCount": 14,
+      "boxOccupants": 14,
+      "farOccupants": 9,
+      "boxEntries": 0,
+      "boxReceipts": 1,
+      "boxShots": 1,
+      "headerShots": 1,
+      "centres": 2,
+      "airCentres": 2,
+      "wallStarts": 0,
+      "wallReturns": 0,
+      "wallCompleted": 0,
+      "wallCompletedBox": 0,
+      "errors": 0,
+      "bounds": 0,
+      "offside": 0
+    },
+    "policy": {
+      "262": {
+        "checks": 0,
+        "changes": 0,
+        "rejects": 0,
+        "errors": 0
+      },
+      "263": {
+        "checks": 13,
+        "changes": 1,
+        "rejects": 12,
+        "errors": 0
+      },
+      "264": {
+        "checks": 12,
+        "changes": 0,
+        "rejects": 12,
+        "errors": 0
+      }
+    },
+    "restored": true
+  }
+]
